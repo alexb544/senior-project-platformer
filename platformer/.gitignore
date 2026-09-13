@@ -1,3 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+.import/
+*.translation
+
+# VS Code specific Ignores
+.vscode/*
+*.code-workspace
+
+# OS Specific Cache Files
+.DS_Store
+Thumbs.db
