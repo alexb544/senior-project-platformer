@@ -1,0 +1,29 @@
+class_name JumpState 
+extends State
+
+@export var idle_state: State
+@export var move_state: State
+
+
+func enter() -> void:
+    player.velocity.y = player.jump_velocity
+    player.playback.travel("jump_rise")
+
+func physics_update(delta: float) -> void:
+    player.velocity.x = move_toward(
+        player.velocity.x, 
+        player.direction.x * player.speed, 
+        player.acceleration * delta
+    )
+    player.velocity.y += player.gravity * delta
+
+    if player.velocity.y > 0:
+        player.playback.travel("jump_fall")
+
+    if player.is_on_floor():
+        player.playback.travel("land")
+
+        if player.direction.x:
+            state_machine.change_state(move_state)
+        else:
+            state_machine.change_state(idle_state)
