@@ -9,14 +9,12 @@ extends State
 @export var dash_timer    : float = 1.0
 @export var dash_duration : float = 0.15
 
-var is_dashing: bool = false
 var dir_facing: float # ensures the player can't turn around mid-dash
 
 @onready var effect_sprite: AnimatedSprite2D = %EffectSprite
 
 
 func enter() -> void:
-    is_dashing = true
     dash_timer = dash_duration
     dir_facing = player.dir_facing
 
@@ -34,8 +32,6 @@ func physics_update(delta: float) -> void:
     dash_timer -= delta
 
     if dash_timer <= 0:
-        is_dashing = false
-
         if player.is_on_floor():
             if player.direction.x:
                 state_machine.change_state(move_state)

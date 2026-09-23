@@ -7,9 +7,11 @@ extends State
 
 
 func enter() -> void:
-    if player.is_on_floor():
+    if player.is_on_floor() or not player.coyote_timer.is_stopped():
         player.velocity.y = player.jump_velocity
         player.playback.travel("jump_rise")
+
+    player.coyote_timer.stop()
 
 
 func physics_update(delta: float) -> void:
