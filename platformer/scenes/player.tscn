@@ -3,16 +3,36 @@
 [ext_resource type="Script" uid="uid://cqpxbohdcs0h7" path="res://scripts/player/player.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://dm0pv4k0f5wpr" path="res://assets/player/PlayerSheet.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://2pj3jajm770f" path="res://assets/player/Jump/JumpFall/JumpFall01.png" id="3_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://cymsgs5vxfnao" path="res://assets/player/Dash/DashDust/DashDust01.png" id="3_i4ail"]
 [ext_resource type="Script" uid="uid://bbfc501klb8wi" path="res://scripts/player/state_machine.gd" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://82du23nqvb2s" path="res://assets/player/Jump/JumpMid/JumpMid01.png" id="4_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://dm0oq4dtmutmy" path="res://assets/player/Dash/DashDust/DashDust02.png" id="4_a38lo"]
 [ext_resource type="Script" uid="uid://dfyf7om5n03s2" path="res://scripts/player/states/idle_state.gd" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://el5sbpwnndrl" path="res://assets/player/Dash/DashDust/DashDust03.png" id="5_4ni07"]
 [ext_resource type="Texture2D" uid="uid://b2hyk2tnc7yic" path="res://assets/player/Jump/JumpRise/JumpRise01.png" id="5_jej6c"]
 [ext_resource type="Script" uid="uid://cuyn3x2sd7bx2" path="res://scripts/player/states/move_state.gd" id="5_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://ddo5ad7ftirqs" path="res://assets/player/Jump/Land/Land01.png" id="6_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://bmqcqi2rnd1ka" path="res://assets/player/Dash/DashDust/DashDust04.png" id="6_l71n6"]
 [ext_resource type="Script" uid="uid://cq02jdw0se72a" path="res://scripts/player/states/jump_state.gd" id="6_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://md720x2gv6e3" path="res://assets/player/Dash/DashDust/DashDust05.png" id="7_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://dwfahow3mllwl" path="res://assets/player/Jump/Land/Land02.png" id="7_oprun"]
+[ext_resource type="Texture2D" uid="uid://blrqrloh65cp3" path="res://assets/player/Dash/DashDust/DashDust06.png" id="8_ujl30"]
+[ext_resource type="Texture2D" uid="uid://c45m5pq4x5smp" path="res://assets/player/Dash/DashDust/DashDust07.png" id="9_31cv2"]
+[ext_resource type="Script" uid="uid://gtehbfn6kfpj" path="res://scripts/player/states/dash_state.gd" id="12_f1ej7"]
 [ext_resource type="FontFile" uid="uid://ctpbh2u36ff41" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="13_f1ej7"]
 [ext_resource type="Script" uid="uid://c8kdkyylmybrh" path="res://scripts/debug/state_debug_label.gd" id="13_jej6c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(96, 1176, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl8cc"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(0, 1260, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_487ah"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(96, 1260, 96, 84)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_dqkch")
@@ -84,6 +104,29 @@ region = Rect2(672, 168, 96, 84)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xadyu"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnwbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnwbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl8cc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_487ah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl8cc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl8cc")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
@@ -175,6 +218,35 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxr5g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_i4ail")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_a38lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4ni07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_l71n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ke2ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_31cv2")
+}],
+"loop": 0,
+"name": &"dash_dust",
+"speed": 12.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dxr5g"]
 radius = 7.0
 height = 34.0
@@ -192,6 +264,112 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EffectSprite:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash_dust"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectSprite:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4r5pv"]
+resource_name = "dash"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EffectSprite:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash_dust"]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EffectSprite")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EffectSprite:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.26666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("StateMachine/Dash")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"set_dust_fx"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_jej6c"]
@@ -380,6 +558,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oprun"]
 _data = {
 &"RESET": SubResource("Animation_3v2ag"),
+&"dash": SubResource("Animation_4r5pv"),
 &"idle": SubResource("Animation_jej6c"),
 &"jump_fall": SubResource("Animation_a8ls1"),
 &"jump_mid": SubResource("Animation_qfm1y"),
@@ -388,11 +567,11 @@ _data = {
 &"move": SubResource("Animation_f1ej7")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fulsm"]
+animation = &"dash"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oprun"]
 animation = &"jump_fall"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a8ls1"]
-animation = &"jump_mid"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qfm1y"]
 animation = &"jump_rise"
@@ -426,30 +605,43 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fulsm"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4r5pv"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l71n6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1ej7"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke2ow"]
+priority = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujl30"]
+priority = 2
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_31cv2"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xadyu"]
-states/Start/position = Vector2(251, 100)
+states/Start/position = Vector2(117, 199)
+states/dash/node = SubResource("AnimationNodeAnimation_fulsm")
+states/dash/position = Vector2(419, 81)
 states/jump_fall/node = SubResource("AnimationNodeAnimation_oprun")
-states/jump_fall/position = Vector2(562, 10)
-states/jump_mid/node = SubResource("AnimationNodeAnimation_a8ls1")
-states/jump_mid/position = Vector2(562, -72)
+states/jump_fall/position = Vector2(560, -42)
 states/jump_rise/node = SubResource("AnimationNodeAnimation_qfm1y")
-states/jump_rise/position = Vector2(397, -72)
+states/jump_rise/position = Vector2(274, -42)
 states/land/node = SubResource("AnimationNodeAnimation_4r5pv")
-states/land/position = Vector2(562, 100)
+states/land/position = Vector2(560, 199)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_oprun")
-states/move/position = Vector2(397, 100)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "jump_rise", SubResource("AnimationNodeStateMachineTransition_fulsm"), "jump_rise", "jump_mid", SubResource("AnimationNodeStateMachineTransition_4r5pv"), "jump_mid", "jump_fall", SubResource("AnimationNodeStateMachineTransition_i4ail"), "land", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump_fall", "land", SubResource("AnimationNodeStateMachineTransition_4ni07")]
-graph_offset = Vector2(-66, -109)
+states/move/position = Vector2(274, 199)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "jump_rise", SubResource("AnimationNodeStateMachineTransition_fulsm"), "land", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump_fall", "land", SubResource("AnimationNodeStateMachineTransition_4ni07"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "jump_rise", "dash", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "dash", "jump_fall", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump_rise", "jump_fall", SubResource("AnimationNodeStateMachineTransition_i4ail"), "jump_fall", "dash", SubResource("AnimationNodeStateMachineTransition_31cv2")]
+graph_offset = Vector2(-94, -97)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
 font = ExtResource("13_f1ej7")
@@ -466,6 +658,13 @@ sprite_frames = SubResource("SpriteFrames_xadyu")
 animation = &"idle"
 autoplay = "idle"
 
+[node name="EffectSprite" type="AnimatedSprite2D" parent="." unique_id=382797027]
+unique_name_in_owner = true
+visible = false
+top_level = true
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+animation = &"dash_dust"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622036307]
 position = Vector2(0, 25)
 shape = SubResource("CapsuleShape2D_dxr5g")
@@ -476,6 +675,7 @@ shape = SubResource("CapsuleShape2D_dxr5g")
 libraries/ = SubResource("AnimationLibrary_oprun")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1033550240]
+active = false
 tree_root = SubResource("AnimationNodeStateMachine_xadyu")
 anim_player = NodePath("../AnimationPlayer")
 parameters/move/blend_position = 0.0
@@ -486,22 +686,31 @@ script = ExtResource("3_qlg0r")
 player = NodePath("..")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1342911560 node_paths=PackedStringArray("move_state", "jump_state")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1342911560 node_paths=PackedStringArray("move_state", "jump_state", "dash_state")]
 script = ExtResource("4_qlg0r")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
+dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://dfyf7om5n03s2"
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("idle_state", "jump_state")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("idle_state", "jump_state", "dash_state")]
 script = ExtResource("5_tuyoq")
 idle_state = NodePath("../Idle")
 jump_state = NodePath("../Jump")
+dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://cuyn3x2sd7bx2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "dash_state")]
 script = ExtResource("6_tuyoq")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
+dash_state = NodePath("../Dash")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("idle_state", "move_state", "jump_state")]
+script = ExtResource("12_f1ej7")
+idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
+jump_state = NodePath("../Jump")
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=937391624 node_paths=PackedStringArray("state_machine")]
 z_index = 1
@@ -518,3 +727,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_jej6c")
 state_machine = NodePath("../StateMachine")
+
+[node name="DashCooldownTimer" type="Timer" parent="." unique_id=2039617012]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
