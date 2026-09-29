@@ -3,7 +3,12 @@ extends State
 
 @export var idle_state: State
 @export var jump_state: State
+@export var fall_state: State
 @export var dash_state: State
+
+
+func enter() -> void:
+	player.playback.travel("move")
 
 
 func physics_update(delta: float) -> void:
@@ -16,12 +21,14 @@ func physics_update(delta: float) -> void:
 			player.direction.x * player.speed,
 			player.acceleration * delta
 		)
+	elif not player.is_on_floor():
+		state_machine.change_state(fall_state)
 	else:
 		state_machine.change_state(idle_state)
 
 
 func handle_input(event: InputEvent):
-	if Input.is_action_pressed("jump"):
+	if event.is_action_pressed("jump"):
 		if player.is_on_floor() or not player.coyote_timer.is_stopped():
 			state_machine.change_state(jump_state)
 

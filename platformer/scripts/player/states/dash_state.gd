@@ -4,6 +4,7 @@ extends State
 @export var idle_state: State
 @export var move_state: State
 @export var jump_state: State
+@export var fall_state: State
 
 @export var dash_speed    : float = 500.0
 @export var dash_timer    : float = 1.0
@@ -38,7 +39,7 @@ func physics_update(delta: float) -> void:
             else:
                 state_machine.change_state(idle_state)
         else:
-            state_machine.change_state(jump_state)
+            state_machine.change_state(fall_state)
 
 
 func set_dust_fx() -> void:

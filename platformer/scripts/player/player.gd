@@ -4,7 +4,6 @@ extends CharacterBody2D
 @export var speed         : float =   200.0
 @export var acceleration  : float =  1400.0
 @export var deceleration  : float =  2200.0
-@export var jump_velocity : float =  -500.0
 
 var gravity    : float = 1000.0
 var dir_facing : float = 1.0
@@ -25,6 +24,9 @@ var was_on_floor : bool = true
 func _ready() -> void:
 	animation_tree.active = true
 
+	if state_machine.initial_state:
+		state_machine.change_state(state_machine.initial_state)
+
 
 func _physics_process(_delta: float) -> void:
 	direction.x = Input.get_axis("left", "right")
@@ -38,7 +40,6 @@ func _physics_process(_delta: float) -> void:
 
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start()
-		print("coyote timer started")
 
 
 func apply_gravity(delta: float) -> void:
@@ -48,6 +49,12 @@ func apply_gravity(delta: float) -> void:
 
 func update_animations():
 	animation_tree.set("parameters/move/blend_position", direction.x)
+
+	if state_machine.current_state is JumpState:
+		animation_tree.set("parameters/jump/blend_position", clamp(velocity.y / 600.0, -1.0, 1.0))
+
+	elif state_machine.current_state is FallState:
+		animation_tree.set("parameters/jump/blend_position", 1.0)
 
 
 func update_dir_facing():
