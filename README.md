@@ -6,9 +6,10 @@
 - [x] Jump
 - [x] Fall
 - [x] Dash
-- [ ] Double Jump
+- [x] Double Jump
 - [ ] Wall Climb
 - [ ] Ledge Grab
 - [x] Coyote Time
 - [x] Variable Jump Height
 - [ ] Jump Buffering
+- [ ] Float
