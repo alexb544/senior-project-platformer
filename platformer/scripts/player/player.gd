@@ -9,8 +9,9 @@ var gravity    : float = 1000.0
 var dir_facing : float = 1.0
 var direction  : Vector2 = Vector2.ZERO
 
-var has_dashed   : bool = false
-var was_on_floor : bool = true
+var has_dashed      : bool = false
+var was_on_floor    : bool = true
+var can_double_jump : bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var state_machine: StateMachine = %StateMachine
@@ -32,12 +33,18 @@ func _physics_process(_delta: float) -> void:
 	direction.x = Input.get_axis("left", "right")
 	was_on_floor = is_on_floor()
 
+	# prevents the player's sprite from turning mid-dash
 	if direction.x != 0 and state_machine.current_state != DashState:
 		dir_facing = direction.x
+	
+	# reset double jump
+	if is_on_floor():
+		can_double_jump = true
 
 	move_and_slide()
 	update_animations()
 
+	# must check after move_and_slide() to see if player fell
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start()
 

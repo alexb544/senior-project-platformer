@@ -5,6 +5,7 @@ extends State
 @export var move_state: State
 @export var fall_state: State
 @export var dash_state: State
+@export var double_jump_state: State
 
 @export var jump_velocity     : float = -500.0
 @export var jump_deceleration : float = 1500.0
@@ -45,5 +46,8 @@ func physics_update(delta: float) -> void:
 
 
 func handle_input(event: InputEvent) -> void:
-    if event.is_action_pressed("dash") and !player.has_dashed:
+    if event.is_action_pressed("dash") and not player.has_dashed:
         state_machine.change_state(dash_state)
+    
+    elif event.is_action_pressed("jump") and player.can_double_jump:
+        state_machine.change_state(double_jump_state)
