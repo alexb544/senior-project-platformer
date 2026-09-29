@@ -13,9 +13,6 @@ func _ready() -> void:
 			child.state_machine = self
 			child.player = player
 
-	if initial_state:
-		change_state(initial_state)
-
 
 func _process(delta: float) -> void:
 	if current_state:

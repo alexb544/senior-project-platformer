@@ -6,6 +6,10 @@ extends State
 @export var dash_state: State
 
 
+func enter() -> void:
+	player.playback.travel("move")
+
+
 func physics_update(delta: float) -> void:
 	player.velocity.x = move_toward(
 		player.velocity.x,
@@ -18,9 +22,8 @@ func physics_update(delta: float) -> void:
 
 
 func handle_input(event: InputEvent):
-	if Input.is_action_pressed("jump"):
-		if player.is_on_floor() or not player.coyote_timer.is_stopped():
-			state_machine.change_state(jump_state)
+	if event.is_action_pressed("jump") and player.is_on_floor():
+		state_machine.change_state(jump_state)
 
 	if event.is_action_pressed("dash") and !player.has_dashed:
 		state_machine.change_state(dash_state)

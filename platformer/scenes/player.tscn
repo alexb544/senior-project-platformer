@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://gtehbfn6kfpj" path="res://scripts/player/states/dash_state.gd" id="12_f1ej7"]
 [ext_resource type="FontFile" uid="uid://ctpbh2u36ff41" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="13_f1ej7"]
 [ext_resource type="Script" uid="uid://c8kdkyylmybrh" path="res://scripts/debug/state_debug_label.gd" id="13_jej6c"]
+[ext_resource type="Script" uid="uid://dvwr68h2rcnhb" path="res://scripts/player/states/fall_state.gd" id="20_a38lo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
 atlas = ExtResource("2_dqkch")
@@ -570,14 +571,27 @@ _data = {
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fulsm"]
 animation = &"dash"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oprun"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a38lo"]
 animation = &"jump_fall"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qfm1y"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ni07"]
 animation = &"jump_rise"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4r5pv"]
-animation = &"land"
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l71n6"]
+animation = &"jump_mid"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ke2ow"]
+value_label = "verticle velocity"
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_a38lo")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"jump_fall"
+blend_point_1/node = SubResource("AnimationNodeAnimation_4ni07")
+blend_point_1/pos = -1.0
+blend_point_1/name = &"jump_rise"
+blend_point_2/node = SubResource("AnimationNodeAnimation_l71n6")
+blend_point_2/pos = 0.0
+blend_point_2/name = &"jump_mid"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3v2ag"]
 animation = &"idle"
@@ -603,44 +617,32 @@ blend_point_2/name = &"move 2"
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60mlk"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fulsm"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l71n6"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1ej7"]
 switch_mode = 2
-advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke2ow"]
 priority = 2
+switch_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujl30"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_31cv2"]
-priority = 2
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xadyu"]
+states/End/position = Vector2(804, 100)
 states/Start/position = Vector2(117, 199)
 states/dash/node = SubResource("AnimationNodeAnimation_fulsm")
-states/dash/position = Vector2(419, 81)
-states/jump_fall/node = SubResource("AnimationNodeAnimation_oprun")
-states/jump_fall/position = Vector2(560, -42)
-states/jump_rise/node = SubResource("AnimationNodeAnimation_qfm1y")
-states/jump_rise/position = Vector2(274, -42)
-states/land/node = SubResource("AnimationNodeAnimation_4r5pv")
-states/land/position = Vector2(560, 199)
+states/dash/position = Vector2(523, 100)
+states/jump/node = SubResource("AnimationNodeBlendSpace1D_ke2ow")
+states/jump/position = Vector2(274, 11)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_oprun")
 states/move/position = Vector2(274, 199)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "jump_rise", SubResource("AnimationNodeStateMachineTransition_fulsm"), "land", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump_fall", "land", SubResource("AnimationNodeStateMachineTransition_4ni07"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "jump_rise", "dash", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "dash", "jump_fall", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump_rise", "jump_fall", SubResource("AnimationNodeStateMachineTransition_i4ail"), "jump_fall", "dash", SubResource("AnimationNodeStateMachineTransition_31cv2")]
-graph_offset = Vector2(-94, -97)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "dash", "jump", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "jump", "dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_a38lo")]
+graph_offset = Vector2(-238, -43)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
 font = ExtResource("13_f1ej7")
@@ -677,6 +679,7 @@ libraries/ = SubResource("AnimationLibrary_oprun")
 active = false
 tree_root = SubResource("AnimationNodeStateMachine_xadyu")
 anim_player = NodePath("../AnimationPlayer")
+parameters/jump/blend_position = -0.0008326173
 parameters/move/blend_position = 0.0
 
 [node name="StateMachine" type="Node" parent="." unique_id=921650247 node_paths=PackedStringArray("player", "initial_state")]
@@ -692,24 +695,34 @@ jump_state = NodePath("../Jump")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://dfyf7om5n03s2"
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("idle_state", "jump_state", "dash_state")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "dash_state")]
 script = ExtResource("5_tuyoq")
 idle_state = NodePath("../Idle")
 jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://cuyn3x2sd7bx2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "dash_state")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state")]
 script = ExtResource("6_tuyoq")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
+fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 
-[node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("idle_state", "move_state", "jump_state")]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "dash_state")]
+script = ExtResource("20_a38lo")
+idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
+jump_state = NodePath("../Jump")
+dash_state = NodePath("../Dash")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "fall_state")]
 script = ExtResource("12_f1ej7")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
 
 [node name="DashCooldownTimer" type="Timer" parent="." unique_id=2039617012]
 unique_name_in_owner = true
@@ -718,6 +731,7 @@ one_shot = true
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=1270176947]
 unique_name_in_owner = true
+process_callback = 0
 wait_time = 0.1
 one_shot = true
 
