@@ -22,6 +22,7 @@
 [ext_resource type="FontFile" uid="uid://ctpbh2u36ff41" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="13_f1ej7"]
 [ext_resource type="Script" uid="uid://c8kdkyylmybrh" path="res://scripts/debug/state_debug_label.gd" id="13_jej6c"]
 [ext_resource type="Script" uid="uid://dvwr68h2rcnhb" path="res://scripts/player/states/fall_state.gd" id="20_a38lo"]
+[ext_resource type="Script" uid="uid://k8kpk8o4wuep" path="res://scenes/double_jump_state.gd" id="21_4ni07"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
 atlas = ExtResource("2_dqkch")
@@ -703,19 +704,21 @@ fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://cuyn3x2sd7bx2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state", "double_jump_state")]
 script = ExtResource("6_tuyoq")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
+double_jump_state = NodePath("../DoubleJump")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "dash_state")]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "dash_state", "double_jump_state")]
 script = ExtResource("20_a38lo")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
 dash_state = NodePath("../Dash")
+double_jump_state = NodePath("../DoubleJump")
 
 [node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "fall_state")]
 script = ExtResource("12_f1ej7")
@@ -723,6 +726,13 @@ idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
+
+[node name="DoubleJump" type="Node" parent="StateMachine" unique_id=52496050 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state")]
+script = ExtResource("21_4ni07")
+idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
+fall_state = NodePath("../Fall")
+dash_state = NodePath("../Dash")
 
 [node name="DashCooldownTimer" type="Timer" parent="." unique_id=2039617012]
 unique_name_in_owner = true

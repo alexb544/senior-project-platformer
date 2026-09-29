@@ -5,6 +5,7 @@ extends State
 @export var move_state: State
 @export var jump_state: State
 @export var dash_state: State
+@export var double_jump_state: State
 
 @export var fall_velocity : float = 1500.0
 @export var fall_gravity  : float = 1500.0
@@ -41,5 +42,8 @@ func handle_input(event: InputEvent):
 	if event.is_action_pressed("dash") and !player.has_dashed:
 		state_machine.change_state(dash_state)
 
-	elif event.is_action_pressed("jump") and not player.coyote_timer.is_stopped():
-		state_machine.change_state(jump_state)
+	elif event.is_action_pressed("jump"): 
+		if not player.coyote_timer.is_stopped():
+			state_machine.change_state(jump_state)
+		elif player.can_double_jump:
+			state_machine.change_state(double_jump_state)
