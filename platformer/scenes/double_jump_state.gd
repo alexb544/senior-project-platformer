@@ -11,7 +11,7 @@ extends State
 
 
 func enter() -> void:
-    # play animation
+    player.playback.travel("double_jump")
     player.velocity.y = double_jump_velocity
     player.can_double_jump = false
 
