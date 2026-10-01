@@ -6,6 +6,7 @@ extends State
 @export var jump_state: State
 @export var dash_state: State
 @export var double_jump_state: State
+@export var ledge_climb_state: State
 
 @export var fall_velocity : float = 1500.0
 @export var fall_gravity  : float = 1500.0
@@ -16,7 +17,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-	player.update_dir_facing()
+	player.handle_movement()
 
 	player.velocity.y = move_toward(
 		player.velocity.y,
@@ -36,6 +37,9 @@ func physics_update(delta: float) -> void:
 		else:
 			player.playback.travel("land")
 			state_machine.change_state(idle_state)
+			
+	elif player.is_input_toward_facing() and player.is_ledge() and player.is_space():
+		state_machine.change_state(ledge_climb_state)
 
 
 func handle_input(event: InputEvent):
