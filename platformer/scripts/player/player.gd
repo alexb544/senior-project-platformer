@@ -101,13 +101,5 @@ func is_space() -> bool:
 
 
 func get_ledge_climb_offset() -> Vector2:
-	var ledge_position := ledge_climb_ray_cast.get_collision_point()
 	var shape := collision_shape.shape as CapsuleShape2D
-
-	var bottom_offset := collision_shape.position.y + shape.height * 0.5
-	var horizontal_offset := shape.radius * 2.0 - 10
-
-	return Vector2(
-		ledge_position.x + horizontal_offset * dir_facing, 
-		ledge_position.y - bottom_offset
-	)
+	return Vector2(shape.radius * 2.0, -shape.height * 0.5)

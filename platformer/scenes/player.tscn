@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://cq02jdw0se72a" path="res://scripts/player/states/jump_state.gd" id="6_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://md720x2gv6e3" path="res://assets/player/Dash/DashDust/DashDust05.png" id="7_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://dwfahow3mllwl" path="res://assets/player/Jump/Land/Land02.png" id="7_oprun"]
-[ext_resource type="Texture2D" uid="uid://dj3hb4umlpim1" path="res://assets/player/LedgeClimb/LedgeClimb08.png" id="8_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://blrqrloh65cp3" path="res://assets/player/Dash/DashDust/DashDust06.png" id="8_ujl30"]
 [ext_resource type="Texture2D" uid="uid://c45m5pq4x5smp" path="res://assets/player/Dash/DashDust/DashDust07.png" id="9_31cv2"]
 [ext_resource type="Script" uid="uid://gtehbfn6kfpj" path="res://scripts/player/states/dash_state.gd" id="12_f1ej7"]
@@ -25,6 +24,7 @@
 [ext_resource type="Script" uid="uid://dvwr68h2rcnhb" path="res://scripts/player/states/fall_state.gd" id="20_a38lo"]
 [ext_resource type="Script" uid="uid://k8kpk8o4wuep" path="res://scripts/player/states/double_jump_state.gd" id="21_4ni07"]
 [ext_resource type="Script" uid="uid://ddtgg2uv3td4s" path="res://scripts/player/states/ledge_climb_state.gd" id="22_l71n6"]
+[ext_resource type="Script" uid="uid://ddb7ciea8qsmt" path="res://scripts/player/states/ledge_jump_state.gd" id="24_ujl30"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
 atlas = ExtResource("2_dqkch")
@@ -325,20 +325,17 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fdfoy")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_hhpqf")
 }, {
-"duration": 1.0,
+"duration": 0.6,
 "texture": SubResource("AtlasTexture_g5jhy")
 }, {
-"duration": 1.0,
+"duration": 0.4,
 "texture": SubResource("AtlasTexture_holxr")
 }, {
-"duration": 1.0,
+"duration": 0.2,
 "texture": SubResource("AtlasTexture_mx1m4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_ke2ow")
 }],
 "loop": 0,
 "name": &"ledge_climb",
@@ -467,6 +464,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_4r5pv"]
@@ -761,6 +770,18 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 19)]
+}
 
 [sub_resource type="Animation" id="Animation_f1ej7"]
 resource_name = "move"
@@ -958,6 +979,7 @@ collision_mask = 6
 script = ExtResource("1_qhqgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1776647810]
+position = Vector2(0, -22)
 sprite_frames = SubResource("SpriteFrames_xadyu")
 animation = &"idle"
 autoplay = "idle"
@@ -973,7 +995,6 @@ animation = &"dash_dust"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622036307]
-position = Vector2(0, 22)
 shape = SubResource("CapsuleShape2D_dxr5g")
 metadata/_edit_lock_ = true
 
@@ -1015,13 +1036,14 @@ fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://cuyn3x2sd7bx2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state", "double_jump_state")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state", "double_jump_state", "ledge_climb_state")]
 script = ExtResource("6_tuyoq")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 double_jump_state = NodePath("../DoubleJump")
+ledge_climb_state = NodePath("../LedgeClimb")
 
 [node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "dash_state", "double_jump_state", "ledge_climb_state")]
 script = ExtResource("20_a38lo")
@@ -1046,10 +1068,17 @@ move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 
-[node name="LedgeClimb" type="Node" parent="StateMachine" unique_id=1060512066 node_paths=PackedStringArray("idle_state", "double_jump")]
+[node name="LedgeClimb" type="Node" parent="StateMachine" unique_id=1060512066 node_paths=PackedStringArray("idle_state", "ledge_jump_state")]
 script = ExtResource("22_l71n6")
 idle_state = NodePath("../Idle")
-double_jump = NodePath("../DoubleJump")
+ledge_jump_state = NodePath("../LedgeJump")
+
+[node name="LedgeJump" type="Node" parent="StateMachine" unique_id=1667054165 node_paths=PackedStringArray("idle_state", "jump_state", "double_jump_state", "fall_state")]
+script = ExtResource("24_ujl30")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+double_jump_state = NodePath("../DoubleJump")
+fall_state = NodePath("../Fall")
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=937391624 node_paths=PackedStringArray("state_machine")]
 z_index = 1
@@ -1080,13 +1109,14 @@ one_shot = true
 
 [node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1370853350]
 unique_name_in_owner = true
-target_position = Vector2(24, 12)
+position = Vector2(2, -20)
+target_position = Vector2(14, 9)
 collision_mask = 2
 
 [node name="LedgeSpaceRayCast" type="RayCast2D" parent="." unique_id=959050657]
 unique_name_in_owner = true
-position = Vector2(-21, 42)
-target_position = Vector2(0, -41)
+position = Vector2(-17, 18)
+target_position = Vector2(0, -37)
 collision_mask = 2
 
 [connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
