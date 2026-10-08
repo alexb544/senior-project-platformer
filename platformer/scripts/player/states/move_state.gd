@@ -13,7 +13,7 @@ func enter() -> void:
 
 func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
-	player.update_dir_facing()
+	player.handle_movement()
 
 	if player.direction.x:
 		player.velocity.x = move_toward(
@@ -21,10 +21,11 @@ func physics_update(delta: float) -> void:
 			player.direction.x * player.speed,
 			player.acceleration * delta
 		)
-	elif not player.is_on_floor():
-		state_machine.change_state(fall_state)
 	else:
 		state_machine.change_state(idle_state)
+
+	if not player.is_on_floor():
+		state_machine.change_state(fall_state)
 
 
 func handle_input(event: InputEvent):

@@ -17,7 +17,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-    player.update_dir_facing()
+    player.handle_movement()
 
     player.velocity.y = move_toward(
         player.velocity.y,
