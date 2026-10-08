@@ -25,6 +25,7 @@ var can_double_jump : bool = false
 @onready var collision_shape      : CollisionShape2D = $CollisionShape2D
 @onready var ledge_climb_ray_cast : RayCast2D = %LedgeClimbRayCast
 @onready var ledge_space_ray_cast : RayCast2D = %LedgeSpaceRayCast
+@onready var wall_slide_ray_cast  : RayCast2D = %WallSlideRayCast
 
 
 func _ready() -> void:
@@ -66,18 +67,32 @@ func update_animations():
 		animation_tree.set("parameters/jump/blend_position", 1.0)
 
 
-func handle_movement():
-	if direction.x:
+func handle_movement(dir: float = 0.0) -> void:
+	if dir == 0:
+		dir = signf(Input.get_axis("left", "right"))
+	
+	set_facing_direction(dir)
+	velocity.x = dir * speed
+
+
+func set_facing_direction(dir_x: float) -> void:
+	if dir_x:
 		# prevent the player's sprite from turning mid-dash
 		if state_machine.current_state != DashState:
-			dir_facing = direction.x
+			dir_facing = dir_x
 
-		sprite.flip_h = direction.x < 0
+		sprite.flip_h = dir_x < 0
 
 		# update raycast for ledge grab
-		ledge_climb_ray_cast.position.x = direction.x * absf(ledge_climb_ray_cast.position.x)
-		ledge_climb_ray_cast.target_position.x = direction.x * absf(ledge_climb_ray_cast.target_position.x)
+		ledge_climb_ray_cast.position.x = dir_x * absf(ledge_climb_ray_cast.position.x)
+		ledge_climb_ray_cast.target_position.x = dir_x * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
+
+		# update raycast for wall slide
+		wall_slide_ray_cast.position.x = dir_x * absf(wall_slide_ray_cast.position.x)
+		wall_slide_ray_cast.target_position.x = dir_x * absf(wall_slide_ray_cast.target_position.x)
+		wall_slide_ray_cast.force_raycast_update()
+
 
 
 func _on_dash_cooldown_timer_timeout() -> void:
@@ -103,3 +118,7 @@ func is_space() -> bool:
 func get_ledge_climb_offset() -> Vector2:
 	var shape := collision_shape.shape as CapsuleShape2D
 	return Vector2(shape.radius * 2.0, -shape.height * 0.5)
+
+
+func can_wall_slide() -> bool:
+	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()

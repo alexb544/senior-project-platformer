@@ -2,12 +2,12 @@ class_name LedgeJumpState
 extends State
 
 @export var idle_state: State
+@export var fall_state: State
 @export var jump_state: State
 @export var double_jump_state: State
-@export var fall_state: State
 
-@export var ledge_jump_velocity : float = -500.0
-@export var jump_deceleration   : float = 1500.0
+@export var ledge_jump_velocity     : float = -500.0
+@export var ledge_jump_deceleration : float = 1500.0
 
 
 func enter() -> void:
@@ -20,7 +20,7 @@ func physics_update(delta: float) -> void:
     player.velocity.y = move_toward(
         player.velocity.y,
         0,
-        jump_deceleration * delta
+        ledge_jump_deceleration * delta
     )
     player.velocity.x = move_toward(
         player.velocity.x,
