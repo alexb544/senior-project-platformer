@@ -1,7 +1,6 @@
 class_name RunState
 extends State
 
-@export var idle_state: State
 @export var jump_state: State
 @export var fall_state: State
 @export var dash_state: State
@@ -9,20 +8,11 @@ extends State
 
 func enter() -> void:
 	player.playback.travel("move")
+	player.can_double_jump = true
 
 
 func physics_update(delta: float) -> void:
-	player.apply_gravity(delta)
-	player.handle_movement()
-
-	if player.direction.x:
-		player.velocity.x = move_toward(
-			player.velocity.x,
-			player.direction.x * player.speed,
-			player.acceleration * delta
-		)
-	else:
-		state_machine.change_state(idle_state)
+	player.handle_movement(delta)
 
 	if not player.is_on_floor():
 		state_machine.change_state(fall_state)

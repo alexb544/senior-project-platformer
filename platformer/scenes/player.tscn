@@ -521,44 +521,44 @@ tracks/2/keys = {
 "update": 1,
 "values": [&"dash_dust"]
 }
-tracks/3/type = "method"
+tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("EffectSprite")
+tracks/3/path = NodePath("EffectSprite:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"", 1.0, false],
-"method": &"play"
-}]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("EffectSprite:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.26666665),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StateMachine/Dash")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"set_dust_fx"
+}]
+}
 tracks/5/type = "method"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("StateMachine/Dash")
+tracks/5/path = NodePath("EffectSprite")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [],
-"method": &"set_dust_fx"
+"args": [&"", 1.0, false],
+"method": &"play"
 }]
 }
 
@@ -1014,9 +1014,9 @@ states/ledge_climb/position = Vector2(-196, -269)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_oprun")
 states/move/position = Vector2(-196, 32)
 states/wall_slide/node = SubResource("AnimationNodeAnimation_pf23h")
-states/wall_slide/position = Vector2(361, -269)
+states/wall_slide/position = Vector2(316, -264)
 transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "dash", "jump", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "jump", "dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump", "double_jump", SubResource("AnimationNodeStateMachineTransition_31cv2"), "double_jump", "jump", SubResource("AnimationNodeStateMachineTransition_pf23h"), "double_jump", "dash", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "dash", "double_jump", SubResource("AnimationNodeStateMachineTransition_wqfne"), "jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "ledge_climb", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "double_jump", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "wall_slide", "jump", SubResource("AnimationNodeStateMachineTransition_md1ol"), "wall_slide", "move", SubResource("AnimationNodeStateMachineTransition_bj30b"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "double_jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_hax0n"), "wall_slide", "double_jump", SubResource("AnimationNodeStateMachineTransition_t4otl"), "wall_slide", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "double_jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "ledge_climb", "double_jump", SubResource("AnimationNodeStateMachineTransition_2dvfe")]
-graph_offset = Vector2(-508.5428, -363)
+graph_offset = Vector2(-543.5428, -442)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
 font = ExtResource("13_f1ej7")
@@ -1042,6 +1042,7 @@ modulate = Color(18.892157, 18.892157, 18.892157, 1)
 top_level = true
 sprite_frames = SubResource("SpriteFrames_dxr5g")
 animation = &"dash_dust"
+offset = Vector2(0, -22)
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622036307]
@@ -1069,7 +1070,7 @@ parameters/move/blend_position = 0.0
 unique_name_in_owner = true
 script = ExtResource("3_qlg0r")
 player = NodePath("..")
-initial_state = NodePath("Idle")
+initial_state = NodePath("Move")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1342911560 node_paths=PackedStringArray("move_state", "jump_state", "dash_state")]
 script = ExtResource("4_qlg0r")
@@ -1078,26 +1079,23 @@ jump_state = NodePath("../Jump")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://dfyf7om5n03s2"
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("idle_state", "jump_state", "fall_state", "dash_state")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1895972436 node_paths=PackedStringArray("jump_state", "fall_state", "dash_state")]
 script = ExtResource("5_tuyoq")
-idle_state = NodePath("../Idle")
 jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 metadata/_custom_type_script = "uid://cuyn3x2sd7bx2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state", "double_jump_state", "ledge_climb_state")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=847308402 node_paths=PackedStringArray("move_state", "fall_state", "dash_state", "double_jump_state", "ledge_climb_state")]
 script = ExtResource("6_tuyoq")
-idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 double_jump_state = NodePath("../DoubleJump")
 ledge_climb_state = NodePath("../LedgeClimb")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "dash_state", "double_jump_state", "ledge_climb_state", "wall_slide_state")]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=560537879 node_paths=PackedStringArray("move_state", "jump_state", "dash_state", "double_jump_state", "ledge_climb_state", "wall_slide_state")]
 script = ExtResource("20_a38lo")
-idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
 dash_state = NodePath("../Dash")
@@ -1105,45 +1103,42 @@ double_jump_state = NodePath("../DoubleJump")
 ledge_climb_state = NodePath("../LedgeClimb")
 wall_slide_state = NodePath("../WallSlide")
 
-[node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("idle_state", "move_state", "jump_state", "fall_state")]
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1182738405 node_paths=PackedStringArray("move_state", "jump_state", "fall_state")]
 script = ExtResource("12_f1ej7")
-idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
 
-[node name="DoubleJump" type="Node" parent="StateMachine" unique_id=52496050 node_paths=PackedStringArray("idle_state", "move_state", "fall_state", "dash_state")]
+[node name="DoubleJump" type="Node" parent="StateMachine" unique_id=52496050 node_paths=PackedStringArray("move_state", "fall_state", "dash_state")]
 script = ExtResource("21_4ni07")
-idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 
-[node name="LedgeClimb" type="Node" parent="StateMachine" unique_id=1060512066 node_paths=PackedStringArray("idle_state", "ledge_jump_state")]
+[node name="LedgeClimb" type="Node" parent="StateMachine" unique_id=1060512066 node_paths=PackedStringArray("move_state", "ledge_jump_state")]
 script = ExtResource("22_l71n6")
-idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
 ledge_jump_state = NodePath("../LedgeJump")
 
-[node name="LedgeJump" type="Node" parent="StateMachine" unique_id=1667054165 node_paths=PackedStringArray("idle_state", "fall_state", "jump_state", "double_jump_state")]
+[node name="LedgeJump" type="Node" parent="StateMachine" unique_id=1667054165 node_paths=PackedStringArray("fall_state", "double_jump_state")]
 script = ExtResource("24_ujl30")
-idle_state = NodePath("../Idle")
 fall_state = NodePath("../Fall")
-jump_state = NodePath("../Jump")
 double_jump_state = NodePath("../DoubleJump")
 
-[node name="WallSlide" type="Node" parent="StateMachine" unique_id=747964667 node_paths=PackedStringArray("idle_state", "fall_state", "ledge_climb_state", "wall_jump_state")]
+[node name="WallSlide" type="Node" parent="StateMachine" unique_id=747964667 node_paths=PackedStringArray("move_state", "fall_state", "dash_state", "ledge_climb_state", "wall_jump_state")]
 script = ExtResource("24_31cv2")
-idle_state = NodePath("../Idle")
+move_state = NodePath("../Move")
 fall_state = NodePath("../Fall")
+dash_state = NodePath("../Dash")
 ledge_climb_state = NodePath("../LedgeClimb")
 wall_jump_state = NodePath("../WallJump")
 
-[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("idle_state", "jump_state", "double_jump_state", "fall_state")]
+[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("jump_state", "fall_state", "dash_state", "wall_slide_state")]
 script = ExtResource("25_pf23h")
-idle_state = NodePath("../Idle")
 jump_state = NodePath("../Jump")
-double_jump_state = NodePath("../DoubleJump")
 fall_state = NodePath("../Fall")
+dash_state = NodePath("../Dash")
+wall_slide_state = NodePath("../WallSlide")
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=937391624 node_paths=PackedStringArray("state_machine")]
 z_index = 1
@@ -1174,15 +1169,12 @@ one_shot = true
 
 [node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1370853350]
 unique_name_in_owner = true
-visible = false
-position = Vector2(2, -20)
-target_position = Vector2(13, 12)
+position = Vector2(2, -25)
+target_position = Vector2(37, 19)
 collision_mask = 2
-metadata/_edit_lock_ = true
 
 [node name="LedgeSpaceRayCast" type="RayCast2D" parent="." unique_id=959050657]
 unique_name_in_owner = true
-visible = false
 position = Vector2(-17, 18)
 target_position = Vector2(0, -37)
 collision_mask = 2
@@ -1190,8 +1182,8 @@ metadata/_edit_lock_ = true
 
 [node name="WallSlideRayCast" type="RayCast2D" parent="." unique_id=1258914780]
 unique_name_in_owner = true
-position = Vector2(0, -11)
-target_position = Vector2(17, 0)
+position = Vector2(0, -8)
+target_position = Vector2(16, 0)
 collision_mask = 2
 
 [connection signal="timeout" from="DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]

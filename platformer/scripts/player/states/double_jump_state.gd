@@ -1,7 +1,6 @@
 class_name DoubleJumpState
 extends State
 
-@export var idle_state: State
 @export var move_state: State
 @export var fall_state: State
 @export var dash_state: State
@@ -17,29 +16,19 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-    player.handle_movement()
-
     player.velocity.y = move_toward(
         player.velocity.y,
         0,
         double_jump_deceleration * delta
     )
+    player.handle_movement(delta)
 
-    player.velocity.x = move_toward(
-        player.velocity.x,
-        player.direction.x * player.speed,
-        player.acceleration * delta
-    )
-
-    if player.velocity.y >= 0:
+    if Input.is_action_just_released("jump") or player.velocity.y >= 0:
         player.velocity.y = 0
         state_machine.change_state(fall_state)
 
     if player.is_on_floor():
-        if player.direction.x:
-            state_machine.change_state(move_state)
-        else:
-            state_machine.change_state(idle_state)
+        state_machine.change_state(move_state)
 
 
 func handle_input(event: InputEvent) -> void:

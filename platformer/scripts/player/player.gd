@@ -1,13 +1,11 @@
 class_name Player
 extends CharacterBody2D
 
-@export var speed        : float =   200.0
+@export var base_speed   : float =   200.0
 @export var acceleration : float =  1400.0
 @export var deceleration : float =  2200.0
 
-var gravity    : float = 1000.0
-var dir_facing : float = 1.0
-var direction  : Vector2 = Vector2.ZERO
+var facing_direction : float = 1.0
 
 var has_dashed      : bool = false
 var was_on_floor    : bool = true
@@ -37,28 +35,18 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	direction.x = Input.get_axis("left", "right")
 	was_on_floor = is_on_floor()
 	
-	# reset double jump
-	if is_on_floor():
-		can_double_jump = true
-
 	move_and_slide()
 	update_animations()
 
-	# must check after move_and_slide() to see if player fell
+	# Check after move_and_slide() if player just fell
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start()
 
 
-func apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y += gravity * delta
-
-
 func update_animations():
-	animation_tree.set("parameters/move/blend_position", direction.x)
+	animation_tree.set("parameters/move/blend_position", velocity.x)
 
 	if state_machine.current_state is JumpState:
 		animation_tree.set("parameters/jump/blend_position", clamp(velocity.y / 600.0, -1.0, 1.0))
@@ -67,32 +55,34 @@ func update_animations():
 		animation_tree.set("parameters/jump/blend_position", 1.0)
 
 
-func handle_movement(dir: float = 0.0) -> void:
-	if dir == 0:
-		dir = signf(Input.get_axis("left", "right"))
+func handle_movement(delta: float = base_speed, input_direction: float = 0.0) -> void:
+	if input_direction == 0:
+		input_direction = signf(Input.get_axis("left", "right"))
 	
-	set_facing_direction(dir)
-	velocity.x = dir * speed
+	set_facing_direction(input_direction)
+	velocity.x = move_toward(
+		velocity.x,
+		input_direction * base_speed,
+		acceleration * delta
+	)
 
 
-func set_facing_direction(dir_x: float) -> void:
-	if dir_x:
-		# prevent the player's sprite from turning mid-dash
-		if state_machine.current_state != DashState:
-			dir_facing = dir_x
+func set_facing_direction(direction: float) -> void:
+	if direction:
+		if state_machine.current_state != DashState: # prevents sprite flip-h mid dash
+			facing_direction = direction
 
-		sprite.flip_h = dir_x < 0
+		sprite.flip_h = direction < 0
 
-		# update raycast for ledge grab
-		ledge_climb_ray_cast.position.x = dir_x * absf(ledge_climb_ray_cast.position.x)
-		ledge_climb_ray_cast.target_position.x = dir_x * absf(ledge_climb_ray_cast.target_position.x)
+		# Update ledge grab raycast
+		ledge_climb_ray_cast.position.x = direction * absf(ledge_climb_ray_cast.position.x)
+		ledge_climb_ray_cast.target_position.x = direction * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
 
-		# update raycast for wall slide
-		wall_slide_ray_cast.position.x = dir_x * absf(wall_slide_ray_cast.position.x)
-		wall_slide_ray_cast.target_position.x = dir_x * absf(wall_slide_ray_cast.target_position.x)
+		# Update wall slide raycast
+		wall_slide_ray_cast.position.x = direction * absf(wall_slide_ray_cast.position.x)
+		wall_slide_ray_cast.target_position.x = direction * absf(wall_slide_ray_cast.target_position.x)
 		wall_slide_ray_cast.force_raycast_update()
-
 
 
 func _on_dash_cooldown_timer_timeout() -> void:
@@ -100,7 +90,7 @@ func _on_dash_cooldown_timer_timeout() -> void:
 
 
 func is_input_toward_facing() -> bool:
-	return signf(Input.get_axis("left", "right")) == dir_facing
+	return signf(Input.get_axis("left", "right")) == facing_direction
 
 
 func is_ledge() -> bool:
