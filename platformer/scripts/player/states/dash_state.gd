@@ -4,39 +4,68 @@ extends State
 @export var move_state: State
 @export var jump_state: State
 @export var fall_state: State
+@export var ledge_climb_state: State
+@export var wall_slide_state: State
 
 @export var dash_speed    : float = 500.0
 @export var dash_timer    : float = 1.0
-@export var dash_duration : float = 0.15
+@export var dash_duration : float = 0.2 # match with dash animation time in AnimationPlayer
 
-var direction: float # ensures the player can't turn around mid-dash
+var dash_direction: float
 
 @onready var effect_sprite: AnimatedSprite2D = %EffectSprite
 
 
 func enter() -> void:
 	dash_timer = dash_duration
-	direction = player.facing_direction
-	player.velocity = Vector2.ZERO  # TODO: velocity.y instead?
+	dash_direction = player.facing_direction
+	player.velocity = Vector2.ZERO
 	player.playback.travel("dash")
 
 
 func exit() -> void:
-	player.has_dashed = true
-	player.dash_cooldown.start()
+	if not is_facing_wall_on_floor():
+		player.can_dash = false
+		player.dash_cooldown.start()
 
 
 func physics_update(delta: float) -> void:
-	player.velocity.x = direction * dash_speed
-	dash_timer -= delta
+	player.set_facing_direction(dash_direction)
 
-	if dash_timer <= 0:
-		if player.is_on_floor():
+	if not is_facing_wall_on_floor():
+		player.velocity.x = dash_direction * dash_speed
+		dash_timer -= delta
+
+		if dash_timer <= 0:
+			if player.is_on_floor():
+				state_machine.change_state(move_state)
+			else:
+				state_machine.change_state(fall_state)
+
+		elif player.is_ledge() and player.is_space():
+			state_machine.change_state(ledge_climb_state)
+
+		elif player.is_input_toward_facing() and player.can_wall_slide():
+			state_machine.change_state(wall_slide_state)
+
+	else:
+		player.velocity = Vector2.ZERO
+		player.playback.travel("dash_into_wall")
+
+		# wait until animation finishes or until an input is received
+		if not player.sprite.is_playing() or Input.get_axis("left", "right"):
+			player.playback.next()
 			state_machine.change_state(move_state)
-		else:
-			state_machine.change_state(fall_state)
+
+		elif Input.is_action_pressed("jump"):
+			player.playback.next()
+			state_machine.change_state(jump_state)
 
 
 func set_dust_fx() -> void:
-	effect_sprite.position = player.position
-	effect_sprite.flip_h = player.sprite.flip_h
+		effect_sprite.position = player.position
+		effect_sprite.flip_h = player.sprite.flip_h
+
+
+func is_facing_wall_on_floor() -> bool:
+	return player.wall_slide_ray_cast.is_colliding() and player.is_on_floor()

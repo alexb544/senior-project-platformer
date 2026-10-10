@@ -35,7 +35,7 @@ func physics_update(delta: float) -> void:
 
 
 func handle_input(event: InputEvent):
-	if event.is_action_pressed("dash") and !player.has_dashed:
+	if event.is_action_pressed("dash") and player.can_dash:
 		state_machine.change_state(dash_state)
 
 	elif Input.is_action_just_pressed("jump"):

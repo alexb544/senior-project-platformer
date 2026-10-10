@@ -1,4 +1,4 @@
-class_name RunState
+class_name MoveState
 extends State
 
 @export var jump_state: State
@@ -13,8 +13,11 @@ func enter() -> void:
 
 func physics_update(delta: float) -> void:
 	player.handle_movement(delta)
-
-	if not player.is_on_floor():
+	
+	if player.is_jump_buffered:
+		state_machine.change_state(jump_state)
+		
+	elif not player.is_on_floor():
 		state_machine.change_state(fall_state)
 
 
@@ -23,5 +26,5 @@ func handle_input(event: InputEvent):
 		if player.is_on_floor() or not player.coyote_timer.is_stopped():
 			state_machine.change_state(jump_state)
 
-	elif event.is_action_pressed("dash") and !player.has_dashed:
+	elif event.is_action_pressed("dash") and player.can_dash:
 		state_machine.change_state(dash_state)

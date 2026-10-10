@@ -21,6 +21,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
+	# Manually set velocity.y so handle_movement call isn't made until after distance calc
 	player.velocity.y = move_toward(
 		player.velocity.y,
 		0,
@@ -37,5 +38,5 @@ func physics_update(delta: float) -> void:
 		player.velocity.y = 0
 		state_machine.change_state(fall_state)
 
-	elif Input.is_action_just_pressed("dash") and not player.has_dashed:
+	elif Input.is_action_just_pressed("dash") and player.can_dash:
 		state_machine.change_state(dash_state)

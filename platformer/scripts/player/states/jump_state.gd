@@ -18,12 +18,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-	player.velocity.y = move_toward(
-		player.velocity.y,
-		0,
-		jump_deceleration * delta
-	)
-	player.handle_movement(delta)
+	player.handle_movement_vertical(delta, jump_deceleration)
 
 	if Input.is_action_just_released("jump") or player.velocity.y >= 0:
 		player.velocity.y = 0
@@ -37,7 +32,7 @@ func physics_update(delta: float) -> void:
 
 
 func handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("dash") and not player.has_dashed:
+	if event.is_action_pressed("dash") and player.can_dash:
 		state_machine.change_state(dash_state)
 
 	elif event.is_action_pressed("jump") and player.can_double_jump:
