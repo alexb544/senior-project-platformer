@@ -8,7 +8,7 @@ extends State
 @export var wall_slide_state: State
 
 @export var dash_speed    : float = 500.0
-@export var dash_timer    : float = 1.0
+@export var dash_timer    : float = 0.6
 @export var dash_duration : float = 0.2 # match with dash animation time in AnimationPlayer
 
 var dash_direction: float
@@ -21,7 +21,9 @@ func enter() -> void:
 	dash_direction = player.facing_direction
 	player.velocity = Vector2.ZERO
 	player.playback.travel("dash")
-	player.dash_cooldown.start()
+
+	if player.is_on_floor():
+		player.dash_cooldown.start()
 
 
 func exit() -> void:
@@ -35,6 +37,7 @@ func physics_update(delta: float) -> void:
 	if not is_facing_wall_on_floor():
 		player.velocity.x = dash_direction * dash_speed
 		dash_timer -= delta
+		
 		if dash_timer <= 0:
 			if player.is_on_floor():
 				player.velocity.x = 0

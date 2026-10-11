@@ -5,7 +5,7 @@ extends State
 @export var fall_state: State
 @export var dash_state: State
 
-@export var double_jump_velocity     : float = -450.0
+@export var double_jump_velocity     : float = -350.0
 @export var double_jump_deceleration : float = 1500.0
 
 
@@ -16,7 +16,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-    player.handle_jump(delta, double_jump_deceleration)
+    player.handle_jump(delta, double_jump_deceleration, 0, true)
 
     if Input.is_action_just_released("jump") or player.velocity.y >= 0:
         player.velocity.y = 0

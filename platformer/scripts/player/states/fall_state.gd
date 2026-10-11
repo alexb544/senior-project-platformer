@@ -8,8 +8,8 @@ extends State
 @export var ledge_climb_state: State
 @export var wall_slide_state: State
 
-@export var fall_velocity : float = 1500.0
-@export var fall_gravity  : float = 1500.0
+@export var fall_velocity : float =  600.0
+@export var fall_gravity  : float = 1800.0
 
 
 func enter() -> void:

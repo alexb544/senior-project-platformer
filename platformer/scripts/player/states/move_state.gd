@@ -10,9 +10,13 @@ func enter() -> void:
 	player.playback.travel("move")
 	player.can_double_jump = true
 
+	if not player.dash_cooldown.is_stopped():
+		player.can_dash = false
+	else:
+		player.can_dash = true
 
 func physics_update(delta: float) -> void:
-	player.handle_movement(delta)
+	player.handle_movement(delta, 0, true)
 	
 	if player.is_jump_buffered:
 		state_machine.change_state(jump_state)

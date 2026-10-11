@@ -1216,10 +1216,11 @@ script = ExtResource("22_l71n6")
 move_state = NodePath("../Move")
 ledge_jump_state = NodePath("../LedgeJump")
 
-[node name="LedgeJump" type="Node" parent="StateMachine" unique_id=1667054165 node_paths=PackedStringArray("fall_state", "double_jump_state")]
+[node name="LedgeJump" type="Node" parent="StateMachine" unique_id=1667054165 node_paths=PackedStringArray("fall_state", "double_jump_state", "dash_state")]
 script = ExtResource("24_ujl30")
 fall_state = NodePath("../Fall")
 double_jump_state = NodePath("../DoubleJump")
+dash_state = NodePath("../Dash")
 
 [node name="WallSlide" type="Node" parent="StateMachine" unique_id=747964667 node_paths=PackedStringArray("move_state", "fall_state", "dash_state", "ledge_climb_state", "wall_jump_state")]
 script = ExtResource("24_31cv2")
@@ -1229,16 +1230,18 @@ dash_state = NodePath("../Dash")
 ledge_climb_state = NodePath("../LedgeClimb")
 wall_jump_state = NodePath("../WallJump")
 
-[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("fall_state", "dash_state", "wall_slide_state")]
+[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("fall_state", "dash_state", "double_jump_state", "wall_slide_state")]
 script = ExtResource("25_pf23h")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
+double_jump_state = NodePath("../DoubleJump")
 wall_slide_state = NodePath("../WallSlide")
 
 [node name="Timers" type="Node" parent="." unique_id=684134700]
 
 [node name="DashCooldownTimer" type="Timer" parent="Timers" unique_id=2039617012]
 unique_name_in_owner = true
+process_callback = 0
 wait_time = 0.6
 one_shot = true
 

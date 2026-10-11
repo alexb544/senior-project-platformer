@@ -7,15 +7,15 @@ extends State
 @export var ledge_climb_state: State
 @export var wall_jump_state: State
 
-@export var wall_slide_gravity : float = 400.0
 @export var wall_slide_velocity: float = 500.0
+@export var wall_slide_gravity : float = 400.0
 
 
 func enter() -> void:
 	player.playback.travel("wall_slide")
 	player.velocity.y = 0
-	player.can_double_jump = true
 	player.can_dash = true
+	player.can_double_jump = true
 
 
 func physics_update(delta: float) -> void:

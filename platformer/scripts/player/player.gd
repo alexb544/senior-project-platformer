@@ -1,8 +1,13 @@
 class_name Player
 extends CharacterBody2D
 
-@export var base_speed   : float =  200.0
-@export var acceleration : float =  1400.0
+@export var base_speed        : float =  200.0
+@export var acceleration      : float = 1500.0
+@export var deceleration      : float = 2000.0
+@export var turn_acceleration : float = 4000.0
+
+@export var apex_threshold: float = 100.0
+@export var apex_gravity_multiplier: float = 0.40
 
 var facing_direction: float = 1.0
 
@@ -61,31 +66,45 @@ func update_animations():
 		animation_tree.set("parameters/jump/blend_position", 1.0)
 
 
-func handle_movement(delta: float, direction_x: float = 0.0) -> void:
+func handle_movement(delta: float, direction_x: float = 0.0, on_floor: bool = false) -> void:
 	if direction_x == 0:
 		direction_x = signf(Input.get_axis("left", "right"))
+
 	set_facing_direction(direction_x)
+
+	var current_acceleration := acceleration
+	if on_floor:
+		if direction_x == 0:
+			current_acceleration = deceleration
+		elif velocity.x * direction_x < 0.0:
+			current_acceleration = turn_acceleration
+
 	velocity.x = move_toward(
 		velocity.x, 
 		direction_x * base_speed, 
-		acceleration * delta
+		current_acceleration * delta
 	)
 
 
-func handle_jump(delta: float, deceleration: float, direction_x: float = 0.0) -> void:
+func handle_jump(delta: float, _deceleration: float, direction_x: float = 0.0, apex_hang: bool = false) -> void:
+	var current_deceleration := _deceleration
+	if apex_hang and absf(velocity.y) < apex_threshold:
+		current_deceleration *= apex_gravity_multiplier
+
 	velocity.y = move_toward(
 		velocity.y, 
 		0, 
-		deceleration * delta
+		current_deceleration * delta
 	)
 	handle_movement(delta, direction_x)
 
 
 func handle_fall(delta: float, fall_velocity: float, gravity: float, direction_x: float = 0.0):
+	var current_gravity := gravity
 	velocity.y = move_toward(
 		velocity.y,
 		fall_velocity,
-		gravity * delta
+		current_gravity * delta
 	)
 	handle_movement(delta, direction_x)
 
