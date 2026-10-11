@@ -65,13 +65,29 @@ func handle_movement(delta: float, direction_x: float = 0.0) -> void:
 	if direction_x == 0:
 		direction_x = signf(Input.get_axis("left", "right"))
 	set_facing_direction(direction_x)
-	velocity.x = move_toward(velocity.x, direction_x * base_speed, acceleration * delta)
+	velocity.x = move_toward(
+		velocity.x, 
+		direction_x * base_speed, 
+		acceleration * delta
+	)
 
 
-func handle_movement_vertical(delta: float, deceleration: float, direction_x: float = 0.0) -> void:
-	if deceleration:
-		velocity.y = move_toward(velocity.y, 0, deceleration * delta)
-		handle_movement(delta, direction_x)
+func handle_jump(delta: float, deceleration: float, direction_x: float = 0.0) -> void:
+	velocity.y = move_toward(
+		velocity.y, 
+		0, 
+		deceleration * delta
+	)
+	handle_movement(delta, direction_x)
+
+
+func handle_fall(delta: float, fall_velocity: float, gravity: float, direction_x: float = 0.0):
+	velocity.y = move_toward(
+		velocity.y,
+		fall_velocity,
+		gravity * delta
+	)
+	handle_movement(delta, direction_x)
 
 
 func set_facing_direction(direction: float) -> void:

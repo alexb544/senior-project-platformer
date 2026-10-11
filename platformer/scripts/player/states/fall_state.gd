@@ -17,12 +17,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-	player.velocity.y = move_toward(
-		player.velocity.y,
-		fall_velocity,
-		fall_gravity * delta
-	)
-	player.handle_movement(delta)
+	player.handle_fall(delta, fall_velocity, fall_gravity)
 
 	if player.is_on_floor():
 		state_machine.change_state(move_state)

@@ -21,12 +21,12 @@ func enter() -> void:
 	dash_direction = player.facing_direction
 	player.velocity = Vector2.ZERO
 	player.playback.travel("dash")
+	player.dash_cooldown.start()
 
 
 func exit() -> void:
 	if not is_facing_wall_on_floor():
 		player.can_dash = false
-		player.dash_cooldown.start()
 
 
 func physics_update(delta: float) -> void:
@@ -35,9 +35,9 @@ func physics_update(delta: float) -> void:
 	if not is_facing_wall_on_floor():
 		player.velocity.x = dash_direction * dash_speed
 		dash_timer -= delta
-
 		if dash_timer <= 0:
 			if player.is_on_floor():
+				player.velocity.x = 0
 				state_machine.change_state(move_state)
 			else:
 				state_machine.change_state(fall_state)
@@ -45,10 +45,10 @@ func physics_update(delta: float) -> void:
 		elif player.is_ledge() and player.is_space():
 			state_machine.change_state(ledge_climb_state)
 
-		elif player.is_input_toward_facing() and player.can_wall_slide():
+		elif player.can_wall_slide():
 			state_machine.change_state(wall_slide_state)
 
-	else:
+	else: # The player is too close to a wall on the floor to dash
 		player.velocity = Vector2.ZERO
 		player.playback.travel("dash_into_wall")
 

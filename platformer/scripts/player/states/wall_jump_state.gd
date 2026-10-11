@@ -1,42 +1,75 @@
 class_name WallJumpState
 extends State
 
-@export var jump_state: State
 @export var fall_state: State
 @export var dash_state: State
 @export var wall_slide_state: State
 
-@export var wall_jump_length       : float =   25.0
+@export var wall_jump_length       : float =   20.0
 @export var wall_jump_velocity     : float = -500.0
 @export var wall_jump_deceleration : float = 1500.0
+@export var jump_cut_velocity      : float = -150.0
+@export var recovery_acceleration  : float = 2500.0
 
-var saved_position : Vector2 = Vector2.ZERO
+var saved_position: Vector2 = Vector2.ZERO # position player jumped from (edge of wall)
+var jump_direction: float
+var pushing_away: bool
 
 
 func enter() -> void:
 	player.playback.travel("jump")
+	saved_position = player.global_position
+	pushing_away = true
+
+	jump_direction = signf(player.get_wall_normal().x)
 	player.velocity.y = wall_jump_velocity
-	player.set_facing_direction(-player.facing_direction)
-	saved_position = player.position
+	player.velocity.x = jump_direction * player.base_speed
+	player.set_facing_direction(jump_direction)
+
 
 
 func physics_update(delta: float) -> void:
-	# Manually set velocity.y so handle_movement call isn't made until after distance calc
-	player.velocity.y = move_toward(
-		player.velocity.y,
-		0,
-		wall_jump_deceleration * delta
-	)
-	var distance := absf(player.position.x - saved_position.x)
+	var distance := absf(player.global_position.x - saved_position.x)
 
-	if distance >= wall_jump_length or player.can_wall_slide():
-		state_machine.change_state(jump_state)
+	if pushing_away:
+		if not Input.is_action_pressed("jump") or distance >= wall_jump_length:
+			pushing_away = false
+
+	if pushing_away:
+		player.handle_jump(delta, wall_jump_deceleration, jump_direction)
 	else:
-		player.handle_movement(delta, player.facing_direction)
+		player.velocity.y = move_toward(
+			player.velocity.y,
+			0.0,
+			wall_jump_deceleration * delta
+		)
+		var direction := Input.get_axis("left", "right")
 
-	if Input.is_action_just_released("jump") or player.velocity.y >= 0:
-		player.velocity.y = 0
-		state_machine.change_state(fall_state)
+		player.velocity.x = move_toward(
+			player.velocity.x,
+			direction * player.base_speed,
+			recovery_acceleration * delta
+		)
 
-	elif Input.is_action_just_pressed("dash") and player.can_dash:
+		if direction != 0.0:
+			player.set_facing_direction(direction)
+
+	if player.velocity.y >= 0.0:
+		if player.can_wall_slide():
+			state_machine.change_state(wall_slide_state)
+		else:
+			state_machine.change_state(fall_state)
+
+
+func handle_input(event: InputEvent) -> void:
+	if event.is_action_released("jump"):
+		player.velocity.y = maxf(player.velocity.y, jump_cut_velocity)
+		pushing_away = false
+
+		var direction := Input.get_axis("left", "right")
+
+		if direction * jump_direction < 0.0:
+			player.velocity.x = direction * player.base_speed
+
+	if event.is_action_pressed("dash"):
 		state_machine.change_state(dash_state)

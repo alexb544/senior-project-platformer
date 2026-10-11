@@ -7,7 +7,7 @@ extends State
 @export var ledge_climb_state: State
 @export var wall_jump_state: State
 
-@export var wall_slide_gravity : float = 300.0
+@export var wall_slide_gravity : float = 400.0
 @export var wall_slide_velocity: float = 500.0
 
 
@@ -15,25 +15,26 @@ func enter() -> void:
 	player.playback.travel("wall_slide")
 	player.velocity.y = 0
 	player.can_double_jump = true
+	player.can_dash = true
 
 
 func physics_update(delta: float) -> void:
-	player.velocity.y = move_toward(
-		player.velocity.y,
-		wall_slide_velocity,
-		wall_slide_gravity * delta
-	)
-	player.handle_movement(delta, player.facing_direction)
-
+	if player.velocity.y <= 15.0: # slower descent at start
+		player.handle_fall(delta, wall_slide_velocity, 50.0, player.facing_direction)
+	else:
+		player.handle_fall(delta, wall_slide_velocity, wall_slide_gravity, player.facing_direction)
+	
 	if player.is_on_floor():
+		player.set_facing_direction(-player.facing_direction)
 		state_machine.change_state(move_state)
 
 	# Ledge climb if possible
-	elif player.is_ledge() and player.is_space():
+	elif player.is_ledge() and player.is_space(): 
 		state_machine.change_state(ledge_climb_state)
 
-	# if wall has a gap before floor
-	elif not player.can_wall_slide():
+	# if wall has a gap before floor player moves away from wall
+	elif not player.can_wall_slide() or Input.get_axis("left", "right") == -player.facing_direction:
+		player.set_facing_direction(-player.facing_direction)
 		state_machine.change_state(fall_state)
 
 	elif Input.is_action_just_pressed("jump"):
@@ -41,6 +42,7 @@ func physics_update(delta: float) -> void:
 
 
 func handle_input(event: InputEvent):
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and not player.is_input_toward_facing():
+		# face the player away from the wall
 		player.set_facing_direction(-player.facing_direction)
 		state_machine.change_state(dash_state)

@@ -14,7 +14,7 @@ func enter() -> void:
 
 
 func physics_update(delta: float) -> void:
-    player.handle_movement_vertical(delta, ledge_jump_deceleration)
+    player.handle_jump(delta, ledge_jump_deceleration)
 
     if Input.is_action_just_released("jump") or player.velocity.y >= 0:
         player.velocity.y = 0

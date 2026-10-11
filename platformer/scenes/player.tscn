@@ -59,6 +59,14 @@ region = Rect2(96, 3612, 96, 84)
 atlas = ExtResource("2_dqkch")
 region = Rect2(0, 3612, 96, 84)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs1tg"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(0, 1932, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha2mi"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(96, 1932, 96, 84)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
 atlas = ExtResource("2_dqkch")
 region = Rect2(480, 756, 96, 84)
@@ -123,12 +131,12 @@ region = Rect2(480, 0, 96, 84)
 atlas = ExtResource("2_dqkch")
 region = Rect2(576, 0, 96, 84)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
-atlas = ExtResource("5_jej6c")
-region = Rect2(0, 0, 96, 84)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
 atlas = ExtResource("4_3v2ag")
+region = Rect2(0, 0, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
+atlas = ExtResource("5_jej6c")
 region = Rect2(0, 0, 96, 84)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2dvfe"]
@@ -265,6 +273,12 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_cs1tg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha2mi")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }, {
 "duration": 1.0,
@@ -330,9 +344,6 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a38lo")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i4ail")
 }],
@@ -524,7 +535,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_4r5pv"]
 resource_name = "dash"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1218,9 +1229,8 @@ dash_state = NodePath("../Dash")
 ledge_climb_state = NodePath("../LedgeClimb")
 wall_jump_state = NodePath("../WallJump")
 
-[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("jump_state", "fall_state", "dash_state", "wall_slide_state")]
+[node name="WallJump" type="Node" parent="StateMachine" unique_id=296878804 node_paths=PackedStringArray("fall_state", "dash_state", "wall_slide_state")]
 script = ExtResource("25_pf23h")
-jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
 dash_state = NodePath("../Dash")
 wall_slide_state = NodePath("../WallSlide")
@@ -1263,7 +1273,7 @@ state_machine = NodePath("../StateMachine")
 [node name="LedgeClimbRayCast" type="RayCast2D" parent="." unique_id=1370853350]
 unique_name_in_owner = true
 position = Vector2(1, -23)
-target_position = Vector2(28, 23)
+target_position = Vector2(30, 29)
 collision_mask = 2
 
 [node name="LedgeSpaceRayCast" type="RayCast2D" parent="." unique_id=959050657]
@@ -1276,7 +1286,7 @@ metadata/_edit_lock_ = true
 [node name="WallSlideRayCast" type="RayCast2D" parent="." unique_id=1258914780]
 unique_name_in_owner = true
 position = Vector2(0, -8)
-target_position = Vector2(28, 0)
+target_position = Vector2(20, 0)
 collision_mask = 2
 
 [connection signal="timeout" from="Timers/DashCooldownTimer" to="." method="_on_dash_cooldown_timer_timeout"]
