@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d1c4wwrhec21m"]
+
+[ext_resource type="Script" uid="uid://b02x46up483b6" path="res://scripts/levels/finish_screen.gd" id="1_ll0in"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="2_mf8jw"]
+
+[sub_resource type="Theme" id="Theme_mf8jw"]
+default_font = ExtResource("2_mf8jw")
+
+[node name="FinishScreen" type="CanvasLayer" unique_id=1959925578]
+script = ExtResource("1_ll0in")
+
+[node name="PanelRoot" type="Control" parent="." unique_id=659639733]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MainPanel" type="Panel" parent="PanelRoot" unique_id=1693025191]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_mf8jw")
+
+[node name="ContentVBox" type="VBoxContainer" parent="PanelRoot/MainPanel" unique_id=1202658024]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -58.0
+offset_right = 83.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="CongratsLabel" type="Label" parent="PanelRoot/MainPanel/ContentVBox" unique_id=661350258]
+layout_mode = 2
+text = "Level Complete!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="PanelRoot/MainPanel/ContentVBox" unique_id=1758633203]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0:00"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="PanelRoot/MainPanel/ContentVBox" unique_id=340974767]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart Level"
+
+[node name="NextLevelButton" type="Button" parent="PanelRoot/MainPanel/ContentVBox" unique_id=816559398]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next Level"
