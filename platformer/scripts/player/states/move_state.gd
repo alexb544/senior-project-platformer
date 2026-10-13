@@ -1,7 +1,6 @@
-class_name RunState
+class_name MoveState
 extends State
 
-@export var idle_state: State
 @export var jump_state: State
 @export var fall_state: State
 @export var dash_state: State
@@ -9,22 +8,20 @@ extends State
 
 func enter() -> void:
 	player.playback.travel("move")
+	player.can_double_jump = true
 
+	if not player.dash_cooldown.is_stopped():
+		player.can_dash = false
+	else:
+		player.can_dash = true
 
 func physics_update(delta: float) -> void:
-	player.apply_gravity(delta)
-	player.handle_movement()
-
-	if player.direction.x:
-		player.velocity.x = move_toward(
-			player.velocity.x,
-			player.direction.x * player.speed,
-			player.acceleration * delta
-		)
-	else:
-		state_machine.change_state(idle_state)
-
-	if not player.is_on_floor():
+	player.handle_movement(delta, 0, true)
+	
+	if player.is_jump_buffered:
+		state_machine.change_state(jump_state)
+		
+	elif not player.is_on_floor():
 		state_machine.change_state(fall_state)
 
 
@@ -33,5 +30,5 @@ func handle_input(event: InputEvent):
 		if player.is_on_floor() or not player.coyote_timer.is_stopped():
 			state_machine.change_state(jump_state)
 
-	elif event.is_action_pressed("dash") and !player.has_dashed:
+	elif event.is_action_pressed("dash") and player.can_dash:
 		state_machine.change_state(dash_state)

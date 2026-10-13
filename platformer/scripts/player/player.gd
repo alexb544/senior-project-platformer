@@ -1,30 +1,37 @@
 class_name Player
 extends CharacterBody2D
 
-@export var speed        : float =   200.0
-@export var acceleration : float =  1400.0
-@export var deceleration : float =  2200.0
+@export var base_speed        : float =  200.0
+@export var acceleration      : float = 1500.0
+@export var deceleration      : float = 2000.0
+@export var turn_acceleration : float = 4000.0
 
-var gravity    : float = 1000.0
-var dir_facing : float = 1.0
-var direction  : Vector2 = Vector2.ZERO
+@export var apex_threshold: float = 100.0
+@export var apex_gravity_multiplier: float = 0.40
 
-var has_dashed      : bool = false
-var was_on_floor    : bool = true
-var can_double_jump : bool = false
+var facing_direction: float = 1.0
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+var is_jump_buffered : bool = false
+var can_double_jump  : bool = false
+var can_dash         : bool = true
+var was_on_floor     : bool = true
+
 @onready var state_machine: StateMachine = %StateMachine
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 @onready var camera: Camera2D = $Camera2D
 
-@onready var dash_cooldown : Timer = %DashCooldownTimer
-@onready var coyote_timer  : Timer = %CoyoteTimer
+# Timers
+@onready var dash_cooldown     : Timer = %DashCooldownTimer
+@onready var coyote_timer      : Timer = %CoyoteTimer
+@onready var jump_buffer_timer : Timer = %JumpBufferTimer
 
-@onready var collision_shape      : CollisionShape2D = $CollisionShape2D
+# RayCast2Ds
 @onready var ledge_climb_ray_cast : RayCast2D = %LedgeClimbRayCast
 @onready var ledge_space_ray_cast : RayCast2D = %LedgeSpaceRayCast
+@onready var wall_slide_ray_cast  : RayCast2D = %WallSlideRayCast
 
 
 func _ready() -> void:
@@ -36,56 +43,98 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	direction.x = Input.get_axis("left", "right")
 	was_on_floor = is_on_floor()
-	
-	# reset double jump
-	if is_on_floor():
-		can_double_jump = true
+
+	# Save jump input for buffer
+	if not is_on_floor() and Input.is_action_just_pressed("jump"):
+		is_jump_buffered = true
+		jump_buffer_timer.start()
 
 	move_and_slide()
 	update_animations()
 
-	# must check after move_and_slide() to see if player fell
+	# Check after move_and_slide() if player just fell
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
 		coyote_timer.start()
 
 
-func apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y += gravity * delta
-
-
 func update_animations():
-	animation_tree.set("parameters/move/blend_position", direction.x)
-
+	animation_tree.set("parameters/move/blend_position", velocity.x)
 	if state_machine.current_state is JumpState:
 		animation_tree.set("parameters/jump/blend_position", clamp(velocity.y / 600.0, -1.0, 1.0))
-
 	elif state_machine.current_state is FallState:
 		animation_tree.set("parameters/jump/blend_position", 1.0)
 
 
-func handle_movement():
-	if direction.x:
-		# prevent the player's sprite from turning mid-dash
-		if state_machine.current_state != DashState:
-			dir_facing = direction.x
+func handle_movement(delta: float, direction_x: float = 0.0, on_floor: bool = false) -> void:
+	if direction_x == 0:
+		direction_x = signf(Input.get_axis("left", "right"))
 
-		sprite.flip_h = direction.x < 0
+	set_facing_direction(direction_x)
 
-		# update raycast for ledge grab
-		ledge_climb_ray_cast.position.x = direction.x * absf(ledge_climb_ray_cast.position.x)
-		ledge_climb_ray_cast.target_position.x = direction.x * absf(ledge_climb_ray_cast.target_position.x)
+	var current_acceleration := acceleration
+	if on_floor:
+		if direction_x == 0:
+			current_acceleration = deceleration
+		elif velocity.x * direction_x < 0.0:
+			current_acceleration = turn_acceleration
+
+	velocity.x = move_toward(
+		velocity.x, 
+		direction_x * base_speed, 
+		current_acceleration * delta
+	)
+
+
+func handle_jump(delta: float, _deceleration: float, direction_x: float = 0.0, apex_hang: bool = false) -> void:
+	var current_deceleration := _deceleration
+	if apex_hang and absf(velocity.y) < apex_threshold:
+		current_deceleration *= apex_gravity_multiplier
+
+	velocity.y = move_toward(
+		velocity.y, 
+		0, 
+		current_deceleration * delta
+	)
+	handle_movement(delta, direction_x)
+
+
+func handle_fall(delta: float, fall_velocity: float, gravity: float, direction_x: float = 0.0):
+	var current_gravity := gravity
+	velocity.y = move_toward(
+		velocity.y,
+		fall_velocity,
+		current_gravity * delta
+	)
+	handle_movement(delta, direction_x)
+
+
+func set_facing_direction(direction: float) -> void:
+	if direction:
+		facing_direction = direction
+		sprite.flip_h = direction < 0
+		
+		# Update ledge grab raycast
+		ledge_climb_ray_cast.position.x = direction * absf(ledge_climb_ray_cast.position.x)
+		ledge_climb_ray_cast.target_position.x = direction * absf(ledge_climb_ray_cast.target_position.x)
 		ledge_climb_ray_cast.force_raycast_update()
+
+		# Update wall slide raycast
+		wall_slide_ray_cast.position.x = direction * absf(wall_slide_ray_cast.position.x)
+		wall_slide_ray_cast.target_position.x = direction * absf(wall_slide_ray_cast.target_position.x)
+		wall_slide_ray_cast.force_raycast_update()
 
 
 func _on_dash_cooldown_timer_timeout() -> void:
-	has_dashed = false
+	can_dash = true
+
+
+func _on_jump_buffer_timer_timeout() -> void:
+	is_jump_buffered = false
 
 
 func is_input_toward_facing() -> bool:
-	return signf(Input.get_axis("left", "right")) == dir_facing
+	return signf(Input.get_axis("left", "right")) == facing_direction
 
 
 func is_ledge() -> bool:
@@ -103,3 +152,7 @@ func is_space() -> bool:
 func get_ledge_climb_offset() -> Vector2:
 	var shape := collision_shape.shape as CapsuleShape2D
 	return Vector2(shape.radius * 2.0, -shape.height * 0.5)
+
+
+func can_wall_slide() -> bool:
+	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
