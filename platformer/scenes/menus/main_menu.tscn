@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://c8yi7pd41l7y4"]
+
+[ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="1_2o76q"]
+[ext_resource type="Script" uid="uid://cwra45jvuiyea" path="res://scripts/menus/main_menu.gd" id="1_6bivr"]
+[ext_resource type="FontFile" uid="uid://c0dfr2eebmax4" path="res://assets/fonts/display/DeadRevolverDisplay.ttf" id="2_6bivr"]
+[ext_resource type="Texture2D" uid="uid://dpcfyxkywd0tn" path="res://assets/ui/buttons/purple/ButtonD_Unpressed.png" id="3_imvie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xadyu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xadyu"]
+font = ExtResource("2_6bivr")
+font_size = 54
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.58431375)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xadyu"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_imvie")
+
+[node name="MainMenu" type="Control" unique_id=92946489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6bivr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=189229847]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2o76q")
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1687400834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=974581955]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=595028109]
+layout_mode = 2
+theme_override_constants/separation = 35
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xadyu")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=403807957]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Game Title"
+label_settings = SubResource("LabelSettings_xadyu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1272839298]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=134751731]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1676739704]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_xadyu")
+
+[node name="StartButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1141797844]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_xadyu")
+text = "Start"
+
+[node name="LevelSelectButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1160037748]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_xadyu")
+text = "Level Select"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1085087503]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_xadyu")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=269104515]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_xadyu")
+text = "Exit Game"
+
+[connection signal="button_up" from="MarginContainer/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_released"]
