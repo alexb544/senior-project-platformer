@@ -21,7 +21,6 @@ var was_on_floor     : bool = true
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
-@onready var camera: Camera2D = $Camera2D
 
 # Timers
 @onready var dash_cooldown     : Timer = %DashCooldownTimer

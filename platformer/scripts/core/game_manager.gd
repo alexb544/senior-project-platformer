@@ -1,23 +1,16 @@
 class_name GameManager
 extends Node
 
-signal level_loaded # TODO: use to hide main menu/etc after loading 
 signal pause_toggled
 
 var current_level: BaseLevel = null
 var current_ui: Control = null
 
 # System Nodes
-@onready var scene_loader: SceneLoader = %SceneLoader
-
-# Game World Root Node
-@onready var level_root  : Node2D = %LevelRoot
-@onready var entity_root : Node2D = %EntityRoot
-
-# UI Root Nodes
-@onready var ui_root         : Control = %UIRoot
-@onready var pause_root      : Control = %PauseRoot
-@onready var transition_root : Control = %TransitionRoot
+@onready var scene_loader : SceneLoader = %SceneLoader
+@onready var level_root   : Node2D      = %LevelRoot
+@onready var entity_root  : Node2D      = %EntityRoot
+@onready var ui_root      : Control     = %UIRoot
 
 
 func _ready() -> void:
@@ -32,6 +25,16 @@ func load_level(level_uid: String, play_transition: bool = true) -> void:
 	_init_level()
 
 
+func load_ui(scene_uid: String, play_transition: bool = true) -> void:
+	await scene_loader.load_scene(scene_uid, ui_root, play_transition)
+
+
+func _unload_ui() -> void: 
+	if is_instance_valid(current_ui):
+		current_level.queue_free()
+		await get_tree().process_frame
+
+
 func _unload_level() -> void:
 	if is_instance_valid(current_level):
 		current_level.queue_free()
@@ -40,16 +43,6 @@ func _unload_level() -> void:
 
 func _init_level() -> void:
 	current_level.spawn_player(entity_root)
-
-
-func load_ui(scene_uid: String, play_transition: bool = true) -> void:
-	if is_instance_valid(current_ui):
-		current_ui.queue_free()
-		await get_tree().process_frame
-
-	scene_loader.load_scene(scene_uid, ui_root, play_transition)
-	await scene_loader.load_finished
-	current_ui = ui_root.get_child(0)
 
 
 func _input(event: InputEvent) -> void:

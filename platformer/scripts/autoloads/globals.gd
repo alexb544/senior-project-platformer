@@ -1,7 +1,7 @@
 extends Node
 
 const LEVELS: Dictionary = {
-    0 : "uid://cg3ikrtcw16rk", # demo level
+    0 : "", # demo level (removed)
     1 : "uid://dlpvvngv32dbk", # level 1
     2 : "", # level 2, ...
 }
