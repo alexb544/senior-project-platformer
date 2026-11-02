@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c5j0c6o5n5bav"]
+
+[ext_resource type="Script" uid="uid://ciufhfpuhf2e0" path="res://scripts/menus/pause_menu.gd" id="1_fwndu"]
+
+[node name="PauseMenu" type="Control" unique_id=11361184]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fwndu")
+
+[node name="Panel" type="Panel" parent="." unique_id=492576819]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=299684115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=970779146]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=677314538]
+layout_mode = 2
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1959528044]
+layout_mode = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="Panel/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Panel/MarginContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_pressed"]

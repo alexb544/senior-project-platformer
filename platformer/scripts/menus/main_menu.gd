@@ -11,10 +11,9 @@ func _ready() -> void:
 	start_button.button_up.connect(_on_start_pressed)
 
 
-func _on_start_pressed() -> void:
-	Globals.game.load_level(LevelManager.LEVELS.get(0))
-	self.hide()
-
+func _on_start_pressed() -> void: 
+	Globals.game.load_level(Globals.LEVELS.get(1))
+	hide()
 
 func _on_exit_released() -> void:
 	get_tree().quit()
