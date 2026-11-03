@@ -20,9 +20,6 @@ process_mode = 1
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=127499819]
 unique_name_in_owner = true
 
-[node name="EntityRoot" type="Node2D" parent="World" unique_id=850529744]
-unique_name_in_owner = true
-
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=2109363241]
 process_mode = 1
 

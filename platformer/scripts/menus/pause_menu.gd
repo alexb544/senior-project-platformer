@@ -1,22 +1,36 @@
 class_name PauseMenu
 extends Control
 
+signal pause_toggled
+
 
 func _ready() -> void:
-	Globals.game.pause_toggled.connect(_on_pause_toggled)
 	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().create_timer(0.7).timeout
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _on_main_menu_pressed() -> void:
-	pass
+	hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	await Globals.game.load_ui(Globals.MENUS.main)
+	Globals.game._unload_level()
+	get_tree().paused = false
 
 
 func _on_restart_pressed() -> void:
-	print("restart pressed")
+	hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	await Globals.game.load_level(Globals.LEVELS.get(1))
+	get_tree().paused = false
 
 
-func _on_pause_toggled() -> void:
-	if visible:
-		hide()
-	else:
-		show()
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().paused = !get_tree().paused
+		pause_toggled.emit()
+		if visible:
+			hide()
+		else:
+			show()

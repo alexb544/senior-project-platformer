@@ -12,8 +12,9 @@ func _ready() -> void:
 
 
 func _on_start_pressed() -> void: 
-	Globals.game.load_level(Globals.LEVELS.get(1))
-	hide()
+	await Globals.game.load_level(Globals.LEVELS.get(1))
+	if not is_queued_for_deletion():
+		self.queue_free()
 
 
 func _on_exit_released() -> void:
