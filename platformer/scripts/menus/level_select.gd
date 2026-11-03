@@ -1,18 +1,34 @@
 class_name LevelSelect
 extends Control
 
+var toggled_level_button: LevelSelectButton = null
+
+@onready var button_grid  : GridContainer = %LevelButtonGrid
+@onready var time_label   : Label  = %Time
 @onready var back_button  : Button = %BackButton
 @onready var start_button : Button = %StartButton
 
 
 func _ready() -> void:
-    back_button.button_up.connect(_on_back_pressed)
-    start_button.button_up.connect(_on_start_pressed)
+	connect_levels_to_button_grid()
+	back_button.button_up.connect(_on_back_pressed)
+	start_button.button_up.connect(_on_start_pressed)
 
+
+func connect_levels_to_button_grid() -> void:
+	for button: LevelSelectButton in button_grid.get_children():
+		button.pressed.connect(_on_level_button_pressed.bind(button))
+
+
+func _on_level_button_pressed(button: LevelSelectButton) -> void:
+	toggled_level_button = button
+	
 
 func _on_back_pressed() -> void:
-    await Globals.game.load_ui(Globals.MENUS.main)
+	await Globals.game.load_ui(Globals.MENUS.main)
 
 
 func _on_start_pressed() -> void:
-    pass
+	await Globals.game.load_level(Globals.LEVELS.get(1))
+	if not is_queued_for_deletion():
+		self.queue_free()

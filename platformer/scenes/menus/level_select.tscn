@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://c0dfr2eebmax4" path="res://assets/fonts/display/DeadRevolverDisplay.ttf" id="3_p7c2r"]
 [ext_resource type="FontFile" uid="uid://bskiya6hf2nuc" path="res://assets/fonts/PixelOperator8.ttf" id="5_vgm8m"]
 [ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="6_p7c2r"]
+[ext_resource type="Script" uid="uid://b3yor1ah4geeg" path="res://scripts/menus/level_select_button.gd" id="6_pwdrg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_25yo6"]
 shader = ExtResource("1_pymjq")
@@ -28,6 +29,8 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 8
 shadow_color = Color(0, 0, 0, 0.58431375)
 shadow_offset = Vector2(4, 4)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tnwi7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xadyu"]
 font = ExtResource("3_p7c2r")
@@ -85,6 +88,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LevelButtonGrid" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1117531163]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
@@ -97,7 +101,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "1"
+script = ExtResource("6_pwdrg")
+level_number = 1
 
 [node name="Level2" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=1200566280]
 custom_minimum_size = Vector2(42, 42)
@@ -105,7 +113,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "2"
+script = ExtResource("6_pwdrg")
+level_number = 2
 
 [node name="Level3" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=1796976675]
 custom_minimum_size = Vector2(42, 42)
@@ -113,7 +125,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "3"
+script = ExtResource("6_pwdrg")
+level_number = 3
 
 [node name="Level4" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=2140931293]
 custom_minimum_size = Vector2(42, 42)
@@ -121,7 +137,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "4"
+script = ExtResource("6_pwdrg")
+level_number = 4
 
 [node name="Level5" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=11254674]
 custom_minimum_size = Vector2(42, 42)
@@ -129,7 +149,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "5"
+script = ExtResource("6_pwdrg")
+level_number = 5
 
 [node name="Level6" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=2049460857]
 custom_minimum_size = Vector2(42, 42)
@@ -137,7 +161,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tnwi7")
 text = "6"
+script = ExtResource("6_pwdrg")
+level_number = 6
 
 [node name="BestTimeHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1368313424]
 layout_mode = 2
@@ -153,9 +181,10 @@ text = "Best Time:"
 label_settings = SubResource("LabelSettings_xadyu")
 
 [node name="Time" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=1611459290]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-text = "00:00"
+text = "--:--"
 label_settings = SubResource("LabelSettings_p7c2r")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=289750427]

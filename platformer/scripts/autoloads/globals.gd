@@ -4,6 +4,13 @@ const LEVELS: Dictionary = {
     0 : "", # demo level (removed)
     1 : "uid://dlpvvngv32dbk", # level 1
     2 : "", # level 2, ...
+    3 : "", 
+    4 : "", 
+    5 : "", 
+    6 : "", 
+    7 : "", 
+    8 : "", 
+    9 : "", 
 }
 
 const MENUS: Dictionary = {
