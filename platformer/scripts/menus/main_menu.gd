@@ -1,6 +1,8 @@
 class_name MainMenu
 extends Control
 
+@onready var ui_root: Control = %UIRoot
+
 @onready var start_button        : Button = %StartButton
 @onready var level_select_button : Button = %LevelSelectButton
 @onready var settings_button     : Button = %SettingsButton
@@ -9,13 +11,23 @@ extends Control
 
 func _ready() -> void:
 	start_button.button_up.connect(_on_start_pressed)
+	level_select_button.button_up.connect(_on_level_select_pressed)
+	settings_button.button_up.connect(_on_settings_pressed)
 
 
-func _on_start_pressed() -> void: 
+func _on_start_pressed() -> void:
 	await Globals.game.load_level(Globals.LEVELS.get(1))
 	if not is_queued_for_deletion():
 		self.queue_free()
 
 
+func _on_level_select_pressed() -> void:
+	await Globals.game.load_ui(Globals.MENUS.level_select)
+
+
 func _on_exit_released() -> void:
 	get_tree().quit()
+
+
+func _on_settings_pressed() -> void:
+	pass

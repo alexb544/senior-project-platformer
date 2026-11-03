@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://c5j0c6o5n5bav"]
 
 [ext_resource type="Script" uid="uid://ciufhfpuhf2e0" path="res://scripts/menus/pause_menu.gd" id="1_fwndu"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="2_7unhi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xadyu"]
+bg_color = Color(0.021434635, 0.021434637, 0.021434627, 1)
+skew = Vector2(0.175, -0.59)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4509804, 0.003921569, 0.8039216, 1)
+border_blend = true
+corner_detail = 12
 
 [node name="PauseMenu" type="Control" unique_id=11361184]
 layout_mode = 3
@@ -20,12 +32,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -125.0
-offset_top = -50.0
-offset_right = 125.0
-offset_bottom = 50.0
+offset_left = -65.0
+offset_top = -43.0
+offset_right = 65.0
+offset_bottom = 43.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xadyu")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=299684115]
 layout_mode = 1
@@ -39,7 +52,7 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=970779146]
+[node name="HBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=632555768]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -48,10 +61,12 @@ alignment = 1
 
 [node name="RestartButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=677314538]
 layout_mode = 2
+theme = ExtResource("2_7unhi")
 text = "Restart"
 
 [node name="MainMenuButton" type="Button" parent="Panel/MarginContainer/HBoxContainer" unique_id=1959528044]
 layout_mode = 2
+theme = ExtResource("2_7unhi")
 text = "Main Menu"
 
 [connection signal="pressed" from="Panel/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]

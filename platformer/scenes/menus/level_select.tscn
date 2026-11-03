@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://ce6a2kitwpswn"]
+
+[ext_resource type="Script" uid="uid://b0kuquu0reye7" path="res://scripts/menus/level_select.gd" id="1_p7c2r"]
+[ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="1_pymjq"]
+[ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="2_1g16o"]
+[ext_resource type="FontFile" uid="uid://c0dfr2eebmax4" path="res://assets/fonts/display/DeadRevolverDisplay.ttf" id="3_p7c2r"]
+[ext_resource type="FontFile" uid="uid://bskiya6hf2nuc" path="res://assets/fonts/PixelOperator8.ttf" id="5_vgm8m"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="6_p7c2r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_25yo6"]
+shader = ExtResource("1_pymjq")
+shader_parameter/original_image_size = Vector2(400, 300)
+shader_parameter/crop_size = Vector2(400, 288)
+shader_parameter/horizontal_tile_count = 12.0
+shader_parameter/tile_scale = 1.0
+shader_parameter/direction = Vector2(1, 1)
+shader_parameter/speed = 0.800000038
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgm8m"]
+atlas = ExtResource("2_1g16o")
+region = Rect2(0, 0, 400, 288)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ng7pr"]
+font = ExtResource("3_p7c2r")
+font_size = 54
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.58431375)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xadyu"]
+font = ExtResource("3_p7c2r")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7c2r"]
+font = ExtResource("5_vgm8m")
+font_size = 22
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="LevelSelect" type="Control" unique_id=1994935101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p7c2r")
+
+[node name="Background" type="TextureRect" parent="." unique_id=672780075]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_25yo6")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_vgm8m")
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1893006422]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1166904919]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1169319228]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Level  Select"
+label_settings = SubResource("LabelSettings_ng7pr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelButtonGrid" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1117531163]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/h_separation = 24
+columns = 6
+
+[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=987229950]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "1"
+
+[node name="Level2" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=1200566280]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "2"
+
+[node name="Level3" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=1796976675]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "3"
+
+[node name="Level4" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=2140931293]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "4"
+
+[node name="Level5" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=11254674]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "5"
+
+[node name="Level6" type="Button" parent="MarginContainer/VBoxContainer/LevelButtonGrid" unique_id=2049460857]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_p7c2r")
+text = "6"
+
+[node name="BestTimeHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1368313424]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=683919556]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Best Time:"
+label_settings = SubResource("LabelSettings_xadyu")
+
+[node name="Time" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=1611459290]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "00:00"
+label_settings = SubResource("LabelSettings_p7c2r")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=289750427]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=373898265]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_p7c2r")
+text = "Go Back"
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1461545411]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_p7c2r")
+text = "Start"

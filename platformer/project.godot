@@ -32,7 +32,9 @@ window/stretch/mode="canvas_items"
 folder_colors={
 "res://assets/": "red",
 "res://scenes/": "blue",
-"res://scripts/": "green"
+"res://scripts/": "green",
+"res://scripts/shaders/": "gray",
+"res://themes/": "purple"
 }
 
 [input]

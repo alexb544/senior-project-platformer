@@ -35,5 +35,5 @@ func _unload_level() -> void:
 
 func _unload_ui() -> void:
 	if is_instance_valid(current_ui):
-		current_level.queue_free()
+		current_ui.queue_free()
 		await get_tree().process_frame

@@ -7,8 +7,9 @@ const LEVELS: Dictionary = {
 }
 
 const MENUS: Dictionary = {
-    "main"  : "uid://c8yi7pd41l7y4",
-    "pause" : "uid://c5j0c6o5n5bav",
+    "main"         : "uid://c8yi7pd41l7y4",
+    "pause"        : "uid://c5j0c6o5n5bav",
+    "level_select" : "uid://ce6a2kitwpswn"
 }
 
 var game: GameManager
