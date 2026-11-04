@@ -1,6 +1,7 @@
 class_name LevelSelect
 extends Control
 
+var selected_level: int = 1 # defaults to level 1
 var toggled_level_button: LevelSelectButton = null
 
 @onready var button_grid  : GridContainer = %LevelButtonGrid
@@ -22,6 +23,9 @@ func connect_levels_to_button_grid() -> void:
 
 func _on_level_button_pressed(button: LevelSelectButton) -> void:
 	toggled_level_button = button
+	selected_level = button.level_number
+	
+	time_label.text = "00:00" #TODO: Make actual time once best times are implemented.
 	
 
 func _on_back_pressed() -> void:
@@ -29,6 +33,6 @@ func _on_back_pressed() -> void:
 
 
 func _on_start_pressed() -> void:
-	await Globals.game.load_level(Globals.LEVELS.get(1))
+	await Globals.game.load_level(Globals.LEVELS.get(selected_level))
 	if not is_queued_for_deletion():
 		self.queue_free()

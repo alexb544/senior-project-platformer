@@ -25,9 +25,11 @@ func _on_level_select_pressed() -> void:
 	await Globals.game.load_ui(Globals.MENUS.level_select)
 
 
+func _on_settings_pressed() -> void:
+	var settings_packed := ResourceLoader.load(Globals.MENUS.settings, "PackedScene") as PackedScene
+	var settings_scene := settings_packed.instantiate() as Control
+	add_child(settings_scene)
+
+
 func _on_exit_released() -> void:
 	get_tree().quit()
-
-
-func _on_settings_pressed() -> void:
-	pass

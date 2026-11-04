@@ -169,9 +169,9 @@ level_number = 6
 
 [node name="BestTimeHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1368313424]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/separation = 16
+alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=683919556]
 layout_mode = 2
