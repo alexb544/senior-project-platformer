@@ -34,3 +34,9 @@ func _input(event: InputEvent) -> void:
 			hide()
 		else:
 			show()
+
+
+func _on_settings_pressed() -> void:
+	var settings_packed := ResourceLoader.load(Globals.MENUS.settings, "PackedScene") as PackedScene
+	var settings_scene := settings_packed.instantiate() as Control
+	add_child(settings_scene)

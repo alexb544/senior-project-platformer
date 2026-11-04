@@ -89,6 +89,11 @@ layout_mode = 2
 theme = ExtResource("2_7unhi")
 text = "Restart"
 
+[node name="Settings" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1759774800]
+layout_mode = 2
+theme = ExtResource("2_7unhi")
+text = "Settings"
+
 [node name="MainMenuButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1959528044]
 layout_mode = 2
 theme = ExtResource("2_7unhi")
