@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b71b8482a8t0n"]
 
 [ext_resource type="Script" uid="uid://dg25sk7mucybd" path="res://scripts/core/game_manager.gd" id="1_hwd4i"]
-[ext_resource type="Script" uid="uid://duxooxwuaj6lm" path="res://scripts/autoloads/scene_loader.gd" id="2_glms7"]
+[ext_resource type="Script" uid="uid://duxooxwuaj6lm" path="res://scripts/core/scene_loader.gd" id="2_glms7"]
 
 [node name="GameManager" type="Node" unique_id=233534774]
 process_mode = 3

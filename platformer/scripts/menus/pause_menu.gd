@@ -40,3 +40,9 @@ func _on_settings_pressed() -> void:
 	var settings_packed := ResourceLoader.load(Globals.MENUS.settings, "PackedScene") as PackedScene
 	var settings_scene := settings_packed.instantiate() as Control
 	add_child(settings_scene)
+
+
+func _on_continue_button_pressed() -> void:
+	get_tree().paused = !get_tree().paused
+	pause_toggled.emit()
+	hide()
