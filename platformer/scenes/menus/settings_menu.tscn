@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://dpm6ay4yo434k"]
+
+[ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="1_7i3iu"]
+[ext_resource type="Script" uid="uid://c2s6s8l3feraq" path="res://scripts/menus/settings_menu.gd" id="1_qnuys"]
+[ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="2_s2d1y"]
+[ext_resource type="Texture2D" uid="uid://bcjetoa74y0di" path="res://assets/ui/panels/purple/Card.png" id="3_s2d1y"]
+[ext_resource type="LabelSettings" uid="uid://bjoicty26oj3r" path="res://themes/menu_header2_theme.tres" id="4_da10i"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="4_ojvp1"]
+[ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://themes/menu_header3_theme.tres" id="5_jjfif"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="7_kffdn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
+shader = ExtResource("1_7i3iu")
+shader_parameter/original_image_size = Vector2(400, 300)
+shader_parameter/crop_size = Vector2(400, 288)
+shader_parameter/horizontal_tile_count = 12.0
+shader_parameter/tile_scale = 1.0
+shader_parameter/direction = Vector2(1, 1)
+shader_parameter/speed = 0.800000038
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqhbq"]
+atlas = ExtResource("2_s2d1y")
+region = Rect2(0, 0, 400, 288)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qnuys"]
+font = ExtResource("7_kffdn")
+font_size = 12
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.74509805)
+
+[node name="SettingsMenu" type="Control" unique_id=47794740]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qnuys")
+
+[node name="CardPanel" type="NinePatchRect" parent="." unique_id=636955360]
+custom_minimum_size = Vector2(32, 48)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -151.0
+offset_right = 219.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_s2d1y")
+draw_center = false
+region_rect = Rect2(0, 1, 32, 48)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer1" type="MarginContainer" parent="CardPanel" unique_id=958327553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Background" type="TextureRect" parent="CardPanel/MarginContainer1" unique_id=798371377]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_xiui8")
+layout_mode = 2
+texture = SubResource("AtlasTexture_gqhbq")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer2" type="MarginContainer" parent="CardPanel/MarginContainer1" unique_id=299684115]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2" unique_id=315884398]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1060224743]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Settings"
+label_settings = ExtResource("4_da10i")
+
+[node name="Screen" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=974471314]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen" unique_id=1724016363]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Screen:"
+label_settings = ExtResource("5_jjfif")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen" unique_id=1831065473]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResolutionOptionButton" type="OptionButton" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=297228151]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_ojvp1")
+selected = 0
+item_count = 3
+popup/item_0/text = "640x360"
+popup/item_0/id = 0
+popup/item_1/text = "1280x720"
+popup/item_1/id = 1
+popup/item_2/text = "1920x1080"
+popup/item_2/id = 2
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=217901368]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_ojvp1")
+
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=1368019853]
+layout_mode = 2
+text = "Fullscreen"
+label_settings = SubResource("LabelSettings_qnuys")
+
+[node name="Sound" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1439021951]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Sound" unique_id=1253359192]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Sound:"
+label_settings = ExtResource("5_jjfif")
+
+[node name="HSlider" type="HSlider" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Sound" unique_id=1403159257]
+layout_mode = 2
+value = 5.0
+rounded = true
+tick_count = 5
+
+[node name="Music" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1116864272]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Music" unique_id=1130084087]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Music:"
+label_settings = ExtResource("5_jjfif")
+
+[node name="HSlider" type="HSlider" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Music" unique_id=998884571]
+layout_mode = 2
+value = 5.0
+rounded = true
+tick_count = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1323767441]
+layout_mode = 2
+alignment = 1
+
+[node name="SavedData" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1790082868]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/SavedData" unique_id=213555081]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Saved Data:"
+label_settings = ExtResource("5_jjfif")
+
+[node name="Button" type="Button" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/SavedData" unique_id=366153361]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("4_ojvp1")
+theme_override_font_sizes/font_size = 12
+text = "Delete Saved Data"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=496165449]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1755708631]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("4_ojvp1")
+theme_override_font_sizes/font_size = 12
+text = "Cancel"
+
+[node name="SaveButton" type="Button" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=39792234]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("4_ojvp1")
+theme_override_font_sizes/font_size = 12
+text = "Save"
+
+[connection signal="item_selected" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_selected"]
+[connection signal="toggled" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_button_up"]
+[connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_button_up"]

@@ -1,0 +1,42 @@
+[gd_resource type="Theme" format=3 uid="uid://dajjrvn2di36t"]
+
+[ext_resource type="Texture2D" uid="uid://cnilrkf22owxu" path="res://assets/ui/buttons/purple/ButtonA_Highlighted.png" id="1_2terp"]
+[ext_resource type="Texture2D" uid="uid://djq6wgncxrkrr" path="res://assets/ui/buttons/black/ButtonA_Pressed.png" id="2_ve01x"]
+[ext_resource type="Texture2D" uid="uid://ccojjr1xdoug4" path="res://assets/ui/buttons/purple/ButtonA_Press.png" id="3_gxjby"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="4_cyir3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50h1w"]
+texture = ExtResource("1_2terp")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(1, 1, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ng0o5"]
+texture = ExtResource("2_ve01x")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+expand_margin_left = 3.0
+expand_margin_top = 1.0
+expand_margin_right = 3.0
+expand_margin_bottom = 1.0
+region_rect = Rect2(1, 1, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_euy4r"]
+texture = ExtResource("3_gxjby")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(68, 0, 34, 18)
+
+[resource]
+default_font = ExtResource("4_cyir3")
+default_font_size = 16
+Button/font_sizes/font_size = 16
+Button/styles/hover = SubResource("StyleBoxTexture_50h1w")
+Button/styles/normal = SubResource("StyleBoxTexture_ng0o5")
+Button/styles/pressed = SubResource("StyleBoxTexture_euy4r")
