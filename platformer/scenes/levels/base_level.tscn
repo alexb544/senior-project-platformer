@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cyrpug7u352u6"]
+
+[ext_resource type="Script" uid="uid://1mheail25l6f" path="res://scripts/levels/base_level.gd" id="1_md458"]
+[ext_resource type="PackedScene" uid="uid://c5j0c6o5n5bav" path="res://scenes/menus/pause_menu.tscn" id="2_uk53i"]
+[ext_resource type="PackedScene" uid="uid://c14t2pyt4l4le" path="res://scenes/menus/victory_screen.tscn" id="2_ukglk"]
+[ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://themes/menu_header3_theme.tres" id="4_wwrw0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xadyu"]
+
+[node name="BaseLevel" type="Node2D" unique_id=1539020916]
+script = ExtResource("1_md458")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=139634534]
+unique_name_in_owner = true
+
+[node name="TileMaps" type="Node2D" parent="." unique_id=1197777179]
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=2084573114]
+unique_name_in_owner = true
+
+[node name="LevelTriggers" type="Node2D" parent="." unique_id=1702867867]
+unique_name_in_owner = true
+
+[node name="FinishZone" type="Area2D" parent="LevelTriggers" unique_id=1036247851]
+unique_name_in_owner = true
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTriggers/FinishZone" unique_id=1377277704]
+shape = SubResource("RectangleShape2D_xadyu")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=353316372]
+offset = Vector2(0, -20)
+limit_smoothed = true
+position_smoothing_speed = 15.0
+
+[node name="VictoryScreenLayer" type="CanvasLayer" parent="." unique_id=1463035413]
+process_mode = 3
+layer = 8
+
+[node name="VictoryScreen" parent="VictoryScreenLayer" unique_id=11361184 instance=ExtResource("2_ukglk")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PauseMenuLayer" type="CanvasLayer" parent="." unique_id=727896077]
+process_mode = 3
+layer = 10
+
+[node name="PauseMenu" parent="PauseMenuLayer" unique_id=302798619 instance=ExtResource("2_uk53i")]
+unique_name_in_owner = true
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=890557716]
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer" unique_id=278791268]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 11.0
+offset_right = 40.0
+offset_bottom = 27.0
+grow_horizontal = 2
+text = "00:00.00"
+label_settings = ExtResource("4_wwrw0")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="LevelTriggers/FinishZone" to="." method="_on_finish_zone_entered"]

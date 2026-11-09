@@ -44,7 +44,6 @@ var boost_strength: float = 0.0
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var playback: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
-@onready var camera: Camera2D = $Camera2D
 
 
 # Timers

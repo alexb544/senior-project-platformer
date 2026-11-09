@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://c5j0c6o5n5bav"]
+
+[ext_resource type="Script" uid="uid://ciufhfpuhf2e0" path="res://scripts/menus/pause_menu.gd" id="1_fwndu"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="2_7unhi"]
+[ext_resource type="Texture2D" uid="uid://bcjetoa74y0di" path="res://assets/ui/panels/purple/Card.png" id="2_gsnt3"]
+[ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="3_gh0u6"]
+[ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="4_eyfc8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
+shader = ExtResource("3_gh0u6")
+shader_parameter/original_image_size = Vector2(400, 300)
+shader_parameter/crop_size = Vector2(400, 288)
+shader_parameter/horizontal_tile_count = 12.0
+shader_parameter/tile_scale = 1.0
+shader_parameter/direction = Vector2(1, 1)
+shader_parameter/speed = 0.800000038
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqhbq"]
+atlas = ExtResource("4_eyfc8")
+region = Rect2(0, 0, 400, 288)
+
+[node name="PauseMenu" type="Control" unique_id=11361184]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fwndu")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=636955360]
+custom_minimum_size = Vector2(32, 48)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -94.0
+offset_right = 80.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gsnt3")
+draw_center = false
+region_rect = Rect2(0, 1, 32, 48)
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="NinePatchRect" unique_id=958327553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect/MarginContainer2" unique_id=798371377]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_xiui8")
+layout_mode = 2
+texture = SubResource("AtlasTexture_gqhbq")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect/MarginContainer2" unique_id=299684115]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer2/MarginContainer" unique_id=632555768]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=677314538]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_7unhi")
+text = "Restart"
+
+[node name="Settings" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1759774800]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_7unhi")
+text = "Settings"
+
+[node name="MainMenuButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1959528044]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_7unhi")
+text = "Main Menu"
+
+[node name="ContinueButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1668309396]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_7unhi")
+text = "Continue"
+
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
