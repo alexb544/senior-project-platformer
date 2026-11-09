@@ -1468,9 +1468,8 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.2901961)
 
-[node name="LevelDemo" type="Node2D" unique_id=55091629 node_paths=PackedStringArray("player")]
+[node name="LevelDemo" type="Node2D" unique_id=55091629]
 script = ExtResource("1_hjs4n")
-player = NodePath("Player")
 
 [node name="ParallaxBG" type="Node2D" parent="." unique_id=43038452]
 position = Vector2(0, -55)
@@ -1523,7 +1522,7 @@ position = Vector2(1411, -147)
 shape = SubResource("RectangleShape2D_xadyu")
 
 [node name="Player" parent="." unique_id=1661902012 instance=ExtResource("1_nb81x")]
-position = Vector2(184, 386)
+position = Vector2(262, 342)
 
 [node name="AnimalSprites" type="Node2D" parent="." unique_id=116827204]
 

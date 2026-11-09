@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://72uvklrfft4r"]
+
+[ext_resource type="Texture2D" uid="uid://bwhwbkjeru2a8" path="res://assets/ui/cursors/purple/Sword.png" id="1_0qld2"]
+[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://hazard.gd" id="1_scxj1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l885w"]
+size = Vector2(262, 195)
+
+[node name="Hazard" type="Area2D" unique_id=1695286008]
+script = ExtResource("1_scxj1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876270958]
+position = Vector2(121, 87.5)
+shape = SubResource("RectangleShape2D_l885w")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1242786022]
+position = Vector2(-12.181803, 1.5000057)
+scale = Vector2(23.363638, 15.833332)
+texture = ExtResource("1_0qld2")

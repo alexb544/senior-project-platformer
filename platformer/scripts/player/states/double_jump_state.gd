@@ -10,22 +10,22 @@ extends State
 
 
 func enter() -> void:
-    player.playback.travel("double_jump")
-    player.velocity.y = double_jump_velocity
-    player.can_double_jump = false
+	player.playback.travel("double_jump")
+	player.velocity.y = double_jump_velocity
+	player.can_double_jump = false
 
 
 func physics_update(delta: float) -> void:
-    player.handle_jump(delta, double_jump_deceleration, 0, true)
+	player.handle_jump(delta, double_jump_deceleration, 0, true)
 
-    if Input.is_action_just_released("jump") or player.velocity.y >= 0:
-        player.velocity.y = 0
-        state_machine.change_state(fall_state)
+	if Input.is_action_just_released("jump") or player.velocity.y >= 0:
+		player.velocity.y = 0
+		state_machine.change_state(fall_state)
 
-    if player.is_on_floor():
-        state_machine.change_state(move_state)
+	if player.is_on_floor():
+		state_machine.change_state(move_state)
 
 
 func handle_input(event: InputEvent) -> void:
-    if event.is_action_pressed("dash") and player.can_dash:
-        state_machine.change_state(dash_state)
+	if event.is_action_pressed("dash") and player.can_dash:
+		state_machine.change_state(dash_state)
