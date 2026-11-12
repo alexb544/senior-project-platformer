@@ -35,3 +35,9 @@ func _on_resolution_selected(index: int) -> void:
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
 	SettingsManager.set_fullscreen(toggled_on, false)
 	resolution_option_button.disabled = SettingsManager.fullscreen
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		self.queue_free()

@@ -82,11 +82,11 @@ layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=677314538]
+[node name="ContinueButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1668309396]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7unhi")
-text = "Restart"
+text = "Continue"
 
 [node name="Settings" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1759774800]
 layout_mode = 2
@@ -100,13 +100,13 @@ size_flags_vertical = 3
 theme = ExtResource("2_7unhi")
 text = "Main Menu"
 
-[node name="ContinueButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1668309396]
+[node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=677314538]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_7unhi")
-text = "Continue"
+text = "Restart"
 
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgnwoe641x2bi"
-path="res://.godot/imported/lab_tileset_LITE.png-187a2278e8aa9d3c28e7f9a0487c6fc7.ctex"
+uid="uid://6803fnb3npt8"
+path="res://.godot/imported/ColumnsCold.png-30ffdbc9289225740f174fdb0faab319.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/lab_tileset_LITE.png"
-dest_files=["res://.godot/imported/lab_tileset_LITE.png-187a2278e8aa9d3c28e7f9a0487c6fc7.ctex"]
+source_file="res://assets/tilesets/neon_city/tilesets/ColumnsCold.png"
+dest_files=["res://.godot/imported/ColumnsCold.png-30ffdbc9289225740f174fdb0faab319.ctex"]
 
 [params]
 

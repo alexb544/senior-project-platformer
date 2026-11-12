@@ -64,7 +64,7 @@ func complete_level(level_id: String, completion_time: float, display_time: Stri
 		levels[level_id] = {
 			"completed": false,
 			"best_time": -1.0,
-			"display_time": "00:00.00"
+			"display_time": "00:00.000"
 		}
 
 	var level_data: Dictionary = levels[level_id]
@@ -97,7 +97,8 @@ func get_best_time(level_id: String) -> float:
 
 func get_best_time_as_string(level_id: String) -> String:
 	var levels: Dictionary = progress["levels"]
+	
 	if not levels.has(level_id):
-		return "00:00.00"
+		return "00:00.000"
 	
 	return levels[level_id].get("display_time", "00:00.00")

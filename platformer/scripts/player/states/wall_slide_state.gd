@@ -17,22 +17,19 @@ func enter() -> void:
 	player.can_dash = true
 	player.can_double_jump = true
 
-	# Reset air dashes when grabbing a wall
-	player.air_dashes_remaining = player.max_air_dashes
-
 
 func physics_update(delta: float) -> void:
 	if player.velocity.y <= 15.0: # slower descent at start
 		player.handle_fall(delta, wall_slide_velocity, 50.0, player.facing_direction)
 	else:
 		player.handle_fall(delta, wall_slide_velocity, wall_slide_gravity, player.facing_direction)
-
+	
 	if player.is_on_floor():
 		player.set_facing_direction(-player.facing_direction)
 		state_machine.change_state(move_state)
 
 	# Ledge climb if possible
-	elif player.is_ledge() and player.is_space():
+	elif player.is_ledge() and player.is_space(): 
 		state_machine.change_state(ledge_climb_state)
 
 	# if wall has a gap before floor player moves away from wall

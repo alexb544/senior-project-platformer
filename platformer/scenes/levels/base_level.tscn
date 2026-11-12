@@ -15,7 +15,10 @@ unique_name_in_owner = true
 
 [node name="TileMaps" type="Node2D" parent="." unique_id=1197777179]
 
-[node name="Obstacles" type="Node2D" parent="." unique_id=2084573114]
+[node name="Objects" type="Node2D" parent="." unique_id=2084573114]
+unique_name_in_owner = true
+
+[node name="Hazards" type="Node2D" parent="." unique_id=831301976]
 unique_name_in_owner = true
 
 [node name="LevelTriggers" type="Node2D" parent="." unique_id=1702867867]

@@ -59,6 +59,54 @@ region = Rect2(96, 3612, 96, 84)
 atlas = ExtResource("2_dqkch")
 region = Rect2(0, 3612, 96, 84)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_apa73"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(96, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74r1k"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(192, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8svfe"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(288, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a3c5"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(384, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42b1b"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(480, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7ic4"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(576, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au7lq"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(672, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nubpm"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(768, 3444, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ua5cf"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(96, 3360, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51ujp"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(192, 3360, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk41t"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(288, 3360, 96, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuw3a"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(384, 3360, 96, 84)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_cs1tg"]
 atlas = ExtResource("2_dqkch")
 region = Rect2(0, 1932, 96, 84)
@@ -270,6 +318,52 @@ animations = [{
 "loop": 0,
 "name": &"dash_into_wall",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apa73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74r1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8svfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a3c5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42b1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7ic4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au7lq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nubpm")
+}],
+"loop": 0,
+"name": &"die_collapse",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_ua5cf")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_51ujp")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_tk41t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuw3a")
+}],
+"loop": 0,
+"name": &"die_fall_back",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -645,6 +739,65 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_dt7fs"]
+resource_name = "die_collapse"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"die_collapse"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pf23h"]
+resource_name = "die_fall_back"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"die_fall_back"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_4ni07"]
 resource_name = "double_jump"
 length = 0.5
@@ -967,6 +1120,8 @@ _data = {
 &"RESET": SubResource("Animation_3v2ag"),
 &"dash": SubResource("Animation_4r5pv"),
 &"dash_into_wall": SubResource("Animation_ujl30"),
+&"die_collapse": SubResource("Animation_dt7fs"),
+&"die_fall_back": SubResource("Animation_pf23h"),
 &"double_jump": SubResource("Animation_4ni07"),
 &"idle": SubResource("Animation_jej6c"),
 &"jump_fall": SubResource("Animation_a8ls1"),
@@ -984,6 +1139,12 @@ animation = &"dash"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujl30"]
 animation = &"dash_into_wall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dt7fs"]
+animation = &"die_collapse"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wqfne"]
+animation = &"die_fall_back"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ke2ow"]
 animation = &"double_jump"
@@ -1099,25 +1260,49 @@ switch_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_holxr"]
 switch_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mx1m4"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4gjji"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u2ulf"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6e8lb"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2gdjj"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sc3ue"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lxlsd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ha2mi"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xadyu"]
-states/End/position = Vector2(-223, -56)
-states/Start/position = Vector2(-566, -95)
+states/End/position = Vector2(13, 39)
+states/Start/position = Vector2(-495, -130)
 states/dash/node = SubResource("AnimationNodeAnimation_fulsm")
-states/dash/position = Vector2(-25, -294)
+states/dash/position = Vector2(13, -247)
 states/dash_into_wall/node = SubResource("AnimationNodeAnimation_ujl30")
-states/dash_into_wall/position = Vector2(-25, -164)
+states/dash_into_wall/position = Vector2(179, -247)
+states/die_collapse/node = SubResource("AnimationNodeAnimation_dt7fs")
+states/die_collapse/position = Vector2(-241, 39)
+states/die_fall_back/node = SubResource("AnimationNodeAnimation_wqfne")
+states/die_fall_back/position = Vector2(13, -46)
 states/double_jump/node = SubResource("AnimationNodeAnimation_ke2ow")
-states/double_jump/position = Vector2(-223, -457)
+states/double_jump/position = Vector2(13, -435)
 states/jump/node = SubResource("AnimationNodeBlendSpace1D_ke2ow")
-states/jump/position = Vector2(-223, -294)
+states/jump/position = Vector2(-241, -247)
 states/ledge_climb/node = SubResource("AnimationNodeAnimation_31cv2")
-states/ledge_climb/position = Vector2(-460, -463)
+states/ledge_climb/position = Vector2(-495, -435)
 states/move/node = SubResource("AnimationNodeBlendSpace1D_oprun")
-states/move/position = Vector2(-223, -164)
+states/move/position = Vector2(-241, -130)
 states/wall_slide/node = SubResource("AnimationNodeAnimation_pf23h")
-states/wall_slide/position = Vector2(-460, -300)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "dash", "jump", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "jump", "dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump", "double_jump", SubResource("AnimationNodeStateMachineTransition_31cv2"), "double_jump", "jump", SubResource("AnimationNodeStateMachineTransition_pf23h"), "double_jump", "dash", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "dash", "double_jump", SubResource("AnimationNodeStateMachineTransition_wqfne"), "jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "ledge_climb", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "double_jump", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "wall_slide", "jump", SubResource("AnimationNodeStateMachineTransition_md1ol"), "wall_slide", "move", SubResource("AnimationNodeStateMachineTransition_bj30b"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "double_jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_hax0n"), "wall_slide", "double_jump", SubResource("AnimationNodeStateMachineTransition_t4otl"), "wall_slide", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "double_jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "ledge_climb", "double_jump", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "dash", "dash_into_wall", SubResource("AnimationNodeStateMachineTransition_giy8y"), "dash_into_wall", "move", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "dash", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "dash", "wall_slide", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "dash_into_wall", "jump", SubResource("AnimationNodeStateMachineTransition_holxr")]
-graph_offset = Vector2(-756.5428, -578)
+states/wall_slide/position = Vector2(-495, -247)
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "dash", "jump", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "jump", "dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump", "double_jump", SubResource("AnimationNodeStateMachineTransition_31cv2"), "double_jump", "jump", SubResource("AnimationNodeStateMachineTransition_pf23h"), "double_jump", "dash", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "dash", "double_jump", SubResource("AnimationNodeStateMachineTransition_wqfne"), "jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "ledge_climb", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "double_jump", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "wall_slide", "jump", SubResource("AnimationNodeStateMachineTransition_md1ol"), "wall_slide", "move", SubResource("AnimationNodeStateMachineTransition_bj30b"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "double_jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_hax0n"), "wall_slide", "double_jump", SubResource("AnimationNodeStateMachineTransition_t4otl"), "wall_slide", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "double_jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "ledge_climb", "double_jump", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "dash", "dash_into_wall", SubResource("AnimationNodeStateMachineTransition_giy8y"), "dash_into_wall", "move", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "dash", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "dash", "wall_slide", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "dash_into_wall", "jump", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "move", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_4gjji"), "move", "die_collapse", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "dash", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "double_jump", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "wall_slide", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "die_collapse", "End", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "die_fall_back", "End", SubResource("AnimationNodeStateMachineTransition_ha2mi")]
+graph_offset = Vector2(-716.5428, -514.1233)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
 font = ExtResource("13_f1ej7")
@@ -1127,6 +1312,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1661902012]
 collision_mask = 6
+platform_on_leave = 2
 script = ExtResource("1_qhqgy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1776647810]

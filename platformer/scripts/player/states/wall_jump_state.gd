@@ -6,13 +6,13 @@ extends State
 @export var double_jump_state: State
 @export var wall_slide_state: State
 
-@export var wall_jump_length       : float = 20.0
+@export var wall_jump_length       : float =   20.0
 @export var wall_jump_velocity     : float = -500.0
 @export var wall_jump_deceleration : float = 1500.0
 @export var jump_cut_velocity      : float = -150.0
 @export var recovery_acceleration  : float = 2500.0
 
-var saved_position: Vector2 = Vector2.ZERO
+var saved_position: Vector2 = Vector2.ZERO # position player jumped from (edge of wall)
 var jump_direction: float
 var pushing_away: bool
 
@@ -20,33 +20,11 @@ var pushing_away: bool
 func enter() -> void:
 	player.playback.travel("jump")
 	saved_position = player.global_position
-	pushing_away = true
+	pushing_away = true # if the player is moving away from the wall or not
 
 	jump_direction = signf(player.get_wall_normal().x)
-
-	var vertical_input := 0
-
-	if Input.is_action_pressed("up"):
-		vertical_input = -1
-	elif Input.is_action_pressed("down"):
-		vertical_input = 1
-
-	match vertical_input:
-		-1:
-			# 45° upward away from wall
-			player.velocity.x = jump_direction * player.base_speed
-			player.velocity.y = wall_jump_velocity
-
-		0:
-			# Horizontal away from wall
-			player.velocity.x = jump_direction * player.base_speed * 1.5
-			player.velocity.y = 0.0
-
-		1:
-			# 45° downward away from wall
-			player.velocity.x = jump_direction * player.base_speed
-			player.velocity.y = abs(wall_jump_velocity) * 0.5
-
+	player.velocity.y = wall_jump_velocity
+	player.velocity.x = jump_direction * player.base_speed
 	player.set_facing_direction(jump_direction)
 
 	player.can_double_jump = true
@@ -56,6 +34,7 @@ func physics_update(delta: float) -> void:
 	var distance := absf(player.global_position.x - saved_position.x)
 
 	if pushing_away:
+		# check if jump input was let go or jump length was reached
 		if not Input.is_action_pressed("jump") or distance >= wall_jump_length:
 			pushing_away = false
 
@@ -67,15 +46,12 @@ func physics_update(delta: float) -> void:
 			0.0,
 			wall_jump_deceleration * delta
 		)
-
 		var direction := Input.get_axis("left", "right")
-
 		player.velocity.x = move_toward(
 			player.velocity.x,
 			direction * player.base_speed,
 			recovery_acceleration * delta
 		)
-
 		if direction != 0.0:
 			player.set_facing_direction(direction)
 
@@ -89,7 +65,6 @@ func physics_update(delta: float) -> void:
 func handle_input(event: InputEvent) -> void:
 	if event.is_action_released("jump"):
 		var direction := Input.get_axis("left", "right")
-
 		player.velocity.y = maxf(player.velocity.y, jump_cut_velocity)
 		pushing_away = false
 

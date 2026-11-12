@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bvutxk6823w4a"]
+
+[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazard.gd" id="1_i0k4q"]
+[ext_resource type="Texture2D" uid="uid://c13hrila855q2" path="res://assets/ui/cursors/white/MoveVertically.png" id="2_unffq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7swf"]
+atlas = ExtResource("2_unffq")
+region = Rect2(0, 0, 7, 3)
+
+[node name="SpikeRow" type="Area2D" unique_id=1695286008]
+collision_layer = 16
+script = ExtResource("1_i0k4q")
+
+[node name="Sprite1" type="Sprite2D" parent="." unique_id=1242786022]
+scale = Vector2(2.0000002, 3.4003842)
+texture = SubResource("AtlasTexture_e7swf")
+centered = false
+
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=1070376202]
+position = Vector2(13.999999, 0)
+scale = Vector2(2.0000002, 3.4003842)
+texture = SubResource("AtlasTexture_e7swf")
+centered = false
+
+[node name="Sprite3" type="Sprite2D" parent="." unique_id=50493629]
+position = Vector2(28, 0)
+scale = Vector2(2.0000002, 3.4003842)
+texture = SubResource("AtlasTexture_e7swf")
+centered = false
+
+[node name="Sprite4" type="Sprite2D" parent="." unique_id=782786453]
+position = Vector2(42, 0)
+scale = Vector2(2.0000002, 3.4003842)
+texture = SubResource("AtlasTexture_e7swf")
+centered = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1270085709]
+position = Vector2(0, 6.0000005)
+scale = Vector2(2.0003839, 2.0003119)
+polygon = PackedVector2Array(24.495298, -3.4996884, 20.995972, 1.4995325, 17.496643, -3.4996884, 13.9973135, 1.4995325, 10.497986, -3.4996884, 6.9986567, 1.4995325, 3.4993284, -3.4996884, 0.99980813, 0.4999218, 0.99980813, 2.49961, 26.99482, 2.49961, 26.99482, 0.4999218)
