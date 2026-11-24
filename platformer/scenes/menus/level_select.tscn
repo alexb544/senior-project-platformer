@@ -168,14 +168,16 @@ script = ExtResource("6_pwdrg")
 level_number = 6
 
 [node name="BestTimeHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1368313424]
+custom_minimum_size = Vector2(275, 0)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=683919556]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 2
 size_flags_vertical = 6
 text = "Best Time:"
 label_settings = SubResource("LabelSettings_xadyu")
@@ -183,15 +185,15 @@ label_settings = SubResource("LabelSettings_xadyu")
 [node name="Time" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=1611459290]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
-text = "--:--"
+size_flags_horizontal = 10
+text = "--:--.---"
 label_settings = SubResource("LabelSettings_p7c2r")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=289750427]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 2
-theme_override_constants/separation = 24
+size_flags_vertical = 6
+theme_override_constants/separation = 54
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=373898265]
 unique_name_in_owner = true

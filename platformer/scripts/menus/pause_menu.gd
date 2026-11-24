@@ -26,16 +26,6 @@ func _on_restart_pressed() -> void:
 	get_tree().paused = false
 
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().paused = !get_tree().paused
-		pause_toggled.emit()
-		if visible:
-			hide()
-		else:
-			show()
-
-
 func _on_settings_pressed() -> void:
 	var settings_packed := ResourceLoader.load(Globals.MENUS.settings, "PackedScene") as PackedScene
 	var settings_scene := settings_packed.instantiate() as Control
@@ -46,3 +36,13 @@ func _on_continue_button_pressed() -> void:
 	get_tree().paused = !get_tree().paused
 	pause_toggled.emit()
 	hide()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().paused = !get_tree().paused
+		pause_toggled.emit()
+		if visible:
+			hide()
+		else:
+			show()

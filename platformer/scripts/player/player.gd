@@ -9,12 +9,16 @@ extends CharacterBody2D
 @export var apex_threshold: float = 100.0
 @export var apex_gravity_multiplier: float = 0.40
 
-var facing_direction: float = 1.0
+var facing_direction  : float = 1.0
+
+var external_velocity : Vector2 = Vector2.ZERO
+var external_friction : float = 0.0
 
 var is_jump_buffered : bool = false
 var can_double_jump  : bool = false
 var can_dash         : bool = true
 var was_on_floor     : bool = true
+
 
 @onready var state_machine: StateMachine = %StateMachine
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -41,7 +45,7 @@ func _ready() -> void:
 		state_machine.change_state(state_machine.initial_state)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	was_on_floor = is_on_floor()
 
 	# Save jump input for buffer
@@ -49,8 +53,19 @@ func _physics_process(_delta: float) -> void:
 		is_jump_buffered = true
 		jump_buffer_timer.start()
 
+	if external_velocity.y != 0:
+		velocity.y = external_velocity.y
+		external_velocity.y = 0
+
 	move_and_slide()
 	update_animations()
+	
+	# Gradually remove any external velocity
+	external_velocity.x = move_toward(
+		external_velocity.x, 
+		0.0, 
+		external_friction * delta
+	)
 
 	# Check after move_and_slide() if player just fell
 	if was_on_floor and not is_on_floor() and velocity.y >= 0:
@@ -77,10 +92,10 @@ func handle_movement(delta: float, direction_x: float = 0.0, on_floor: bool = fa
 			current_acceleration = deceleration
 		elif velocity.x * direction_x < 0.0:
 			current_acceleration = turn_acceleration
-
+		
 	velocity.x = move_toward(
 		velocity.x, 
-		direction_x * base_speed, 
+		direction_x * base_speed + external_velocity.x, 
 		current_acceleration * delta
 	)
 
@@ -139,7 +154,7 @@ func is_input_toward_facing() -> bool:
 func is_ledge() -> bool:
 	return is_on_wall_only() and \
 		ledge_climb_ray_cast.is_colliding() and \
-		ledge_climb_ray_cast.get_collision_normal().is_equal_approx(Vector2.UP)
+		ledge_climb_ray_cast.get_collision_normal().dot(Vector2.UP) > 0.9
 
 
 func is_space() -> bool:
@@ -155,3 +170,8 @@ func get_ledge_climb_offset() -> Vector2:
 
 func can_wall_slide() -> bool:
 	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
+
+## For applying external force on the player.
+func apply_impulse(impulse: Vector2, friction: float = 0.5) -> void:
+	external_velocity += impulse
+	external_friction = friction

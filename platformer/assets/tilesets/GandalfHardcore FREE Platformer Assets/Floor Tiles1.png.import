@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgnwoe641x2bi"
-path="res://.godot/imported/lab_tileset_LITE.png-187a2278e8aa9d3c28e7f9a0487c6fc7.ctex"
+uid="uid://bkkjk25r3kauq"
+path="res://.godot/imported/Floor Tiles1.png-1cd3fb5ccc18d2d7af614d812ccd8ec7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilesets/lab_tileset_LITE.png"
-dest_files=["res://.godot/imported/lab_tileset_LITE.png-187a2278e8aa9d3c28e7f9a0487c6fc7.ctex"]
+source_file="res://assets/tilesets/GandalfHardcore FREE Platformer Assets/Floor Tiles1.png"
+dest_files=["res://.godot/imported/Floor Tiles1.png-1cd3fb5ccc18d2d7af614d812ccd8ec7.ctex"]
 
 [params]
 

@@ -1,18 +1,21 @@
 extends Node
 
+## UIDs for levels in the game.
 const LEVELS: Dictionary = {
-    0 : "", # demo level (removed)
-    1 : "uid://dlpvvngv32dbk", # level 1
-    2 : "uid://dmqwm1whvogj4", # level 2
-    3 : "", 
-    4 : "", 
-    5 : "", 
-    6 : "", 
-    7 : "", 
-    8 : "", 
-    9 : "", 
+     0 : "uid://dlpvvngv32dbk", # level 0 (midterm demo)
+     1 : "uid://cpb4w0ax1o75t", # level 1
+     2 : "", 
+     3 : "",
+     4 : "", 
+     5 : "", 
+     6 : "", 
+     7 : "", 
+     8 : "", 
+     9 : "", 
+    10 : "", 
 }
 
+## UIDs for menus in the game.
 const MENUS: Dictionary = {
     "main"         : "uid://c8yi7pd41l7y4",
     "pause"        : "uid://c5j0c6o5n5bav",

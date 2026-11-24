@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dbdoiswyo4bos"]
+
+[ext_resource type="Script" uid="uid://d0fqed07kd5at" path="res://scripts/objects/moving_platform.gd" id="1_1tdcd"]
+[ext_resource type="Texture2D" uid="uid://q77cxwdnxqig" path="res://assets/tilesets/neon_city/tilesets/Construction.png" id="2_ll65p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47wqb"]
+atlas = ExtResource("2_ll65p")
+region = Rect2(48, 80, 48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l885w"]
+size = Vector2(96, 15)
+
+[node name="MovingPlatform" type="Path2D" unique_id=402228664]
+script = ExtResource("1_1tdcd")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=586386955]
+progress = 1.6666666
+loop = false
+
+[node name="StaticBody2D" type="AnimatableBody2D" parent="PathFollow2D" unique_id=1272846965]
+collision_layer = 4
+collision_mask = 3
+sync_to_physics = false
+
+[node name="Sprite2D" type="Sprite2D" parent="PathFollow2D/StaticBody2D" unique_id=144924099]
+scale = Vector2(2, 1)
+texture = SubResource("AtlasTexture_47wqb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/StaticBody2D" unique_id=94189871]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_l885w")

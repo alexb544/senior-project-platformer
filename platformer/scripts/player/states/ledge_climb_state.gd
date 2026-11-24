@@ -35,4 +35,3 @@ func physics_update(_delta: float) -> void:
 		player.position += offset
 
 		state_machine.change_state(ledge_jump_state)
-

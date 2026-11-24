@@ -2,20 +2,22 @@ class_name BaseLevel
 extends Node2D
 ## Base class for levels
 
+signal player_hit_hazard(hazard: Hazard)
+
 const player_scene: PackedScene = preload("uid://cdg82mh4ljjty")
 
 @export var level_id: int
 @export var next_level_id: int
 
 var player: Player
-
 var time_elapsed: float = 0.0
 var timer_running: bool = true
 
 @onready var camera         : Camera2D = $Camera2D
 @onready var player_spawn   : Marker2D = %PlayerSpawn
 @onready var level_triggers : Node2D   = %LevelTriggers
-@onready var obstacles      : Node2D   = %Obstacles
+@onready var objects        : Node2D   = %Objects
+@onready var hazards        : Node2D   = %Hazards
 @onready var timer_label    : Label    = %TimerLabel
 
 # Menus
@@ -24,8 +26,9 @@ var timer_running: bool = true
 
 
 func _ready() -> void:
-	spawn_player()
-	place_camera()
+	_spawn_player()
+	_place_camera()
+	_connect_hazards()
 
 
 func _process(delta: float) -> void:
@@ -34,17 +37,23 @@ func _process(delta: float) -> void:
 		timer_label.text = get_formatted_time()
 
 
-func spawn_player() -> void:
+func _spawn_player() -> void:
 	player = player_scene.instantiate() as Player
 	add_child(player)
 	player.global_position = get_default_player_spawn()
-	place_camera()
+	_place_camera()
 
 
-func place_camera() -> void:
+func _place_camera() -> void:
 	if player:
 		camera.global_position = player.global_position
 		camera.reparent(player)
+
+
+func _connect_hazards() -> void:
+	for child in hazards.get_children():
+		if child is Hazard:
+			child.player_contacted.connect(_on_player_hit_hazard)
 
 
 func get_default_player_spawn() -> Vector2:
@@ -65,10 +74,19 @@ func _on_finish_zone_entered(body: Player) -> void:
 
 		victory_screen.show()
 		victory_screen.time_label.text = get_formatted_time()
-
 		get_tree().paused = true
 
 		if next_level_id == 0:
 			victory_screen.continue_button.disabled = true
 		else:
 			victory_screen.next_level_id = next_level_id
+
+
+func _on_player_hit_hazard(hazard: Hazard) -> void:
+	_respawn_player()
+	player_hit_hazard.emit(hazard)
+
+
+func _respawn_player() -> void:
+	player.global_position = player_spawn.global_position
+	player.velocity = Vector2.ZERO

@@ -12,6 +12,7 @@ extends State
 @export var dash_duration : float = 0.2 # match with dash animation time in AnimationPlayer
 
 var dash_direction: float
+var dash_vector: Vector2
 
 @onready var effect_sprite: AnimatedSprite2D = %EffectSprite
 
@@ -24,6 +25,20 @@ func enter() -> void:
 
 	if player.is_on_floor():
 		player.dash_cooldown.start()
+		dash_vector = Vector2(dash_direction, 0.0)
+	else:
+		var input_direction := Vector2(
+			Input.get_axis("left", "right"),
+			Input.get_axis("up", "down")
+		)
+		if input_direction == Vector2.ZERO:
+			input_direction = Vector2(player.facing_direction, 0.0)
+
+		dash_vector = input_direction.normalized()
+		dash_direction = signf(dash_vector.x)
+
+		if dash_direction == 0.0:
+			dash_direction = player.facing_direction
 
 
 func exit() -> void:
@@ -35,12 +50,15 @@ func physics_update(delta: float) -> void:
 	player.set_facing_direction(dash_direction)
 
 	if not is_facing_wall_on_floor():
-		player.velocity.x = dash_direction * dash_speed
+		player.velocity = dash_vector * dash_speed
+		# player.velocity.x = dash_direction * dash_speed
 		dash_timer -= delta
 		
-		if dash_timer <= 0:
+		if dash_timer <= 0.0:
 			if player.is_on_floor():
-				player.velocity.x = 0
+				# stop moving after dash only if no direction is being held
+				if signf(Input.get_axis("left", "right")) == 0:
+					player.velocity.x = 0
 				state_machine.change_state(move_state)
 			else:
 				state_machine.change_state(fall_state)
