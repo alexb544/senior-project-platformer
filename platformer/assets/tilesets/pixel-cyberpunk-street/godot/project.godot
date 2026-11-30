@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Pixel Cyberpunk Street sample"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[rendering]
+textures/canvas_textures/default_texture_filter=0
+viewport/hdr_2d=true

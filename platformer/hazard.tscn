@@ -4,16 +4,16 @@
 [ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://hazard.gd" id="1_scxj1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l885w"]
-size = Vector2(262, 195)
+size = Vector2(151, 127)
 
 [node name="Hazard" type="Area2D" unique_id=1695286008]
 script = ExtResource("1_scxj1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=876270958]
-position = Vector2(121, 87.5)
+position = Vector2(65.5, 53.5)
 shape = SubResource("RectangleShape2D_l885w")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1242786022]
-position = Vector2(-12.181803, 1.5000057)
-scale = Vector2(23.363638, 15.833332)
+position = Vector2(2.1776867, 4.750004)
+scale = Vector2(6.0537186, 5.1249995)
 texture = ExtResource("1_0qld2")

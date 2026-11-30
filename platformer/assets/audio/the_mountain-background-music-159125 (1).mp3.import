@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dp7bhores1rjq"
+path="res://.godot/imported/the_mountain-background-music-159125 (1).mp3-b9c51631c38da0fdd8bdc44df4ad4ebe.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/the_mountain-background-music-159125 (1).mp3"
+dest_files=["res://.godot/imported/the_mountain-background-music-159125 (1).mp3-b9c51631c38da0fdd8bdc44df4ad4ebe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

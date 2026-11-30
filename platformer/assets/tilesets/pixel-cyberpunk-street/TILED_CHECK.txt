@@ -1,0 +1,12 @@
+ok   characters.tsx: 294 tiles (21 cols, 64x32), image 1344x448, 70 animations / 294 frames, 0 wang tiles
+ok   objects.tsx: 4296 tiles (24 cols, 16x16), image 384x2864, 449 animations / 1828 frames, 0 wang tiles
+ok   tiles.tsx: 800 tiles (32 cols, 16x16), image 512x400, 43 animations / 172 frames, 376 wang tiles
+ok   back_alley.tmx: 48x26, 7 tile layers, 2704 non-zero gids resolved, 8 character objects resolved, 0 blank refs, image layers: 3
+ok   back_alley.tmx: independent re-render from gids vs scene tile layers: 0 differing pixels
+ok   neon_district.tmx: 80x26, 7 tile layers, 3978 non-zero gids resolved, 14 character objects resolved, 0 blank refs, image layers: 3
+ok   neon_district.tmx: independent re-render from gids vs scene tile layers: 0 differing pixels
+ok   rooftops.tmx: 64x26, 7 tile layers, 2540 non-zero gids resolved, 11 character objects resolved, 0 blank refs, image layers: 3
+ok   rooftops.tmx: independent re-render from gids vs scene tile layers: 0 differing pixels
+ok   street_showcase.tmx: 40x20, 7 tile layers, 1772 non-zero gids resolved, 8 character objects resolved, 0 blank refs, image layers: 3
+ok   street_showcase.tmx: independent re-render from gids vs scene tile layers: 0 differing pixels
+RESULT: PASS (XML/gid check only; the Tiled application and game engines were not run)
