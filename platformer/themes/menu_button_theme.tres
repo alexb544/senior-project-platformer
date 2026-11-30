@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cnilrkf22owxu" path="res://assets/ui/buttons/purple/ButtonA_Highlighted.png" id="1_2terp"]
 [ext_resource type="Texture2D" uid="uid://df0xkr8j84aj2" path="res://assets/ui/buttons/purple/ButtonA_Unpressed.png" id="2_2terp"]
-[ext_resource type="Texture2D" uid="uid://ccojjr1xdoug4" path="res://assets/ui/buttons/purple/ButtonA_Press.png" id="3_gxjby"]
+[ext_resource type="Texture2D" uid="uid://cdai45imm5jn5" path="res://assets/ui/buttons/all_buttons.png" id="3_gxjby"]
 [ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="4_cyir3"]
 [ext_resource type="Texture2D" uid="uid://boij8o05cvp4h" path="res://assets/ui/buttons/all_form_elements.png" id="4_ve01x"]
 [ext_resource type="Texture2D" uid="uid://c5bjudk087b67" path="res://assets/ui/panels/all_panels.png" id="5_gxjby"]
@@ -21,19 +21,18 @@ texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
-expand_margin_left = 3.0
-expand_margin_top = 1.0
-expand_margin_right = 3.0
-expand_margin_bottom = 1.0
-region_rect = Rect2(1, 1, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wucgk"]
+atlas = ExtResource("3_gxjby")
+region = Rect2(7600, 48, 32, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_euy4r"]
-texture = ExtResource("3_gxjby")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-region_rect = Rect2(68, 0, 34, 18)
+texture = SubResource("AtlasTexture_wucgk")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+region_rect = Rect2(0, 0, 32, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dbwd5"]
 atlas = ExtResource("4_ve01x")
@@ -77,35 +76,42 @@ content_margin_bottom = 4.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_01xbk"]
 atlas = ExtResource("4_ve01x")
-region = Rect2(2262, 23, 2, 9)
+region = Rect2(2771, 52, 3, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q04k4"]
+atlas = ExtResource("4_ve01x")
+region = Rect2(708, 23, 2, 9)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jvy0m"]
 atlas = ExtResource("4_ve01x")
-region = Rect2(2262, 23, 2, 9)
+region = Rect2(2756, 52, 3, 9)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgrin"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmtmf"]
 atlas = ExtResource("4_ve01x")
-region = Rect2(2209, 142, 6, 1)
+region = Rect2(2721, 142, 6, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dbwd5"]
-texture = SubResource("AtlasTexture_vgrin")
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q04k4"]
-load_path = "res://.godot/imported/all_form_elements.png-8210ebd6c783241e0c62213325693022.ctex"
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_01xbk"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = SubResource("AtlasTexture_qmtmf")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ui0ex"]
-atlas = SubResource("CompressedTexture2D_q04k4")
-region = Rect2(2209, 142, 6, 1)
+atlas = ExtResource("4_ve01x")
+region = Rect2(2208, 57, 16, 6)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b8d4m"]
-texture = SubResource("AtlasTexture_ui0ex")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frnfv"]
-content_margin_left = 0.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gxjby"]
+content_margin_left = 4.0
 content_margin_top = 4.0
-content_margin_right = 0.0
+content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 1)
+texture = SubResource("AtlasTexture_ui0ex")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g67jo"]
 
@@ -159,7 +165,7 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"2.333\"/><path fill=\"#1a1a1a\" fill-opacity=\".5\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
 "
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qmtmf"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkcd0"]
 atlas = ExtResource("4_ve01x")
 region = Rect2(2384, 100, 11, 12)
 
@@ -167,7 +173,7 @@ region = Rect2(2384, 100, 11, 12)
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fff\" fill-opacity=\".37\"/><circle cx=\"8\" cy=\"8\" r=\"4\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
 "
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wucgk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgrin"]
 atlas = ExtResource("4_ve01x")
 region = Rect2(2400, 100, 11, 12)
 
@@ -236,7 +242,8 @@ color = Color(0.5123083, 0.39402124, 0.97647005, 1)
 [resource]
 default_font = ExtResource("4_cyir3")
 default_font_size = 16
-Button/font_sizes/font_size = 16
+Button/font_sizes/font_size = 14
+Button/fonts/font = ExtResource("4_cyir3")
 Button/styles/hover = SubResource("StyleBoxTexture_50h1w")
 Button/styles/normal = SubResource("StyleBoxTexture_ng0o5")
 Button/styles/pressed = SubResource("StyleBoxTexture_euy4r")
@@ -249,8 +256,11 @@ CheckBox/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 CheckBox/colors/font_outline_color = Color(0, 0, 0, 1)
 CheckBox/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckBox/constants/h_separation = 4
 CheckBox/constants/icon_max_width = 12
-CheckBox/constants/outline_size = 0
+CheckBox/constants/outline_size = 2
+CheckBox/font_sizes/font_size = 12
+CheckBox/fonts/font = ExtResource("4_cyir3")
 CheckBox/icons/checked = SubResource("AtlasTexture_dbwd5")
 CheckBox/icons/unchecked = SubResource("AtlasTexture_cp66t")
 CheckBox/styles/disabled = SubResource("StyleBoxEmpty_gxjby")
@@ -259,13 +269,14 @@ CheckBox/styles/hover = SubResource("StyleBoxEmpty_gxjby")
 CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_gxjby")
 CheckBox/styles/normal = SubResource("StyleBoxEmpty_vgrin")
 CheckBox/styles/pressed = SubResource("StyleBoxEmpty_gxjby")
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = -5
 HSlider/icons/grabber = SubResource("AtlasTexture_01xbk")
-HSlider/icons/grabber_disabled = null
+HSlider/icons/grabber_disabled = SubResource("AtlasTexture_q04k4")
 HSlider/icons/grabber_highlight = SubResource("AtlasTexture_jvy0m")
-HSlider/icons/tick = null
-HSlider/styles/grabber_area = SubResource("StyleBoxTexture_dbwd5")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_b8d4m")
-HSlider/styles/slider = SubResource("StyleBoxFlat_frnfv")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_01xbk")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_01xbk")
+HSlider/styles/slider = SubResource("StyleBoxTexture_gxjby")
 OptionButton/icons/arrow = SubResource("AtlasTexture_g67jo")
 OptionButton/styles/hover = SubResource("StyleBoxTexture_rrg86")
 OptionButton/styles/normal = SubResource("StyleBoxTexture_eoonq")
@@ -289,9 +300,9 @@ PopupMenu/constants/separator_outline_size = 0
 PopupMenu/constants/v_separation = 4
 PopupMenu/icons/checked = SubResource("DPITexture_cyir3")
 PopupMenu/icons/checked_disabled = SubResource("DPITexture_qmtmf")
-PopupMenu/icons/radio_checked = SubResource("AtlasTexture_qmtmf")
+PopupMenu/icons/radio_checked = SubResource("AtlasTexture_wkcd0")
 PopupMenu/icons/radio_checked_disabled = SubResource("DPITexture_01xbk")
-PopupMenu/icons/radio_unchecked = SubResource("AtlasTexture_wucgk")
+PopupMenu/icons/radio_unchecked = SubResource("AtlasTexture_vgrin")
 PopupMenu/icons/radio_unchecked_disabled = SubResource("DPITexture_q04k4")
 PopupMenu/icons/search = SubResource("DPITexture_cp66t")
 PopupMenu/icons/submenu = SubResource("DPITexture_dbwd5")

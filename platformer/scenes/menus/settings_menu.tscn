@@ -8,7 +8,9 @@
 [ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="4_ojvp1"]
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="5_eoonq"]
 [ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://themes/menu_header3_theme.tres" id="5_jjfif"]
-[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="7_kffdn"]
+[ext_resource type="Texture2D" uid="uid://df0xkr8j84aj2" path="res://assets/ui/buttons/purple/ButtonA_Unpressed.png" id="9_muhwa"]
+[ext_resource type="Texture2D" uid="uid://cdai45imm5jn5" path="res://assets/ui/buttons/all_buttons.png" id="10_g67jo"]
+[ext_resource type="Texture2D" uid="uid://cnilrkf22owxu" path="res://assets/ui/buttons/purple/ButtonA_Highlighted.png" id="11_rrg86"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
 shader = ExtResource("1_7i3iu")
@@ -23,13 +25,46 @@ shader_parameter/speed = 0.800000038
 atlas = ExtResource("2_s2d1y")
 region = Rect2(0, 0, 400, 288)
 
-[sub_resource type="LabelSettings" id="LabelSettings_qnuys"]
-font = ExtResource("7_kffdn")
-font_size = 12
-outline_size = 2
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 2
-shadow_color = Color(0, 0, 0, 0.74509805)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l0eij"]
+texture = ExtResource("9_muhwa")
+texture_margin_left = 8.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wucgk"]
+atlas = ExtResource("10_g67jo")
+region = Rect2(7600, 48, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hg0fu"]
+texture = SubResource("AtlasTexture_wucgk")
+texture_margin_left = 8.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_udegp"]
+texture = ExtResource("11_rrg86")
+texture_margin_left = 8.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(1, 1, 32, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pt7eq"]
+texture = ExtResource("9_muhwa")
+texture_margin_left = 8.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fd2q8"]
+texture = ExtResource("9_muhwa")
+texture_margin_left = 8.0
+texture_margin_top = 4.0
+texture_margin_right = 8.0
+texture_margin_bottom = 4.0
 
 [node name="SettingsMenu" type="Control" unique_id=47794740]
 layout_mode = 3
@@ -130,23 +165,12 @@ popup/item_1/id = 1
 popup/item_2/text = "1920x1080"
 popup/item_2/id = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=1825852627]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-
-[node name="FullscreenCheckBox" type="CheckBox" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer" unique_id=217901368]
+[node name="FullscreenCheckBox" type="CheckBox" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=217901368]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
+size_flags_horizontal = 3
 theme = ExtResource("4_ojvp1")
-
-[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer" unique_id=1368019853]
-layout_mode = 2
-size_flags_horizontal = 0
 text = "Fullscreen"
-label_settings = SubResource("LabelSettings_qnuys")
 
 [node name="Sound" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1439021951]
 layout_mode = 2
@@ -165,7 +189,6 @@ layout_mode = 2
 theme = ExtResource("4_ojvp1")
 value = 5.0
 rounded = true
-tick_count = 5
 
 [node name="Music" type="VBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1116864272]
 layout_mode = 2
@@ -184,7 +207,6 @@ layout_mode = 2
 theme = ExtResource("4_ojvp1")
 value = 5.0
 rounded = true
-tick_count = 5
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer" unique_id=1323767441]
 layout_mode = 2
@@ -208,8 +230,10 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("4_ojvp1")
-theme_override_font_sizes/font_size = 12
-text = "Delete Saved Data"
+theme_override_styles/normal = SubResource("StyleBoxTexture_l0eij")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hg0fu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_udegp")
+text = "Delete Save"
 
 [node name="VBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer" unique_id=496165449]
 layout_mode = 2
@@ -221,22 +245,26 @@ alignment = 1
 [node name="CancelButton" type="Button" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1755708631]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("4_ojvp1")
-theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxTexture_pt7eq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hg0fu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_udegp")
 text = "Cancel"
 
 [node name="SaveButton" type="Button" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=39792234]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("4_ojvp1")
-theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxTexture_fd2q8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hg0fu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_udegp")
 text = "Save"
 
 [connection signal="item_selected" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_selected"]
-[connection signal="toggled" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
 [connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_button_up"]
 [connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_button_up"]
