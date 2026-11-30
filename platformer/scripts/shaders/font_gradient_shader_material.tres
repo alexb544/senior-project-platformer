@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d1o1roecs0ftn"]
+
+[ext_resource type="Shader" uid="uid://duf0vpblwhxgy" path="res://scripts/shaders/font_gradient_shader.gdshader" id="1_uc4s3"]
+
+[resource]
+shader = ExtResource("1_uc4s3")
+shader_parameter/top_color = Color(0.50980395, 0.39215687, 0.9019608, 1)
+shader_parameter/bottom_color = Color(0.3647059, 0.14901961, 0.8235294, 1)
+shader_parameter/split_y = 13.0
