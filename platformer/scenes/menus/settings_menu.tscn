@@ -130,13 +130,21 @@ popup/item_1/id = 1
 popup/item_2/text = "1920x1080"
 popup/item_2/id = 2
 
-[node name="FullscreenCheckBox" type="CheckBox" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=217901368]
+[node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=1825852627]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer" unique_id=217901368]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
 theme = ExtResource("4_ojvp1")
 
-[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer" unique_id=1368019853]
+[node name="Label" type="Label" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer" unique_id=1368019853]
 layout_mode = 2
+size_flags_horizontal = 0
 text = "Fullscreen"
 label_settings = SubResource("LabelSettings_qnuys")
 
@@ -154,6 +162,7 @@ label_settings = ExtResource("5_jjfif")
 
 [node name="HSlider" type="HSlider" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Sound" unique_id=1403159257]
 layout_mode = 2
+theme = ExtResource("4_ojvp1")
 value = 5.0
 rounded = true
 tick_count = 5
@@ -172,6 +181,7 @@ label_settings = ExtResource("5_jjfif")
 
 [node name="HSlider" type="HSlider" parent="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Music" unique_id=998884571]
 layout_mode = 2
+theme = ExtResource("4_ojvp1")
 value = 5.0
 rounded = true
 tick_count = 5
@@ -227,6 +237,6 @@ theme_override_font_sizes/font_size = 12
 text = "Save"
 
 [connection signal="item_selected" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/ResolutionOptionButton" to="." method="_on_resolution_selected"]
-[connection signal="toggled" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/Screen/HBoxContainer/HBoxContainer/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
 [connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/CancelButton" to="." method="_on_cancel_button_button_up"]
 [connection signal="button_up" from="CardPanel/MarginContainer1/MarginContainer2/VBoxContainer/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_button_up"]

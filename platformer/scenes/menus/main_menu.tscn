@@ -8,6 +8,7 @@
 [ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://themes/menu_header3_theme.tres" id="5_8r73w"]
 [ext_resource type="PackedScene" uid="uid://cyyv6h400m2xb" path="res://scenes/components/highlight_button.tscn" id="5_imvie"]
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="6_1hnlc"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="9_50h1w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6bivr"]
 shader = ExtResource("2_imvie")
@@ -29,6 +30,14 @@ shader_parameter/bottom_color = Color(0.3647059, 0.14901961, 0.8235294, 1)
 shader_parameter/split_y = 9.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xadyu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_euy4r"]
+line_spacing = 4.0
+font = ExtResource("9_50h1w")
+font_size = 12
+font_color = Color(0.58974904, 0.64814955, 0.72618586, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Control" unique_id=92946489]
 layout_mode = 3
@@ -76,7 +85,7 @@ theme_override_constants/margin_bottom = 48
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="Label" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1408011750]
+[node name="MenuLabel" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1408011750]
 material = SubResource("ShaderMaterial_8r73w")
 layout_mode = 2
 size_flags_horizontal = 0
@@ -89,7 +98,7 @@ layout_mode = 2
 theme_override_constants/separation = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_xadyu")
 
-[node name="Title" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=403807957]
+[node name="TitleLabel" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=403807957]
 material = ExtResource("6_1hnlc")
 layout_mode = 2
 size_flags_horizontal = 0
@@ -126,3 +135,12 @@ text = "Settings"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
+
+[node name="CreditLabel" type="Label" parent="UIRoot/MarginContainer" unique_id=124200786]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Created by:
+Alex Blake and Mason Pond"
+label_settings = SubResource("LabelSettings_euy4r")
+horizontal_alignment = 2
