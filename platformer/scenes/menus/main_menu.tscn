@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cwra45jvuiyea" path="res://scripts/menus/main_menu.gd" id="1_6bivr"]
 [ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="2_imvie"]
 [ext_resource type="LabelSettings" uid="uid://p48os5jfscxd" path="res://themes/menu_header1_theme.tres" id="4_ng0o5"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="5_ng0o5"]
+[ext_resource type="PackedScene" uid="uid://cyyv6h400m2xb" path="res://scenes/components/highlight_button.tscn" id="5_imvie"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6bivr"]
 shader = ExtResource("2_imvie")
@@ -75,44 +75,29 @@ label_settings = ExtResource("4_ng0o5")
 
 [node name="HSeparator" type="HSeparator" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1676739704]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 24
 theme_override_styles/separator = SubResource("StyleBoxEmpty_xadyu")
 
-[node name="MarginContainer" type="MarginContainer" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=704801924]
+[node name="GridContainer" type="VBoxContainer" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1610562931]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/margin_left = 36
-
-[node name="GridContainer" type="VBoxContainer" parent="UIRoot/MarginContainer/VBoxContainer/MarginContainer" unique_id=1610562931]
-layout_mode = 2
-size_flags_horizontal = 0
 theme_override_constants/separation = 16
 
-[node name="StartButton" type="Button" parent="UIRoot/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1141797844]
+[node name="StartButton" parent="UIRoot/MarginContainer/VBoxContainer/GridContainer" unique_id=329513252 instance=ExtResource("5_imvie")]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_ng0o5")
-text = "Start"
+text = "Start Game"
 
-[node name="LevelSelectButton" type="Button" parent="UIRoot/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1160037748]
+[node name="LevelSelectButton" parent="UIRoot/MarginContainer/VBoxContainer/GridContainer" unique_id=1259729586 instance=ExtResource("5_imvie")]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_ng0o5")
-theme_override_font_sizes/font_size = 14
-text = "Level Select"
+text = "Select Level"
 
-[node name="SettingsButton" type="Button" parent="UIRoot/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1085087503]
+[node name="SettingsButton" parent="UIRoot/MarginContainer/VBoxContainer/GridContainer" unique_id=1754099303 instance=ExtResource("5_imvie")]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_ng0o5")
-theme_override_font_sizes/font_size = 14
 text = "Settings"
 
-[node name="ExitButton" type="Button" parent="UIRoot/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=269104515]
+[node name="ExitButton" parent="UIRoot/MarginContainer/VBoxContainer/GridContainer" unique_id=1506116102 instance=ExtResource("5_imvie")]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_ng0o5")
-theme_override_font_sizes/font_size = 14
-text = "Exit Game"
-
-[connection signal="button_up" from="UIRoot/MarginContainer/VBoxContainer/MarginContainer/GridContainer/ExitButton" to="." method="_on_exit_released"]
+text = "Quit"

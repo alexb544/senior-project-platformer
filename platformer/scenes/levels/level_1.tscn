@@ -1235,31 +1235,31 @@ scale = Vector2(6.2220516, 6.2220516)
 position = Vector2(634, 413)
 
 [node name="CollisionShape2D" parent="Hazards/MovingSawblade" index="0" unique_id=504336848]
-position = Vector2(-110.23157, 9.545258)
-rotation = 0.83298135
+position = Vector2(4.7922363, -14.414246)
+rotation = -2.6387494
 
 [node name="Path2D" parent="Hazards/MovingSawblade" index="1" unique_id=2067012415]
 curve = SubResource("Curve2D_bahl2")
 
 [node name="PathFollow2D" parent="Hazards/MovingSawblade/Path2D" index="0" unique_id=397479349]
-position = Vector2(-110.231575, 9.545267)
-rotation = 0.8329813
-progress = 286.30692
+position = Vector2(4.7922564, -14.414259)
+rotation = -2.6387494
+progress = 140.95454
 
 [node name="MovingSawblade2" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="11" unique_id=1394340544 instance=ExtResource("16_iwr0g")]
 position = Vector2(722, 354)
 
 [node name="CollisionShape2D" parent="Hazards/MovingSawblade2" index="0" unique_id=504336848]
-position = Vector2(-7.6553345, 19.98117)
+position = Vector2(0.027954102, 34.785553)
 rotation = 1.0920745
 
 [node name="Path2D" parent="Hazards/MovingSawblade2" index="1" unique_id=2067012415]
 curve = SubResource("Curve2D_np2pn")
 
 [node name="PathFollow2D" parent="Hazards/MovingSawblade2/Path2D" index="0" unique_id=397479349]
-position = Vector2(-7.655345, 19.981165)
+position = Vector2(0.027942572, 34.78555)
 rotation = 1.0920745
-progress = 195.52347
+progress = 212.19019
 loop = false
 
 [node name="FinishZone" parent="LevelTriggers" parent_id_path=PackedInt32Array(1702867867) index="0" unique_id=1036247851]

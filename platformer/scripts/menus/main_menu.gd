@@ -10,9 +10,10 @@ extends Control
 
 
 func _ready() -> void:
-	start_button.button_up.connect(_on_start_pressed)
-	level_select_button.button_up.connect(_on_level_select_pressed)
-	settings_button.button_up.connect(_on_settings_pressed)
+	start_button.button_down.connect(_on_start_pressed)
+	level_select_button.button_down.connect(_on_level_select_pressed)
+	settings_button.button_down.connect(_on_settings_pressed)
+	exit_button.button_down.connect(_on_exit_pressed)
 
 
 func _on_start_pressed() -> void:
@@ -31,5 +32,5 @@ func _on_settings_pressed() -> void:
 	add_child(settings_scene)
 
 
-func _on_exit_released() -> void:
+func _on_exit_pressed() -> void:
 	get_tree().quit()
