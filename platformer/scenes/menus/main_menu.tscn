@@ -103,7 +103,7 @@ material = ExtResource("6_1hnlc")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
-text = "Platformer"
+text = "afterhours"
 label_settings = ExtResource("4_ng0o5")
 
 [node name="HSeparator2" type="HSeparator" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1994424313]
