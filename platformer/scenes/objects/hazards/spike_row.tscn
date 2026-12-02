@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvutxk6823w4a"]
 
-[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazard.gd" id="1_i0k4q"]
+[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazards/hazard.gd" id="1_i0k4q"]
 [ext_resource type="Texture2D" uid="uid://c13hrila855q2" path="res://assets/ui/cursors/white/MoveVertically.png" id="2_unffq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e7swf"]

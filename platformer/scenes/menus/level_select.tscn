@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://ce6a2kitwpswn"]
 
-[ext_resource type="Script" uid="uid://b0kuquu0reye7" path="res://scripts/menus/level_select.gd" id="1_p7c2r"]
+[ext_resource type="Script" uid="uid://b0kuquu0reye7" path="res://scripts/ui/menus/level_select.gd" id="1_p7c2r"]
 [ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="1_pymjq"]
 [ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="2_1g16o"]
 [ext_resource type="FontFile" uid="uid://c0dfr2eebmax4" path="res://assets/fonts/display/DeadRevolverDisplay.ttf" id="3_p7c2r"]
-[ext_resource type="LabelSettings" uid="uid://p48os5jfscxd" path="res://themes/menu_header1_theme.tres" id="4_tnwi7"]
+[ext_resource type="LabelSettings" uid="uid://p48os5jfscxd" path="res://themes/text/menu_header1_theme.tres" id="4_tnwi7"]
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="4_tyig4"]
 [ext_resource type="FontFile" uid="uid://bskiya6hf2nuc" path="res://assets/fonts/PixelOperator8.ttf" id="5_vgm8m"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="6_p7c2r"]
-[ext_resource type="Script" uid="uid://b3yor1ah4geeg" path="res://scripts/menus/level_select_button.gd" id="6_pwdrg"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/buttons/menu_button_theme.tres" id="6_p7c2r"]
+[ext_resource type="Script" uid="uid://b3yor1ah4geeg" path="res://scripts/ui/menus/level_select_button.gd" id="6_pwdrg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_25yo6"]
 shader = ExtResource("1_pymjq")
@@ -62,14 +62,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 48
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 42
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1166904919]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 36
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1169319228]
 material = ExtResource("4_tyig4")
@@ -85,7 +85,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 4
 theme_override_constants/h_separation = 24
 columns = 6
 
@@ -166,12 +166,12 @@ custom_minimum_size = Vector2(275, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=683919556]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 3
 size_flags_vertical = 6
 text = "Best Time:"
 label_settings = SubResource("LabelSettings_xadyu")
@@ -179,24 +179,30 @@ label_settings = SubResource("LabelSettings_xadyu")
 [node name="Time" type="Label" parent="MarginContainer/VBoxContainer/BestTimeHBox" unique_id=1611459290]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 10
-text = "--:--.---"
+size_flags_horizontal = 3
+text = "--:--.--"
 label_settings = SubResource("LabelSettings_p7c2r")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=289750427]
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1429616787]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
-theme_override_constants/separation = 54
-
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=373898265]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("6_p7c2r")
-text = "Go Back"
+theme_override_constants/separation = 12
 
 [node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1461545411]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
 theme = ExtResource("6_p7c2r")
 text = "Start"
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=373898265]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 8
+theme = ExtResource("6_p7c2r")
+text = "Go Back"

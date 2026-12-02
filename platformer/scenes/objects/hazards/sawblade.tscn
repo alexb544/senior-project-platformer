@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chilain0u6wb3"]
 
-[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazard.gd" id="1_eb7a8"]
+[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazards/hazard.gd" id="1_eb7a8"]
 [ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_y0ebq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d13es"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qdl7lkp7hbv7"]
 
-[ext_resource type="Script" uid="uid://bh4jpw8vhfi76" path="res://scripts/objects/moving_sawblade.gd" id="1_35v70"]
-[ext_resource type="Script" uid="uid://gbxxuj5nvjc7" path="res://scripts/objects/moving_sawblade_path2d.gd" id="2_hq7w7"]
+[ext_resource type="Script" uid="uid://bh4jpw8vhfi76" path="res://scripts/objects/hazards/moving_sawblade.gd" id="1_35v70"]
+[ext_resource type="Script" uid="uid://gbxxuj5nvjc7" path="res://scripts/objects/hazards/moving_sawblade_path2d.gd" id="2_hq7w7"]
 [ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_k5g13"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xadyu"]

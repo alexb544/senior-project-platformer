@@ -1,23 +1,108 @@
 [gd_scene format=3 uid="uid://c5j0c6o5n5bav"]
 
-[ext_resource type="Script" uid="uid://ciufhfpuhf2e0" path="res://scripts/menus/pause_menu.gd" id="1_fwndu"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/menu_button_theme.tres" id="2_7unhi"]
-[ext_resource type="Texture2D" uid="uid://bcjetoa74y0di" path="res://assets/ui/panels/purple/Card.png" id="2_gsnt3"]
-[ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="3_gh0u6"]
-[ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="4_eyfc8"]
+[ext_resource type="Script" uid="uid://ciufhfpuhf2e0" path="res://scripts/ui/menus/pause_menu.gd" id="1_fwndu"]
+[ext_resource type="Texture2D" uid="uid://ds8g85ay1msr4" path="res://assets/ui/panels/blue/PanelLarge.png" id="2_dgi6y"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="4_xiui8"]
+[ext_resource type="Script" uid="uid://dc2aaxde8vnrg" path="res://scripts/ui/elements/highlight_button.gd" id="5_gqhbq"]
+[ext_resource type="Texture2D" uid="uid://b2kc8ugu0gl6v" path="res://assets/ui/buttons/highlight/ButtonDigital_Press.png" id="6_dgi6y"]
+[ext_resource type="Texture2D" uid="uid://d3gdds8t5h02" path="res://assets/ui/buttons/highlight/ButtonDigital_Highlighted.png" id="7_dqjbd"]
+[ext_resource type="FontFile" uid="uid://bvdpasp0vs18e" path="res://assets/fonts/arcade/DeadRevolverArcadeFilledOutline.ttf" id="9_dgi6y"]
+[ext_resource type="Texture2D" uid="uid://cci82yuod2os3" path="res://assets/ui/buttons/purple/ButtonKeyA_Unpressed.png" id="9_dqjbd"]
+[ext_resource type="Script" uid="uid://bnvhxfon6s175" path="res://scripts/ui/elements/floaty_label.gd" id="10_dqjbd"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
-shader = ExtResource("3_gh0u6")
-shader_parameter/original_image_size = Vector2(400, 300)
-shader_parameter/crop_size = Vector2(400, 288)
-shader_parameter/horizontal_tile_count = 12.0
-shader_parameter/tile_scale = 1.0
-shader_parameter/direction = Vector2(1, 1)
-shader_parameter/speed = 0.800000038
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_appg1"]
+content_margin_left = 8.0
+content_margin_top = 32.0
+content_margin_right = 8.0
+content_margin_bottom = 32.0
+texture = ExtResource("2_dgi6y")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gqhbq"]
-atlas = ExtResource("4_eyfc8")
-region = Rect2(0, 0, 400, 288)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ke701"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i51du"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yhsr5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8d6hk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fak7j"]
+atlas = ExtResource("6_dgi6y")
+region = Rect2(0, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw0gg"]
+atlas = ExtResource("6_dgi6y")
+region = Rect2(52, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7adk"]
+atlas = ExtResource("6_dgi6y")
+region = Rect2(104, 0, 52, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng684"]
+atlas = ExtResource("6_dgi6y")
+region = Rect2(156, 0, 52, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxr5g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fak7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw0gg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7adk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng684")
+}],
+"loop": 0,
+"name": &"hover",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_dqjbd")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dqjbd"]
+font = ExtResource("9_dgi6y")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gqhbq"]
+font = ExtResource("4_xiui8")
+font_size = 12
+font_color = Color(0, 0.8627451, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dgi6y"]
+font = ExtResource("4_xiui8")
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_opdvj"]
+font = ExtResource("4_xiui8")
+font_size = 12
+shadow_color = Color(0, 0, 0, 0.84313726)
+shadow_offset = Vector2(0, 1)
 
 [node name="PauseMenu" type="Control" unique_id=11361184]
 layout_mode = 3
@@ -26,87 +111,214 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_fwndu")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=636955360]
-custom_minimum_size = Vector2(32, 48)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -94.0
-offset_right = 80.0
-offset_bottom = 94.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_gsnt3")
-draw_center = false
-region_rect = Rect2(0, 1, 32, 48)
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer2" type="MarginContainer" parent="NinePatchRect" unique_id=958327553]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1932855003]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 3
+color = Color(0, 0, 0, 0.49019608)
 
-[node name="TextureRect" type="TextureRect" parent="NinePatchRect/MarginContainer2" unique_id=798371377]
-texture_repeat = 2
-material = SubResource("ShaderMaterial_xiui8")
-layout_mode = 2
-texture = SubResource("AtlasTexture_gqhbq")
-expand_mode = 1
-stretch_mode = 6
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=570840382]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -95.0
+offset_right = 126.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_appg1")
 
-[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect/MarginContainer2" unique_id=299684115]
+[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=632555768]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 16
-
-[node name="HBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer2/MarginContainer" unique_id=632555768]
-layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="ContinueButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1668309396]
+[node name="Continue" type="Button" parent="PanelContainer/HBoxContainer" unique_id=329513252]
+propagate_maximum_size = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource("2_7unhi")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ke701")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i51du")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yhsr5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8d6hk")
 text = "Continue"
+script = ExtResource("5_gqhbq")
 
-[node name="Settings" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1759774800]
-layout_mode = 2
-size_flags_vertical = 3
-theme = ExtResource("2_7unhi")
-text = "Settings"
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/HBoxContainer/Continue" unique_id=1640251537]
+show_behind_parent = true
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+animation = &"normal"
+autoplay = "normal"
 
-[node name="MainMenuButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=1959528044]
+[node name="Restart" type="Button" parent="PanelContainer/HBoxContainer" unique_id=70065077]
+propagate_maximum_size = true
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource("2_7unhi")
-text = "Main Menu"
-
-[node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer" unique_id=677314538]
-layout_mode = 2
-size_flags_vertical = 3
-theme = ExtResource("2_7unhi")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ke701")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i51du")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yhsr5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8d6hk")
 text = "Restart"
+script = ExtResource("5_gqhbq")
 
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer2/MarginContainer/HBoxContainer/RestartButton" to="." method="_on_restart_pressed"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/HBoxContainer/Restart" unique_id=620148347]
+show_behind_parent = true
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+animation = &"normal"
+autoplay = "normal"
+
+[node name="Settings" type="Button" parent="PanelContainer/HBoxContainer" unique_id=1473199963]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ke701")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i51du")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yhsr5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8d6hk")
+text = "Settings"
+script = ExtResource("5_gqhbq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/HBoxContainer/Settings" unique_id=431123638]
+show_behind_parent = true
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+animation = &"normal"
+autoplay = "normal"
+
+[node name="MainMenu" type="Button" parent="PanelContainer/HBoxContainer" unique_id=1855814921]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ke701")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i51du")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yhsr5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8d6hk")
+text = "Main Menu"
+script = ExtResource("5_gqhbq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PanelContainer/HBoxContainer/MainMenu" unique_id=761008373]
+show_behind_parent = true
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+animation = &"normal"
+autoplay = "normal"
+
+[node name="PausedLabelFill" type="Label" parent="." unique_id=411810826]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -100.0
+offset_right = -62.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8627451, 1, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_font_sizes/font_size = 10
+text = "Paused"
+label_settings = SubResource("LabelSettings_dqjbd")
+uppercase = true
+script = ExtResource("10_dqjbd")
+float_amp = 2.0
+float_speed = 6.0
+
+[node name="PausedLabel" type="Label" parent="." unique_id=1840778654]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -100.0
+offset_right = -62.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.8627451, 1, 1)
+theme_override_fonts/font = ExtResource("4_xiui8")
+theme_override_font_sizes/font_size = 10
+text = "Paused"
+label_settings = SubResource("LabelSettings_gqhbq")
+script = ExtResource("10_dqjbd")
+float_amp = 2.0
+float_speed = 6.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1158411786]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = 71.0
+offset_right = 126.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KeyTexture" type="TextureRect" parent="HBoxContainer" unique_id=306247350]
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_dqjbd")
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="HBoxContainer/KeyTexture" unique_id=1275604324]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -5.5
+offset_right = 5.5
+offset_bottom = 6.0
+grow_horizontal = 2
+text = "ESC"
+label_settings = SubResource("LabelSettings_dgi6y")
+horizontal_alignment = 1
+
+[node name="HelpLabel" type="Label" parent="HBoxContainer" unique_id=1775341176]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Unpause"
+label_settings = SubResource("LabelSettings_opdvj")
+
+[connection signal="pressed" from="PanelContainer/HBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

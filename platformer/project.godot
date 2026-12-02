@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="AfterHours"
+config/name="Afterhours"
 run/main_scene="uid://b71b8482a8t0n"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://sscpdqfk23u"
