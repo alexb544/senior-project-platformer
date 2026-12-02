@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cdai45imm5jn5" path="res://assets/ui/buttons/all_buttons.png" id="10_g67jo"]
 [ext_resource type="Texture2D" uid="uid://cnilrkf22owxu" path="res://assets/ui/buttons/purple/ButtonA_Highlighted.png" id="11_rrg86"]
 [ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="13_rrg86"]
+[ext_resource type="PackedScene" uid="uid://tvq1tifrl1lm" path="res://scenes/ui_components/popup_message.tscn" id="14_l0eij"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
 shader = ExtResource("1_7i3iu")
@@ -340,6 +341,15 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_l0eij")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_hg0fu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_udegp")
 text = "Delete Save Data"
+
+[node name="PopupMessage" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings/DeleteDataButton" unique_id=150668814 instance=ExtResource("14_l0eij")]
+layout_mode = 1
+offset_left = 169.5
+offset_right = 169.5
+title_text = "Warning!"
+body_text = "Your save data will not be recoverable.
+
+Close this window and press again to continue."
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer" unique_id=1323767441]
 layout_mode = 2
