@@ -194,11 +194,11 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_dxr5g")
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="Categories" type="VBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer/Body" unique_id=594924256]
+[node name="CategoryLabels" type="VBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer/Body" unique_id=594924256]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="DisplayLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Categories" unique_id=1724016363]
+[node name="DisplayLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/CategoryLabels" unique_id=1724016363]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -207,11 +207,11 @@ label_settings = SubResource("LabelSettings_g67jo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="CardPanel/MarginContainer/VBoxContainer/Body/Categories" unique_id=1327699859]
+[node name="HSeparator" type="HSeparator" parent="CardPanel/MarginContainer/VBoxContainer/Body/CategoryLabels" unique_id=1327699859]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_xadyu")
 
-[node name="Label" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Categories" unique_id=1253359192]
+[node name="SoundLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/CategoryLabels" unique_id=1253359192]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -220,7 +220,7 @@ label_settings = SubResource("LabelSettings_g67jo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Categories" unique_id=1130084087]
+[node name="MusicLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/CategoryLabels" unique_id=1130084087]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -229,7 +229,7 @@ label_settings = SubResource("LabelSettings_g67jo")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Categories" unique_id=213555081]
+[node name="DataLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/CategoryLabels" unique_id=213555081]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -280,7 +280,6 @@ unchecked_pressed = SubResource("AtlasTexture_pt7eq")
 
 [node name="Sound" type="HBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings" unique_id=420054502]
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_constants/separation = 14
 
 [node name="SoundSlider" type="HSlider" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Sound" unique_id=1403159257]
@@ -289,17 +288,22 @@ custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
 theme = ExtResource("4_ojvp1")
+step = 5.0
 value = 100.0
 rounded = true
 
 [node name="SoundValueLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Sound" unique_id=1008423146]
 unique_name_in_owner = true
+clip_contents = true
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 0.75
 text = "100%"
 label_settings = SubResource("LabelSettings_rrg86")
+horizontal_alignment = 2
 
 [node name="Music" type="HBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings" unique_id=969800283]
 layout_mode = 2
@@ -311,18 +315,23 @@ custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+size_flags_stretch_ratio = 3.0
 theme = ExtResource("4_ojvp1")
+step = 5.0
 rounded = true
 
 [node name="MusicValueLabel" type="Label" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Music" unique_id=237833624]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
 size_flags_vertical = 1
-text = "   0%"
+size_flags_stretch_ratio = 0.75
+text = "0%"
 label_settings = SubResource("LabelSettings_rrg86")
+horizontal_alignment = 2
+clip_text = true
 
-[node name="DeleteSave" type="Button" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings" unique_id=366153361]
+[node name="DeleteDataButton" type="Button" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings" unique_id=366153361]
 layout_mode = 2
 size_flags_horizontal = 2
 theme = ExtResource("4_ojvp1")
@@ -361,5 +370,10 @@ text = "Save settings"
 
 [connection signal="item_selected" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Display/ResolutionOptionButton" to="." method="_on_resolution_selected"]
 [connection signal="toggled" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Display/FullscreenCheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="drag_ended" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Sound/SoundSlider" to="." method="_on_sound_slider_drag_ended"]
+[connection signal="value_changed" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Sound/SoundSlider" to="." method="_on_sound_slider_value_changed"]
+[connection signal="drag_ended" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Music/MusicSlider" to="." method="_on_music_slider_drag_ended"]
+[connection signal="value_changed" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/Music/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="button_up" from="CardPanel/MarginContainer/VBoxContainer/Body/Settings/DeleteDataButton" to="." method="_on_delete_data_button_button_up"]
 [connection signal="button_up" from="CardPanel/MarginContainer/VBoxContainer/HBoxContainer/CancelButton" to="." method="_on_cancel_button_button_up"]
 [connection signal="button_up" from="CardPanel/MarginContainer/VBoxContainer/HBoxContainer/SaveButton" to="." method="_on_save_button_button_up"]

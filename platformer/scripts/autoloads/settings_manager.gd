@@ -35,6 +35,7 @@ func save_settings() -> void:
 func load_settings() -> void:
 	var config := ConfigFile.new()
 	var error := config.load(SAVE_PATH)
+
 	if error != OK:
 		if error != ERR_FILE_NOT_FOUND:
 			push_warning("Failed to load settings: %s" % error)
@@ -53,8 +54,8 @@ func apply_settings() -> void:
 	set_fullscreen(fullscreen, false)
 
 	set_volume("Master", master_volume, false)
-	set_volume("Music", music_volume, false)
-	set_volume("Sound", sound_volume, false)
+	set_volume("Music",  music_volume,  false)
+	set_volume("Sound",  sound_volume,  false)
 
 
 func set_resolution(new_resolution: Vector2i, save: bool = true) -> void:
