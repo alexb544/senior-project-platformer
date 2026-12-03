@@ -40,6 +40,13 @@ func _on_back_pressed() -> void:
 
 
 func _on_start_pressed() -> void:
-	await Globals.game.load_level(Globals.LEVELS.get(selected_level))
-	if not is_queued_for_deletion():
-		self.queue_free()
+	var level_uid = Globals.LEVELS.get(selected_level)
+
+	if level_uid: 
+		await Globals.game.load_level(Globals.LEVELS.get(selected_level))
+		if not is_queued_for_deletion():
+			self.queue_free()
+	else:
+		if OS.is_debug_build():
+			print_debug("Level ID ", selected_level, " not found.")
+		toggled_level_button.disabled = true

@@ -18,6 +18,9 @@ const RESOLUTIONS: Array[Vector2i] = [
 @onready var sound_bus_idx: int = AudioServer.get_bus_index("Sound")
 @onready var music_bus_idx: int = AudioServer.get_bus_index("Music")
 
+@onready var delete_data_button: Button = %DeleteDataButton
+@onready var popup_message: Control = %PopupMessage
+
 @onready var save_button   : Button = %SaveButton
 @onready var cancel_button : Button = %CancelButton
 
@@ -74,12 +77,16 @@ func _on_music_slider_drag_ended(value_changed: bool) -> void:
 
 
 func _on_delete_data_button_button_up() -> void:
-	# TODO: Implement once pop-up UI is created to warn first before data is deleted
-	pass
+	if popup_message:
+		if popup_message.visible == false:
+			popup_message.show()
+	else:
+		if OS.is_debug_build():
+			print("settings reset")
+		SettingsManager.reset_settings()
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		self.queue_free()
-

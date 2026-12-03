@@ -96,3 +96,19 @@ func set_volume(bus_name: String, volume: float, save: bool = true) -> void:
 		"Sound" : sound_volume  = volume
 
 	if save: save_settings()
+
+
+func reset_settings() -> void:
+	var config := ConfigFile.new()
+
+	config.set_value("display", "resolution", DEFAULT_RESOLUTION)
+	config.set_value("display", "fullscreen", false)
+
+	config.set_value("audio", "master", 1.0)
+	config.set_value("audio", "music",  1.0)
+	config.set_value("audio", "sound",  1.0)
+
+	var error := config.save(SAVE_PATH)
+	if error != OK: push_error("Failed to save settings: %s" % error)
+
+	apply_settings()

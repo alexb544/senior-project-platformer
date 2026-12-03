@@ -57,6 +57,7 @@ animations = [{
 radius = 16.03122
 
 [node name="Sawblade" type="Area2D" unique_id=354699775]
+collision_layer = 16
 script = ExtResource("1_eb7a8")
 metadata/_custom_type_script = "uid://b4ripiod7ywwe"
 

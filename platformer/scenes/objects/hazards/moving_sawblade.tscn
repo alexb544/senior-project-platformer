@@ -58,6 +58,7 @@ animations = [{
 }]
 
 [node name="MovingSawblade" type="Area2D" unique_id=804092936]
+collision_layer = 16
 script = ExtResource("1_35v70")
 metadata/_custom_type_script = "uid://b4ripiod7ywwe"
 
@@ -68,6 +69,7 @@ shape = SubResource("CircleShape2D_xadyu")
 script = ExtResource("2_hq7w7")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=397479349]
+progress = 1.6666666
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D" unique_id=1201195215]
 remote_path = NodePath("../../../CollisionShape2D")

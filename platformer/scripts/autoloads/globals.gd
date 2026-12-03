@@ -2,9 +2,9 @@ extends Node
 
 ## UIDs for levels in the game.
 const LEVELS: Dictionary = {
-     0 : "uid://dlpvvngv32dbk", # level 0 (midterm demo)
+     0 : "uid://dyulmo2noaid0", # tutorial
      1 : "uid://cpb4w0ax1o75t", # level 1
-     2 : "", 
+     2 : "uid://cr4hp1b1afvdd", # level 2
      3 : "",
      4 : "", 
      5 : "", 

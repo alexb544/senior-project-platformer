@@ -30,7 +30,7 @@ size_flags_vertical = 4
 script = ExtResource("1_ulc2g")
 
 [node name="FramePanel" type="PanelContainer" parent="." unique_id=1586550603]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(225, 0)
 propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 8
@@ -39,9 +39,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = -20.5
+offset_top = -22.5
 offset_right = 100.0
-offset_bottom = 20.5
+offset_bottom = 22.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -50,7 +50,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_rojja")
 
 [node name="Background" type="ColorRect" parent="FramePanel" unique_id=1210772863]
 layout_mode = 2
-color = Color(0, 0, 0, 0.8235294)
+color = Color(0, 0, 0, 0.98039216)
 
 [node name="MarginContainer" type="MarginContainer" parent="FramePanel" unique_id=173767852]
 layout_mode = 2

@@ -333,6 +333,7 @@ horizontal_alignment = 2
 clip_text = true
 
 [node name="DeleteDataButton" type="Button" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings" unique_id=366153361]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 theme = ExtResource("4_ojvp1")
@@ -340,16 +341,20 @@ theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxTexture_l0eij")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_hg0fu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_udegp")
-text = "Delete Save Data"
+text = "Delete Data"
 
 [node name="PopupMessage" parent="CardPanel/MarginContainer/VBoxContainer/Body/Settings/DeleteDataButton" unique_id=150668814 instance=ExtResource("14_l0eij")]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
-offset_left = 169.5
-offset_right = 169.5
+offset_left = 146.0
+offset_top = 57.0
+offset_right = 146.0
+offset_bottom = 57.0
 title_text = "Warning!"
-body_text = "Your save data will not be recoverable.
+body_text = "Save data is not recoverable.
 
-Close this window and press again to continue."
+To confirm, close this popup and press 'Delete Data' again."
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CardPanel/MarginContainer/VBoxContainer" unique_id=1323767441]
 layout_mode = 2

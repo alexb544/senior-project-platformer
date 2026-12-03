@@ -12,9 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://b57rj5v2apbjh" path="res://assets/tilesets/neon_city/tilesets/Bridge.png" id="10_ndtll"]
 [ext_resource type="PackedScene" uid="uid://wt4e52cjsev6" path="res://scenes/objects/interactables/boost_pad.tscn" id="11_bahl2"]
 [ext_resource type="PackedScene" uid="uid://dbdoiswyo4bos" path="res://scenes/objects/interactables/moving_platform.tscn" id="13_v6ha0"]
-[ext_resource type="PackedScene" uid="uid://72uvklrfft4r" path="res://scenes/objects/hazards/spike.tscn" id="14_gmpev"]
 [ext_resource type="PackedScene" uid="uid://bvutxk6823w4a" path="res://scenes/objects/hazards/spike_row.tscn" id="15_mkypq"]
-[ext_resource type="PackedScene" uid="uid://qdl7lkp7hbv7" path="res://scenes/objects/hazards/moving_sawblade.tscn" id="16_iwr0g"]
+[ext_resource type="PackedScene" uid="uid://dtnqe1t4f2w25" path="res://scenes/objects/hazards/laser.tscn" id="16_bahl2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb4vf"]
 texture = ExtResource("5_bahl2")
@@ -1106,19 +1105,9 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_bahl2"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, -80, 3, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, -29, -33, 0, 0, 0, 0, -118, 1, 0, 0, 0, 0, -98, 23, 0, 0, 0, 0, -80, 3)
-}
-point_count = 6
-
-[sub_resource type="Curve2D" id="Curve2D_np2pn"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 55, 22, 0, 0, 0, 0, 54, -37, 0, 0, 0, 0, -31, -25, 0, 0, 0, 0, 10, 54)
-}
-point_count = 4
-
-[node name="BaseLevel" unique_id=1539020916 instance=ExtResource("1_ksju7")]
+[node name="Level1" unique_id=1539020916 instance=ExtResource("1_ksju7")]
+level_id = 1
+next_level_id = 2
 
 [node name="PlayerSpawn" parent="." index="0" unique_id=139634534]
 position = Vector2(417, 429)
@@ -1191,71 +1180,24 @@ position = Vector2(2927, 478)
 curve = SubResource("Curve2D_iwr0g")
 platform_speed = 150.0
 
-[node name="Spike" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="0" unique_id=1695286008 instance=ExtResource("14_gmpev")]
-position = Vector2(841, 432)
-
-[node name="Spike2" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="1" unique_id=340651814 instance=ExtResource("14_gmpev")]
-position = Vector2(878, 432)
-
-[node name="Spike3" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="2" unique_id=214173009 instance=ExtResource("14_gmpev")]
-position = Vector2(946, 432)
-
-[node name="Spike4" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="3" unique_id=457090517 instance=ExtResource("14_gmpev")]
-position = Vector2(912, 432)
-
-[node name="SpikeRow" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="4" unique_id=786320259 instance=ExtResource("15_mkypq")]
-position = Vector2(769, 432)
-
-[node name="SpikeRow2" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="5" unique_id=1336923966 instance=ExtResource("15_mkypq")]
-position = Vector2(1458, 628)
+[node name="SpikeRow2" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="0" unique_id=1336923966 instance=ExtResource("15_mkypq")]
+position = Vector2(1594, 672)
 scale = Vector2(6.2220516, 6.2220516)
 
-[node name="SpikeRow3" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="6" unique_id=235079222 instance=ExtResource("15_mkypq")]
-position = Vector2(1502, 628)
+[node name="SpikeRow3" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="1" unique_id=235079222 instance=ExtResource("15_mkypq")]
+position = Vector2(1862.9999, 672)
 scale = Vector2(6.2220516, 6.2220516)
 
-[node name="SpikeRow4" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="7" unique_id=1658265371 instance=ExtResource("15_mkypq")]
-position = Vector2(1824, 628)
+[node name="SpikeRow4" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="2" unique_id=1695286008 instance=ExtResource("15_mkypq")]
+position = Vector2(2135, 672)
 scale = Vector2(6.2220516, 6.2220516)
 
-[node name="SpikeRow5" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="8" unique_id=1108864109 instance=ExtResource("15_mkypq")]
-position = Vector2(2145, 628)
+[node name="SpikeRow5" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="3" unique_id=261480579 instance=ExtResource("15_mkypq")]
+position = Vector2(2405, 672)
 scale = Vector2(6.2220516, 6.2220516)
 
-[node name="SpikeRow6" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="9" unique_id=994191430 instance=ExtResource("15_mkypq")]
-position = Vector2(2190, 628)
-scale = Vector2(6.2220516, 6.2220516)
-
-[node name="MovingSawblade" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="10" unique_id=804092936 instance=ExtResource("16_iwr0g")]
-position = Vector2(634, 413)
-
-[node name="CollisionShape2D" parent="Hazards/MovingSawblade" index="0" unique_id=504336848]
-position = Vector2(-110.166565, 9.616791)
-rotation = 0.83298135
-
-[node name="Path2D" parent="Hazards/MovingSawblade" index="1" unique_id=2067012415]
-curve = SubResource("Curve2D_bahl2")
-
-[node name="PathFollow2D" parent="Hazards/MovingSawblade/Path2D" index="0" unique_id=397479349]
-position = Vector2(-110.16655, 9.616793)
-rotation = 0.8329813
-progress = 286.41443
-
-[node name="MovingSawblade2" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="11" unique_id=1394340544 instance=ExtResource("16_iwr0g")]
-position = Vector2(722, 354)
-
-[node name="CollisionShape2D" parent="Hazards/MovingSawblade2" index="0" unique_id=504336848]
-position = Vector2(54.632874, 0.34005737)
-rotation = -1.5877439
-
-[node name="Path2D" parent="Hazards/MovingSawblade2" index="1" unique_id=2067012415]
-curve = SubResource("Curve2D_np2pn")
-
-[node name="PathFollow2D" parent="Hazards/MovingSawblade2/Path2D" index="0" unique_id=397479349]
-position = Vector2(54.632885, 0.3400506)
-rotation = -1.5877439
-progress = 21.666666
-loop = false
+[node name="Laser" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="4" unique_id=851338711 instance=ExtResource("16_bahl2")]
+position = Vector2(298, 390)
 
 [node name="FinishZone" parent="LevelTriggers" parent_id_path=PackedInt32Array(1702867867) index="0" unique_id=1036247851]
 position = Vector2(2514, -277)
@@ -1263,6 +1205,3 @@ position = Vector2(2514, -277)
 [node name="CollisionShape2D" parent="LevelTriggers/FinishZone" index="0" unique_id=1377277704]
 position = Vector2(0, -41.999996)
 scale = Vector2(5, 5)
-
-[editable path="Hazards/MovingSawblade"]
-[editable path="Hazards/MovingSawblade2"]
