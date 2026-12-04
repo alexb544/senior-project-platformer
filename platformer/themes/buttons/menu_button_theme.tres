@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://boij8o05cvp4h" path="res://assets/ui/buttons/all_form_elements.png" id="5_fr5x0"]
 [ext_resource type="Texture2D" uid="uid://c5bjudk087b67" path="res://assets/ui/panels/all_panels.png" id="6_2xdkj"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mfo0y"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50h1w"]
 texture = ExtResource("2_1bhqj")
 texture_margin_left = 4.0
@@ -26,7 +28,7 @@ texture_margin_bottom = 4.0
 atlas = ExtResource("4_o32fu")
 region = Rect2(7600, 48, 32, 16)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_euy4r"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ykdkb"]
 texture = SubResource("AtlasTexture_wucgk")
 texture_margin_left = 1.0
 texture_margin_top = 1.0
@@ -236,11 +238,13 @@ color = Color(0.5123083, 0.39402124, 0.97647005, 1)
 [resource]
 default_font = ExtResource("1_ykdkb")
 default_font_size = 16
+Button/colors/font_hover_color = Color(0.5019608, 0.38039216, 0.9019608, 1)
 Button/font_sizes/font_size = 14
 Button/fonts/font = ExtResource("1_ykdkb")
+Button/styles/disabled = SubResource("StyleBoxEmpty_mfo0y")
 Button/styles/hover = SubResource("StyleBoxTexture_50h1w")
 Button/styles/normal = SubResource("StyleBoxTexture_ng0o5")
-Button/styles/pressed = SubResource("StyleBoxTexture_euy4r")
+Button/styles/pressed = SubResource("StyleBoxTexture_ykdkb")
 CheckBox/colors/checkbox_checked_color = Color(1, 1, 1, 1)
 CheckBox/colors/checkbox_unchecked_color = Color(1, 1, 1, 1)
 CheckBox/colors/font_color = Color(0.875, 0.875, 0.875, 1)

@@ -3,7 +3,6 @@ extends Node
 const SAVE_PATH := "user://progress.json"
 
 var progress: Dictionary = {
-	"version": 1,
 	"levels": {},
 }
 
@@ -25,13 +24,13 @@ func save_game() -> void:
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
-	
+
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
 
 	if file == null:
 		push_error("Failed to load game: %s" % FileAccess.get_open_error())
 		return
-	
+
 	var json := JSON.new()
 	var error := json.parse(file.get_as_text())
 	file.close()
@@ -39,7 +38,7 @@ func load_game() -> void:
 	if error != OK:
 		push_error("Failed to parse progress file")
 		return
-	
+
 	var data: Variant = json.data
 
 	if typeof(data) != TYPE_DICTIONARY:
@@ -49,7 +48,7 @@ func load_game() -> void:
 	if typeof(data.get("levels")) != TYPE_DICTIONARY:
 		push_error("Invalid level data")
 		return
-	
+
 	progress = data
 
 
@@ -59,19 +58,19 @@ func complete_level(level_id: String, completion_time: float, display_time: Stri
 		return
 
 	var levels: Dictionary = progress["levels"]
-	
+
 	if not levels.has(level_id):
 		levels[level_id] = {
 			"completed": false,
 			"best_time": -1.0,
-			"display_time": "00:00.000"
+			"display_time": "00:00.00"
 		}
 
 	var level_data: Dictionary = levels[level_id]
 	level_data["completed"] = true
-	
+
 	var previous_best: float = level_data["best_time"]
-	
+
 	if previous_best < 0.0 or completion_time < previous_best:
 		level_data["best_time"] = completion_time
 		level_data["display_time"] = display_time
@@ -97,8 +96,19 @@ func get_best_time(level_id: String) -> float:
 
 func get_best_time_as_string(level_id: String) -> String:
 	var levels: Dictionary = progress["levels"]
-	
+
 	if not levels.has(level_id):
-		return "00:00.000"
-	
+		return "00:00.00"
+
 	return levels[level_id].get("display_time", "00:00.00")
+
+
+func reset_progress() -> void:
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_error("Failed to reset level data: %s" % FileAccess.get_open_error())
+		return
+
+	progress = { "levels" : {}, }
+	file.store_string(JSON.stringify(progress, "\t"))
+	file.close()

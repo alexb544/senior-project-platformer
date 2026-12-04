@@ -84,6 +84,7 @@ func _on_delete_data_button_button_up() -> void:
 		if OS.is_debug_build():
 			print("settings reset")
 		SettingsManager.reset_settings()
+		SaveManager.reset_progress()
 
 
 func _input(event: InputEvent) -> void:

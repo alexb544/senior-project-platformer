@@ -1107,7 +1107,6 @@ point_count = 2
 
 [node name="Level1" unique_id=1539020916 instance=ExtResource("1_ksju7")]
 level_id = 1
-next_level_id = 2
 
 [node name="PlayerSpawn" parent="." index="0" unique_id=139634534]
 position = Vector2(417, 429)

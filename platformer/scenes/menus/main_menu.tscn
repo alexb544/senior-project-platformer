@@ -16,13 +16,13 @@ shader = ExtResource("4_88kup")
 shader_parameter/scroll_speed = 20.0
 shader_parameter/pixel_snap = true
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_euy4r"]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8r73w"]
 shader = ExtResource("4_8r73w")
 shader_parameter/top_color = Color(0.50980395, 0.39215687, 0.9019608, 1)
 shader_parameter/bottom_color = Color(0.3647059, 0.14901961, 0.8235294, 1)
 shader_parameter/split_y = 9.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_euy4r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xadyu"]
 
@@ -30,7 +30,7 @@ shader_parameter/split_y = 9.0
 line_spacing = 4.0
 font = ExtResource("9_50h1w")
 font_size = 12
-font_color = Color(0.58974904, 0.64814955, 0.72618586, 1)
+font_color = Color(0.6619094, 0.7137167, 0.78287333, 1)
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
@@ -91,6 +91,14 @@ theme_override_constants/margin_bottom = 48
 layout_mode = 2
 size_flags_horizontal = 0
 
+[node name="MenuLabel" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1408011750]
+material = SubResource("ShaderMaterial_8r73w")
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Main Menu"
+label_settings = ExtResource("5_8r73w")
+
 [node name="HSeparator" type="HSeparator" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1676739704]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_euy4r")
@@ -103,14 +111,6 @@ size_flags_vertical = 1
 text = "afterhours"
 label_settings = ExtResource("4_ng0o5")
 script = ExtResource("8_euy4r")
-
-[node name="MenuLabel" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1408011750]
-material = SubResource("ShaderMaterial_8r73w")
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-text = "Main Menu"
-label_settings = ExtResource("5_8r73w")
 
 [node name="HSeparator2" type="HSeparator" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1994424313]
 layout_mode = 2

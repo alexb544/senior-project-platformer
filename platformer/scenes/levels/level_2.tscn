@@ -1603,7 +1603,6 @@ size = Vector2(48, 48)
 
 [node name="Level2" unique_id=1539020916 instance=ExtResource("1_j2425")]
 level_id = 2
-next_level_id = 3
 
 [node name="PlayerSpawn" parent="." index="0" unique_id=139634534]
 position = Vector2(30, 108)
@@ -1689,16 +1688,16 @@ z_index = -1
 position = Vector2(352, 400)
 
 [node name="CollisionShape2D" parent="Hazards/MovingSawblade" index="0" unique_id=504336848]
-position = Vector2(0, 38.331726)
+position = Vector2(0, 65.013)
 rotation = -1.5707964
 
 [node name="Path2D" parent="Hazards/MovingSawblade" index="1" unique_id=2067012415]
 curve = SubResource("Curve2D_1yj8c")
 
 [node name="PathFollow2D" parent="Hazards/MovingSawblade/Path2D" index="0" unique_id=397479349]
-position = Vector2(0, 38.331715)
+position = Vector2(0, 65.01299)
 rotation = -1.5707964
-progress = 41.66667
+progress = 15.000001
 loop = false
 
 [node name="Laser" parent="Hazards" parent_id_path=PackedInt32Array(831301976) index="10" unique_id=851338711 instance=ExtResource("15_1yj8c")]

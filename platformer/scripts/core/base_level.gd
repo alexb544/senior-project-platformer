@@ -7,7 +7,6 @@ signal player_hit_hazard(hazard: Hazard)
 const player_scene: PackedScene = preload("uid://cdg82mh4ljjty")
 
 @export var level_id: int
-@export var next_level_id: int
 
 var player: Player
 var time_elapsed: float = 0.0
@@ -63,7 +62,7 @@ func get_default_player_spawn() -> Vector2:
 func get_formatted_time() -> String:
 	var minutes := time_elapsed / 60
 	var seconds := int(time_elapsed) % 60
-	var msec    := int(fmod(time_elapsed, 1) * 1000)
+	var msec    := int(fmod(time_elapsed, 1) * 100)
 	return "%02d:%02d.%02d" % [minutes, seconds, msec]
 
 
@@ -76,10 +75,10 @@ func _on_finish_zone_entered(body: Player) -> void:
 		victory_screen.time_label.text = get_formatted_time()
 		get_tree().paused = true
 
-		if next_level_id == 0:
+		if level_id + 1 == 0:
 			victory_screen.continue_button.disabled = true
 		else:
-			victory_screen.next_level_id = next_level_id
+			victory_screen.next_level_id = level_id + 1
 
 
 func _on_player_hit_hazard(hazard: Hazard) -> void:

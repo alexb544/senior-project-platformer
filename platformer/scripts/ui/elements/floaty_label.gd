@@ -7,6 +7,7 @@ var _start_y: float
 
 
 func _ready() -> void:
+	await get_tree().process_frame
 	_start_y = position.y
 	var tween := create_tween().set_loops()
 	tween.tween_method(_update_float, 0.0, TAU, TAU / float_speed)

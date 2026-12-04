@@ -20,7 +20,7 @@ func _on_continue_pressed() -> void:
 func _on_restart_pressed() -> void:
 	hide()
 	process_mode = Node.PROCESS_MODE_DISABLED
-	await Globals.game.load_level(Globals.LEVELS.get(1))
+	await Globals.game.load_level(Globals.LEVELS.get(Globals.game.current_level.level_id))
 	get_tree().paused = false
 
 
