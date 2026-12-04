@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://qdl7lkp7hbv7"]
+
+[ext_resource type="Script" uid="uid://bh4jpw8vhfi76" path="res://scripts/objects/hazards/moving_sawblade.gd" id="1_35v70"]
+[ext_resource type="Script" uid="uid://gbxxuj5nvjc7" path="res://scripts/objects/hazards/moving_sawblade_path2d.gd" id="2_hq7w7"]
+[ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_k5g13"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xadyu"]
+radius = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq7w7"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g66w2"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk25y"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2amyv"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78o5e"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd533"]
+atlas = ExtResource("2_k5g13")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxr5g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq7w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g66w2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk25y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2amyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78o5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd533")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="MovingSawblade" type="Area2D" unique_id=804092936]
+collision_layer = 16
+script = ExtResource("1_35v70")
+metadata/_custom_type_script = "uid://b4ripiod7ywwe"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504336848]
+shape = SubResource("CircleShape2D_xadyu")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=2067012415]
+script = ExtResource("2_hq7w7")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=397479349]
+progress = 1.6666666
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D" unique_id=1201195215]
+remote_path = NodePath("../../../CollisionShape2D")
+
+[node name="Line2D" type="Line2D" parent="Path2D/PathFollow2D" unique_id=460857816]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Path2D/PathFollow2D" unique_id=1166775123]
+sprite_frames = SubResource("SpriteFrames_dxr5g")
+autoplay = "default"
+frame_progress = 0.62640184

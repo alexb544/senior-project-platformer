@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://chilain0u6wb3"]
+
+[ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazards/hazard.gd" id="1_eb7a8"]
+[ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_y0ebq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d13es"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iblvd"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4lgv"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm62m"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvy8k"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s38r"]
+atlas = ExtResource("2_y0ebq")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xadyu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d13es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iblvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4lgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm62m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvy8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s38r")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dxr5g"]
+radius = 16.03122
+
+[node name="Sawblade" type="Area2D" unique_id=354699775]
+collision_layer = 16
+script = ExtResource("1_eb7a8")
+metadata/_custom_type_script = "uid://b4ripiod7ywwe"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1495981136]
+sprite_frames = SubResource("SpriteFrames_xadyu")
+animation = &"spin"
+autoplay = "spin"
+frame_progress = 0.93366665
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457121220]
+shape = SubResource("CircleShape2D_dxr5g")
