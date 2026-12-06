@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b8f0ii8bnee5h" path="res://scripts/ui/menus/victory_screen.gd" id="1_mufjf"]
 [ext_resource type="Texture2D" uid="uid://bcjetoa74y0di" path="res://assets/ui/panels/purple/Card.png" id="2_ewew8"]
+[ext_resource type="AudioStream" uid="uid://brio2dp6o3usk" path="res://audio/sfx/victory-screen-fanfare.mp3" id="2_ts3wv"]
 [ext_resource type="Shader" uid="uid://cr1du510rh8q5" path="res://scripts/shaders/menu_background.gdshader" id="3_mufjf"]
 [ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="4_ewew8"]
 [ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="4_ts3wv"]
-[ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://themes/text/menu_header3_theme.tres" id="4_uk0h0"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/buttons/menu_button_theme.tres" id="5_12rht"]
+[ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://resources/themes/text/menu_header3_theme.tres" id="4_uk0h0"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://resources/themes/buttons/menu_button_theme.tres" id="5_12rht"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiui8"]
 shader = ExtResource("3_mufjf")
@@ -36,6 +37,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mufjf")
+victory_music = ExtResource("2_ts3wv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1254076086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=636955360]
 custom_minimum_size = Vector2(32, 48)

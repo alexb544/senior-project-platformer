@@ -16,13 +16,14 @@ var level_num: int 									## The current level number selected.
 @onready var stars_hbox       : HBoxContainer = %StarsHBox
 
 @onready var tv_static: ColorRect = %TVStaticTransition
+@onready var tv_static_sfx: AudioStreamPlayer = %TvStaticSFX
 
 @onready var start_button : Button = %StartButton
 @onready var back_button  : Button = %BackButton
 
 
 func _ready() -> void:
-	SaveManager.load_game()
+	Save.load_game()
 	connect_levels_to_button_grid()
 	back_button.button_up.connect(_on_back_pressed)
 	start_button.button_up.connect(_on_start_pressed)
@@ -41,9 +42,11 @@ func _on_level_button_pressed(button: LevelSelectButton) -> void:
 
 	# Allow transition to play before another button can be selected
 	tv_static.show()
+	tv_static_sfx.play()
 	button_grid.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().create_timer(0.5).timeout
 	tv_static.hide()
+	tv_static_sfx.stop()
 	button_grid.process_mode = Node.PROCESS_MODE_INHERIT
 
 	active_level_button = button
@@ -74,7 +77,7 @@ func _on_level_button_pressed(button: LevelSelectButton) -> void:
 		set_level_star_count(star_count)
 
 	# Display the player's best saved time
-	var best_time = SaveManager.get_best_time_as_string(str(level_num))
+	var best_time = Save.get_best_time_as_string(str(level_num))
 	if best_time and best_time != "00:00.00":
 		time_label.text = best_time
 		start_button.disabled = false

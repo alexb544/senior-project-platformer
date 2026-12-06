@@ -175,3 +175,6 @@ func can_wall_slide() -> bool:
 func apply_impulse(impulse: Vector2, friction: float = 0.5) -> void:
 	external_velocity += impulse
 	external_friction = friction
+
+	if is_instance_of(state_machine.current_state, DashState):
+		state_machine.change_state(get_node("StateMachine/Move"))

@@ -1,10 +1,18 @@
 class_name VictoryScreen
 extends Control
 
+@export var victory_music: AudioStream
+
 var next_level_id: int = 0
 
 @onready var time_label: Label = %TimeLabel
 @onready var continue_button: Button = %ContinueButton
+
+
+func open(time: String) -> void:
+	time_label.text = time
+	Music.play(victory_music)
+	show()
 
 
 func _on_continue_button_pressed() -> void:

@@ -252,8 +252,6 @@ text = "Paused"
 label_settings = SubResource("LabelSettings_dqjbd")
 uppercase = true
 script = ExtResource("10_dqjbd")
-float_amp = 2.0
-float_speed = 6.0
 
 [node name="PausedLabel" type="Label" parent="." unique_id=1840778654]
 layout_mode = 1
@@ -274,8 +272,6 @@ theme_override_font_sizes/font_size = 10
 text = "Paused"
 label_settings = SubResource("LabelSettings_gqhbq")
 script = ExtResource("10_dqjbd")
-float_amp = 2.0
-float_speed = 6.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1158411786]
 layout_mode = 1

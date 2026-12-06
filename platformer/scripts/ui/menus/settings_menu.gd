@@ -25,22 +25,22 @@ const RESOLUTIONS: Array[Vector2i] = [
 @onready var cancel_button : Button = %CancelButton
 
 
-func _ready() -> void:
-	var index := RESOLUTIONS.find(SettingsManager.resolution)
+func _ready() -> void: 
+	var index := RESOLUTIONS.find(Settings.resolution)
 	resolution_option_button.select(index)
-	resolution_option_button.disabled = SettingsManager.fullscreen
+	resolution_option_button.disabled = Settings.fullscreen
 
-	fullscreen_check_box.set_pressed_no_signal(SettingsManager.fullscreen)
+	fullscreen_check_box.set_pressed_no_signal(Settings.fullscreen)
 
-	sound_slider.value = (SettingsManager.sound_volume * 100.0)
-	music_slider.value = (SettingsManager.music_volume * 100.0)
+	sound_slider.value = (Settings.sound_volume * 100.0)
+	music_slider.value = (Settings.music_volume * 100.0)
 
-	sound_value_label.text = str(floori(SettingsManager.sound_volume * 100.0)) + "%"
-	music_value_label.text = str(floori(SettingsManager.music_volume * 100.0)) + "%"
+	sound_value_label.text = str(floori(Settings.sound_volume * 100.0)) + "%"
+	music_value_label.text = str(floori(Settings.music_volume * 100.0)) + "%"
 
 
 func _on_save_button_button_up() -> void:
-	SettingsManager.save_settings()
+	Settings.save_settings()
 
 
 func _on_cancel_button_button_up() -> void:
@@ -48,12 +48,12 @@ func _on_cancel_button_button_up() -> void:
 
 
 func _on_resolution_selected(index: int) -> void:
-	SettingsManager.set_resolution(RESOLUTIONS[index], false)
+	Settings.set_resolution(RESOLUTIONS[index], false)
 
 
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
-	SettingsManager.set_fullscreen(toggled_on, false)
-	resolution_option_button.disabled = SettingsManager.fullscreen
+	Settings.set_fullscreen(toggled_on, false)
+	resolution_option_button.disabled = Settings.fullscreen
 
 
 func _on_sound_slider_value_changed(value: float) -> void:
@@ -63,7 +63,7 @@ func _on_sound_slider_value_changed(value: float) -> void:
 func _on_sound_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		var new_value = sound_slider.value / 100.0
-		SettingsManager.set_volume("Sound", new_value, false)
+		Settings.set_volume("Sound", new_value, false)
 
 
 func _on_music_slider_value_changed(value: float) -> void:
@@ -73,7 +73,7 @@ func _on_music_slider_value_changed(value: float) -> void:
 func _on_music_slider_drag_ended(value_changed: bool) -> void:
 	if value_changed:
 		var new_value = music_slider.value / 100.0
-		SettingsManager.set_volume("Music", new_value, false)
+		Settings.set_volume("Music", new_value, false)
 
 
 func _on_delete_data_button_button_up() -> void:
@@ -83,8 +83,8 @@ func _on_delete_data_button_button_up() -> void:
 	else:
 		if OS.is_debug_build():
 			print("settings reset")
-		SettingsManager.reset_settings()
-		SaveManager.reset_progress()
+		Settings.reset_settings()
+		Save.reset_progress()
 
 
 func _input(event: InputEvent) -> void:
