@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="6_1hnlc"]
 [ext_resource type="Script" uid="uid://bnvhxfon6s175" path="res://scripts/ui/elements/floaty_label.gd" id="8_euy4r"]
 [ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="9_50h1w"]
+[ext_resource type="Texture2D" uid="uid://oihyc83eotko" path="res://assets/tilesets/neon_city/backgrounds/Backgrounds_Moon.png" id="12_88kup"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ykdkb"]
 shader = ExtResource("4_88kup")
@@ -106,6 +107,7 @@ layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_euy4r")
 
 [node name="TitleLabel" type="Label" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=403807957]
+z_index = 1
 material = ExtResource("6_1hnlc")
 layout_mode = 2
 size_flags_horizontal = 0
@@ -113,6 +115,12 @@ size_flags_vertical = 1
 text = "afterhours"
 label_settings = ExtResource("4_ng0o5")
 script = ExtResource("8_euy4r")
+
+[node name="Moon" type="Sprite2D" parent="UIRoot/MarginContainer/VBoxContainer/TitleLabel" unique_id=1116899043]
+z_index = -1
+position = Vector2(600, 154)
+scale = Vector2(2, 2)
+texture = ExtResource("12_88kup")
 
 [node name="HSeparator2" type="HSeparator" parent="UIRoot/MarginContainer/VBoxContainer" unique_id=1994424313]
 layout_mode = 2
