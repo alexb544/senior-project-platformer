@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://dw7kil2hecrnd"]
+
+[ext_resource type="Script" uid="uid://cudrij7l3wve0" path="res://scripts/objects/interactables/tutorial_tv.gd" id="1_hbnpx"]
+[ext_resource type="FontFile" uid="uid://dp6oc1ky16l3b" path="res://assets/fonts/arcade/DeadRevolverArcade.ttf" id="2_jrnu8"]
+[ext_resource type="Texture2D" uid="uid://drh05mj6pimtw" path="res://assets/tilesets/neon_city/props/tv/TVs_Large_Off.png" id="2_x3ice"]
+[ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="3_5o1kp"]
+[ext_resource type="Texture2D" uid="uid://c4itfv8lhmehn" path="res://assets/tilesets/neon_city/props/tv/TVs_Large_Color.png" id="3_v3w4n"]
+[ext_resource type="Texture2D" uid="uid://drs60il76d55b" path="res://assets/tilesets/neon_city/props/tv/TVs_Large_Noise.png" id="4_hftov"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwpb4"]
+atlas = ExtResource("4_hftov")
+region = Rect2(0, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjntj"]
+atlas = ExtResource("4_hftov")
+region = Rect2(34, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlksi"]
+atlas = ExtResource("4_hftov")
+region = Rect2(68, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x061x"]
+atlas = ExtResource("4_hftov")
+region = Rect2(102, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7prb"]
+atlas = ExtResource("2_x3ice")
+region = Rect2(0, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us15u"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(0, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqc8r"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(34, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2as8"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(68, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_688ns"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(102, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxhmc"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(136, 0, 34, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24og3"]
+atlas = ExtResource("3_v3w4n")
+region = Rect2(170, 0, 34, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xadyu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwpb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjntj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlksi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x061x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7prb")
+}],
+"loop": 0,
+"name": &"off",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_us15u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqc8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2as8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_688ns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxhmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24og3")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 28.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key"]
+content_margin_left = 3.0
+content_margin_top = 0.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.05, 0.04, 0.1, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.95, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.5529412, 0.1254902, 0.85490197, 0.39215687)
+shadow_size = 3
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_d0g56"]
+font = ExtResource("2_jrnu8")
+font_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.050980393, 0.039215688, 0.101960786, 0.83137256)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.95, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0.5529412, 0.1254902, 0.85490197, 0.39215687)
+shadow_size = 4
+anti_aliasing = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_text"]
+font = ExtResource("3_5o1kp")
+font_size = 10
+font_color = Color(0.92, 0.95, 1, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_77k6j"]
+font = ExtResource("3_5o1kp")
+font_size = 12
+font_color = Color(0.7675686, 0.38855442, 0.99999756, 1)
+
+[node name="TTV" type="Node2D" unique_id=2078720862]
+script = ExtResource("1_hbnpx")
+message = "Press 'E' near signs to read them.[pause=1.5]
+... But I guess you've already figured that out, huh?"
+characters_per_second = 35.0
+
+[node name="TvAnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=585103319]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_xadyu")
+animation = &"off"
+autoplay = "off"
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=753399844]
+unique_name_in_owner = true
+collision_layer = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=330621387]
+shape = SubResource("CircleShape2D_range")
+
+[node name="Prompt" type="Label" parent="." unique_id=1254282721]
+unique_name_in_owner = true
+offset_left = -6.0
+offset_top = -30.0
+offset_right = 6.0
+offset_bottom = -19.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0.8627451, 1, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+text = "E"
+label_settings = SubResource("LabelSettings_d0g56")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLayer" type="CanvasLayer" parent="." unique_id=1211414417]
+unique_name_in_owner = true
+layer = 10
+visible = false
+
+[node name="Root" type="Control" parent="MessageLayer" unique_id=1628764295]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="MessageLayer/Root" unique_id=124070470]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -78.0
+offset_right = 200.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="MessageLayer/Root/Panel" unique_id=544616239]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Text" type="Label" parent="MessageLayer/Root/Panel/VBox" unique_id=739021837]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Sign text"
+label_settings = SubResource("LabelSettings_text")
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="MessageLayer/Root/Panel/VBox" unique_id=1257014793]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 0.35, 0.8, 1)
+theme_override_font_sizes/font_size = 10
+text = "[E]"
+label_settings = SubResource("LabelSettings_77k6j")
