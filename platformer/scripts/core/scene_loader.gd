@@ -11,6 +11,11 @@ var progress: Array = []
 var use_sub_threads: bool = true
 var parent: Node
 
+func _ready() -> void:
+    var os = OS.get_distribution_name()
+    if os == "Fedora Linux":
+        use_sub_threads = false
+
 
 func load_scene(_scene_path: String, _parent: Node, play_transition: bool = true) -> Node:
     scene_path = _scene_path
@@ -32,7 +37,7 @@ func load_scene(_scene_path: String, _parent: Node, play_transition: bool = true
         while true:
             var load_status = ResourceLoader.load_threaded_get_status(scene_path, progress)
             progress_changed.emit(progress[0])
-
+            
             match load_status:
                 ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, ResourceLoader.THREAD_LOAD_FAILED:
                     push_error("Invalid Resource or Failed Load for ", scene_path)
