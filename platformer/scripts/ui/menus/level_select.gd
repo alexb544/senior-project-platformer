@@ -58,7 +58,7 @@ func _on_level_button_pressed(button: LevelSelectButton) -> void:
 		var level_name = level_data.get("name")
 		if level_name:
 			level_name_label.text = level_name
-			level_num_label.text  = "Level  " + str(level_num)
+			level_num_label.text  = "Stage  " + str(level_num)
 		else:
 			level_name_label.text = "Locked!" # double spaced because of font used
 			level_num_label.text  = "Beat stage " + str(level_num - 1) + " to unlock"

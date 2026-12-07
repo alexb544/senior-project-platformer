@@ -1,6 +1,6 @@
 extends Control
 
-@export var title_text : String = "Title" 
+@export var title_text : String = "Title"
 @export_multiline var body_text: String = "Message"
 
 @onready var title_label  : RichTextLabel = %TitleLabel
