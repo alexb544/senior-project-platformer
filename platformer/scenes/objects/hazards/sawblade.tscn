@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4ripiod7ywwe" path="res://scripts/objects/hazards/hazard.gd" id="1_eb7a8"]
 [ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_y0ebq"]
+[ext_resource type="AudioStream" uid="uid://cyr3xtqam50tk" path="res://audio/sfx/sawblade.mp3" id="3_y0ebq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d13es"]
 atlas = ExtResource("2_y0ebq")
@@ -69,3 +70,10 @@ frame_progress = 0.93366665
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457121220]
 shape = SubResource("CircleShape2D_dxr5g")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=895257219]
+stream = ExtResource("3_y0ebq")
+autoplay = true
+max_distance = 400.0
+attenuation = 2.5
+bus = &"Sound"

@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://c2s6s8l3feraq" path="res://scripts/ui/menus/settings_menu.gd" id="1_qnuys"]
 [ext_resource type="Texture2D" uid="uid://dfb1dvw7y4mmw" path="res://assets/ui/BackgroundGrid.png" id="2_s2d1y"]
 [ext_resource type="Texture2D" uid="uid://bcjetoa74y0di" path="res://assets/ui/panels/purple/Card.png" id="3_s2d1y"]
-[ext_resource type="LabelSettings" uid="uid://bjoicty26oj3r" path="res://themes/text/menu_header2_theme.tres" id="4_da10i"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/buttons/menu_button_theme.tres" id="4_ojvp1"]
+[ext_resource type="LabelSettings" uid="uid://bjoicty26oj3r" path="res://resources/themes/text/menu_header2_theme.tres" id="4_da10i"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://resources/themes/buttons/menu_button_theme.tres" id="4_ojvp1"]
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="5_eoonq"]
 [ext_resource type="Script" uid="uid://bnvhxfon6s175" path="res://scripts/ui/elements/floaty_label.gd" id="7_rrg86"]
 [ext_resource type="Script" uid="uid://bowqmj3tuuyx6" path="res://scripts/ui/elements/fullscreen_check_box.gd" id="9_g67jo"]
@@ -127,6 +127,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qnuys")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1394755822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
 
 [node name="CardPanel" type="NinePatchRect" parent="." unique_id=636955360]
 custom_minimum_size = Vector2(32, 48)

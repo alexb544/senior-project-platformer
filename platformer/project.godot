@@ -22,8 +22,10 @@ buses/default_bus_layout="uid://bbxij0qlpsswv"
 [autoload]
 
 Globals="*uid://c0383dcfg06mo"
-SettingsManager="*uid://cdgu0oev7ydrx"
-SaveManager="*uid://bueir0rm2xumf"
+Settings="*uid://cdgu0oev7ydrx"
+Save="*uid://bueir0rm2xumf"
+Music="*uid://b0xtjm8ommnb4"
+SFX="*uid://bat0i7lt8ajm3"
 
 [display]
 
@@ -37,10 +39,12 @@ window/stretch/mode="canvas_items"
 
 folder_colors={
 "res://assets/": "red",
+"res://audio/": "orange",
+"res://resources/": "purple",
+"res://resources/themes/": "purple",
 "res://scenes/": "blue",
 "res://scripts/": "green",
-"res://scripts/shaders/": "gray",
-"res://themes/": "purple"
+"res://scripts/shaders/": "gray"
 }
 
 [input]

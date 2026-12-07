@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bh4jpw8vhfi76" path="res://scripts/objects/hazards/moving_sawblade.gd" id="1_35v70"]
 [ext_resource type="Script" uid="uid://gbxxuj5nvjc7" path="res://scripts/objects/hazards/moving_sawblade_path2d.gd" id="2_hq7w7"]
 [ext_resource type="Texture2D" uid="uid://2bt1fo40egk6" path="res://assets/hazards/CircularSawSpin.png" id="2_k5g13"]
+[ext_resource type="AudioStream" uid="uid://cyr3xtqam50tk" path="res://audio/sfx/sawblade.mp3" id="4_hq7w7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xadyu"]
 radius = 16.0
@@ -80,3 +81,10 @@ remote_path = NodePath("../../../CollisionShape2D")
 sprite_frames = SubResource("SpriteFrames_dxr5g")
 autoplay = "default"
 frame_progress = 0.62640184
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Path2D/PathFollow2D/AnimatedSprite2D" unique_id=1694839909]
+stream = ExtResource("4_hq7w7")
+autoplay = true
+max_distance = 400.0
+attenuation = 2.5
+bus = &"Sound"

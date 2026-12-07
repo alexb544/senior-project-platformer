@@ -7,6 +7,7 @@ signal player_hit_hazard(hazard: Hazard)
 const player_scene: PackedScene = preload("uid://cdg82mh4ljjty")
 
 @export var level_id: int
+@export var level_music: AudioStream
 
 var player: Player
 var time_elapsed: float = 0.0
@@ -25,9 +26,9 @@ var timer_running: bool = true
 
 
 func _ready() -> void:
-	_spawn_player()
-	_place_camera()
 	_connect_hazards()
+	_spawn_player()
+	Music.play(level_music)
 
 
 func _process(delta: float) -> void:
@@ -69,10 +70,13 @@ func get_formatted_time() -> String:
 func _on_finish_zone_entered(body: Player) -> void:
 	if is_instance_of(body, Player):
 		timer_running = false
-		SaveManager.complete_level(str(level_id), snappedf(time_elapsed, 0.01), get_formatted_time())
-
-		victory_screen.show()
-		victory_screen.time_label.text = get_formatted_time()
+		
+		Save.complete_level(
+			str(level_id), 
+			snappedf(time_elapsed, 0.01), 
+			get_formatted_time()
+		)
+		victory_screen.open(get_formatted_time())
 		get_tree().paused = true
 
 		if level_id + 1 == 0:

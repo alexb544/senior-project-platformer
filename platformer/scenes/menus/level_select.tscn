@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://c0dfr2eebmax4" path="res://assets/fonts/display/DeadRevolverDisplay.ttf" id="3_p7c2r"]
 [ext_resource type="Material" uid="uid://d1o1roecs0ftn" path="res://scripts/shaders/font_gradient_shader_material.tres" id="4_tyig4"]
 [ext_resource type="Script" uid="uid://bnvhxfon6s175" path="res://scripts/ui/elements/floaty_label.gd" id="6_ng7pr"]
-[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://themes/buttons/menu_button_theme.tres" id="6_p7c2r"]
+[ext_resource type="Theme" uid="uid://dajjrvn2di36t" path="res://resources/themes/buttons/menu_button_theme.tres" id="6_p7c2r"]
 [ext_resource type="Script" uid="uid://b3yor1ah4geeg" path="res://scripts/ui/menus/level_select_button.gd" id="6_pwdrg"]
 [ext_resource type="FontFile" uid="uid://ctpbh2u36ff41" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_8khru"]
 [ext_resource type="Texture2D" uid="uid://bsh335u7n0ptj" path="res://assets/ui/panels/purple/PanelDigitalInner.png" id="9_tyig4"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://v3im48xa4ntx" path="res://assets/ui/panels/black/Frame.png" id="11_bjs8j"]
 [ext_resource type="FontFile" uid="uid://dg3g8lbllls3n" path="res://assets/fonts/game/DeadRevolverGame.ttf" id="11_mfo0y"]
 [ext_resource type="Texture2D" uid="uid://bcq2ltnmdxvtk" path="res://assets/ui/stars/gold/Star_Activate.png" id="15_6lkes"]
+[ext_resource type="AudioStream" uid="uid://d1joq6b54qhta" path="res://audio/sfx/tv-static.mp3" id="17_d52we"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ng7pr"]
 shader = ExtResource("1_pymjq")
@@ -450,3 +451,8 @@ size_flags_horizontal = 6
 size_flags_vertical = 4
 theme = ExtResource("6_p7c2r")
 text = "Back"
+
+[node name="TvStaticSFX" type="AudioStreamPlayer" parent="." unique_id=1128165416]
+unique_name_in_owner = true
+stream = ExtResource("17_d52we")
+bus = &"Sound"

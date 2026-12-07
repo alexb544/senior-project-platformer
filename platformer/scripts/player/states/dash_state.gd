@@ -72,7 +72,6 @@ func physics_update(delta: float) -> void:
 	else: # The player is too close to a wall on the floor to dash
 		player.velocity = Vector2.ZERO
 		player.playback.travel("dash_into_wall")
-
 		# wait until animation finishes or until an input is received
 		if not player.sprite.is_playing() or Input.get_axis("left", "right"):
 			player.playback.next()
