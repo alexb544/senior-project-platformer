@@ -84,6 +84,9 @@ func _on_level_button_pressed(button: LevelSelectButton) -> void:
 	else:
 		time_label.text = "--:--.--"
 		start_button.disabled = true
+		level_name_label.text = "Locked!" # double spaced because of font used
+		level_num_label.text  = "Beat stage " + str(level_num - 1) + " to unlock"
+		level_image.texture = default_preview_texture
 
 
 func _on_back_pressed() -> void:

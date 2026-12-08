@@ -15,11 +15,19 @@
 [ext_resource type="Script" uid="uid://cq02jdw0se72a" path="res://scripts/player/states/jump_state.gd" id="6_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://md720x2gv6e3" path="res://assets/player/Dash/DashDust/DashDust05.png" id="7_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://dwfahow3mllwl" path="res://assets/player/Jump/Land/Land02.png" id="7_oprun"]
+[ext_resource type="Texture2D" uid="uid://dbe2na4jsycr3" path="res://assets/player/Shock/ShockLight01.png" id="8_md1ol"]
 [ext_resource type="Texture2D" uid="uid://blrqrloh65cp3" path="res://assets/player/Dash/DashDust/DashDust06.png" id="8_ujl30"]
 [ext_resource type="Texture2D" uid="uid://c45m5pq4x5smp" path="res://assets/player/Dash/DashDust/DashDust07.png" id="9_31cv2"]
+[ext_resource type="Texture2D" uid="uid://bfyubdlupvp34" path="res://assets/player/Shock/ShockLight02.png" id="9_bj30b"]
+[ext_resource type="Texture2D" uid="uid://chkxig2nbk5ac" path="res://assets/player/Shock/ShockLight03.png" id="10_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://cvfyyautryei6" path="res://assets/player/Shock/ShockLight04.png" id="11_hax0n"]
 [ext_resource type="Script" uid="uid://gtehbfn6kfpj" path="res://scripts/player/states/dash_state.gd" id="12_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://0ahfmwo71qws" path="res://assets/player/Shock/ShockHeavy01.png" id="12_t4otl"]
 [ext_resource type="FontFile" uid="uid://ctpbh2u36ff41" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="13_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://3jwfl6puesje" path="res://assets/player/Shock/ShockHeavy02.png" id="13_j2b1d"]
 [ext_resource type="Script" uid="uid://c8kdkyylmybrh" path="res://scripts/debug/state_debug_label.gd" id="13_jej6c"]
+[ext_resource type="Texture2D" uid="uid://kvjnujca65ep" path="res://assets/player/Shock/ShockHeavy03.png" id="14_cs1tg"]
+[ext_resource type="Texture2D" uid="uid://cpo5enwyail7s" path="res://assets/player/Shock/ShockHeavy04.png" id="15_2dvfe"]
 [ext_resource type="Script" uid="uid://dvwr68h2rcnhb" path="res://scripts/player/states/fall_state.gd" id="20_a38lo"]
 [ext_resource type="Script" uid="uid://k8kpk8o4wuep" path="res://scripts/player/states/double_jump_state.gd" id="21_4ni07"]
 [ext_resource type="Script" uid="uid://ddtgg2uv3td4s" path="res://scripts/player/states/ledge_climb_state.gd" id="22_l71n6"]
@@ -521,6 +529,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("8_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hax0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_t4otl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_j2b1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cs1tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2dvfe")
+}],
+"loop": 0,
+"name": &"shock",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_4gjji")
 }, {
 "duration": 1.0,
@@ -605,56 +642,56 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("EffectSprite:visible")
+tracks/2/path = NodePath("AnimatedSprite2D:offset")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimatedSprite2D:offset")
+tracks/3/path = NodePath("EffectSprite:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_4r5pv"]
 resource_name = "dash"
 length = 0.2
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"dash"]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [&"", 1.0, false],
 "method": &"play"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash"]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -712,25 +749,42 @@ tracks/5/keys = {
 [sub_resource type="Animation" id="Animation_ujl30"]
 resource_name = "dash_into_wall"
 length = 0.6
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"dash_into_wall"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+
+[sub_resource type="Animation" id="Animation_dt7fs"]
+resource_name = "die_collapse"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -738,28 +792,29 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_dt7fs"]
-resource_name = "die_collapse"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"die_collapse"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+
+[sub_resource type="Animation" id="Animation_pf23h"]
+resource_name = "die_fall_back"
+length = 0.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -767,65 +822,47 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_pf23h"]
-resource_name = "die_fall_back"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"die_fall_back"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"", 1.0, false],
-"method": &"play"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_4ni07"]
 resource_name = "double_jump"
 length = 0.5
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"double_jump"]
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
 }
-tracks/1/type = "method"
+tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"", 1.0, false],
-"method": &"play"
-}]
+"update": 1,
+"values": [&"double_jump"]
 }
 
 [sub_resource type="Animation" id="Animation_jej6c"]
@@ -833,25 +870,43 @@ resource_name = "idle"
 length = 0.7
 loop_mode = 1
 step = 0.1
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"idle"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+
+[sub_resource type="Animation" id="Animation_a8ls1"]
+resource_name = "jump_fall"
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -859,29 +914,28 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_a8ls1"]
-resource_name = "jump_fall"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"jump_fall"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+
+[sub_resource type="Animation" id="Animation_qfm1y"]
+resource_name = "jump_mid"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -889,28 +943,29 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_qfm1y"]
-resource_name = "jump_mid"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"jump_mid"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+
+[sub_resource type="Animation" id="Animation_oprun"]
+resource_name = "jump_rise"
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -918,65 +973,47 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_oprun"]
-resource_name = "jump_rise"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"jump_rise"]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"", 1.0, false],
-"method": &"play"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_fulsm"]
 resource_name = "land"
 length = 0.3
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"land"]
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
 }
-tracks/1/type = "method"
+tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"", 1.0, false],
-"method": &"play"
-}]
+"update": 1,
+"values": [&"land"]
 }
 
 [sub_resource type="Animation" id="Animation_ke2ow"]
@@ -985,14 +1022,14 @@ length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"ledge_climb"]
+"update": 0,
+"values": [Vector2(0, 19)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -1011,14 +1048,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:offset")
+tracks/2/path = NodePath("AnimatedSprite2D:animation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 19)]
+"update": 1,
+"values": [&"ledge_climb"]
 }
 
 [sub_resource type="Animation" id="Animation_f1ej7"]
@@ -1026,25 +1063,13 @@ resource_name = "move"
 length = 0.8
 loop_mode = 1
 step = 0.1
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"run"]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -1052,11 +1077,52 @@ tracks/1/keys = {
 "method": &"play"
 }]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
 
 [sub_resource type="Animation" id="Animation_l71n6"]
 resource_name = "on_wall"
 length = 0.6
 loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"on_wall"]
+}
+
+[sub_resource type="Animation" id="Animation_md1ol"]
+resource_name = "shock"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1067,7 +1133,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"on_wall"]
+"values": [&"shock"]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -1088,31 +1154,31 @@ tracks/1/keys = {
 resource_name = "wall_slide"
 length = 0.6
 loop_mode = 1
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AnimatedSprite2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"wall_slide"]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [&"", 1.0, false],
 "method": &"play"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"wall_slide"]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_oprun"]
@@ -1131,6 +1197,7 @@ _data = {
 &"ledge_climb": SubResource("Animation_ke2ow"),
 &"move": SubResource("Animation_f1ej7"),
 &"on_wall": SubResource("Animation_l71n6"),
+&"shock": SubResource("Animation_md1ol"),
 &"wall_slide": SubResource("Animation_31cv2")
 }
 
@@ -1302,7 +1369,7 @@ states/move/position = Vector2(-241, -130)
 states/wall_slide/node = SubResource("AnimationNodeAnimation_pf23h")
 states/wall_slide/position = Vector2(-495, -247)
 transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_60mlk"), "move", "dash", SubResource("AnimationNodeStateMachineTransition_l71n6"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "dash", "jump", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "jump", "dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "jump", "move", SubResource("AnimationNodeStateMachineTransition_a38lo"), "jump", "double_jump", SubResource("AnimationNodeStateMachineTransition_31cv2"), "double_jump", "jump", SubResource("AnimationNodeStateMachineTransition_pf23h"), "double_jump", "dash", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "dash", "double_jump", SubResource("AnimationNodeStateMachineTransition_wqfne"), "jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "ledge_climb", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "double_jump", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "wall_slide", "jump", SubResource("AnimationNodeStateMachineTransition_md1ol"), "wall_slide", "move", SubResource("AnimationNodeStateMachineTransition_bj30b"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "double_jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_hax0n"), "wall_slide", "double_jump", SubResource("AnimationNodeStateMachineTransition_t4otl"), "wall_slide", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "double_jump", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "ledge_climb", "double_jump", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "dash", "dash_into_wall", SubResource("AnimationNodeStateMachineTransition_giy8y"), "dash_into_wall", "move", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "dash", "ledge_climb", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "dash", "wall_slide", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "dash_into_wall", "jump", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "move", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_4gjji"), "move", "die_collapse", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "dash", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "double_jump", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "wall_slide", "die_fall_back", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "die_collapse", "End", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "die_fall_back", "End", SubResource("AnimationNodeStateMachineTransition_ha2mi")]
-graph_offset = Vector2(-716.5428, -514.1233)
+graph_offset = Vector2(-624.5428, -369.1233)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
 font = ExtResource("13_f1ej7")

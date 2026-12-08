@@ -12,6 +12,7 @@ var current_ui: Control = null
 
 func _ready() -> void:
 	Globals.game = self
+	scene_loader.transition_finished.connect(_on_transition_finished)
 	load_ui(Globals.MENUS.main, false)
 
 
@@ -25,6 +26,12 @@ func load_ui(scene_uid: String, play_transition: bool = true) -> void:
 	var loaded_ui = await scene_loader.load_scene(scene_uid, ui_root, play_transition)
 	_unload_ui()
 	current_ui = loaded_ui
+
+
+## Waits until the level is visible before the player spawns.
+func _on_transition_finished(scene: Node) -> void:
+	if scene is BaseLevel and scene == current_level:
+		current_level.start_level()
 
 
 func _unload_level() -> void:

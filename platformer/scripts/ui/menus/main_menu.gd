@@ -4,7 +4,6 @@ extends Control
 @export var menu_music: AudioStream
 
 @onready var ui_root: Control = %UIRoot
-
 @onready var start_button        : Button = %StartButton
 @onready var level_select_button : Button = %LevelSelectButton
 @onready var settings_button     : Button = %SettingsButton
@@ -16,7 +15,6 @@ func _ready() -> void:
 	level_select_button.button_down.connect(_on_level_select_pressed)
 	settings_button.button_down.connect(_on_settings_pressed)
 	exit_button.button_down.connect(_on_exit_pressed)
-	Music._audio_player.volume_linear = 0.0
 	Music.play(menu_music, 1.5)
 
 

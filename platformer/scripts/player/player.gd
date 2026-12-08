@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+const DEATH_BURST_SCENE: PackedScene = preload("res://scenes/effects/death_burst.tscn")
+
 @export var base_speed        : float =  200.0
 @export var acceleration      : float = 1500.0
 @export var deceleration      : float = 2000.0
@@ -170,6 +172,45 @@ func get_ledge_climb_offset() -> Vector2:
 
 func can_wall_slide() -> bool:
 	return is_on_wall_only() and wall_slide_ray_cast.is_colliding()
+
+
+func deactivate() -> void:
+	hide()
+	_set_controls_enabled(false)
+
+
+func activate() -> void:
+	external_velocity = Vector2.ZERO
+	is_jump_buffered = false
+	can_double_jump = false
+	can_dash = true
+	dash_cooldown.stop()
+	coyote_timer.stop()
+	jump_buffer_timer.stop()
+	animation_tree.active = true
+	playback.start(&"move")
+	state_machine.change_state(state_machine.initial_state)
+	_set_controls_enabled(true)
+	show()
+
+
+func explode() -> DeathBurst:
+	var burst_position := sprite.global_position
+	deactivate()
+	var burst := DEATH_BURST_SCENE.instantiate() as DeathBurst
+	get_parent().add_child(burst)
+	burst.global_position = burst_position
+	return burst
+
+
+func _set_controls_enabled(enabled: bool) -> void:
+	velocity = Vector2.ZERO
+	set_physics_process(enabled)
+	state_machine.set_process(enabled)
+	state_machine.set_physics_process(enabled)
+	state_machine.set_process_input(enabled)
+	collision_shape.set_deferred("disabled", not enabled)
+
 
 ## For applying external force on the player.
 func apply_impulse(impulse: Vector2, friction: float = 0.5) -> void:

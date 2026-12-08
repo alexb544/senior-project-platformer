@@ -46,7 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	get_viewport().set_input_as_handled() # Stop other signs from reacting to the press.
 	if _is_open:
-		close()
+		if _is_typing():
+			_finish_typing() # First press reveals the rest of the text.
+		else:
+			close()
 	else:
 		open()
 
@@ -134,6 +137,14 @@ func _start_typing(text: String, pauses: Array[Dictionary]) -> void:
 	_tween_characters(shown, text.length())
 	_type_tween.tween_callback(_text.set.bind("visible_characters", -1))
 
+
+func _is_typing() -> bool:
+	return _type_tween != null and _type_tween.is_running()
+
+
+func _finish_typing() -> void:
+	if _type_tween: _type_tween.kill()
+	_text.visible_characters = -1
 
 
 func _tween_characters(from: int, to: int) -> void:

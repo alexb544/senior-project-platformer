@@ -3,11 +3,11 @@ extends Node
 ## UIDs for levels in the game.
 const LEVELS: Dictionary = {
 	  0 : "uid://dyulmo2noaid0",
-	  1 : "uid://cpb4w0ax1o75t",
+	  1 : "uid://dio2v6orhv5lg",
 	  2 : "uid://cr4hp1b1afvdd",
-	  3 : "",
-	  4 : "",
-	  5 : "",
+	  3 : "uid://dtvf4atayunsl",
+	  4 : "uid://b135uyvisl61p",
+	  5 : "uid://vq2m0l6niimj",
 }
 
 ## UIDs for menus in the game.
@@ -26,28 +26,28 @@ const LEVEL_DATA: Dictionary = {
 		"stars" : 0,
 	},
 	1: {
-		"name"  : "Level 1",
-		"image" : "uid://cnxt11m711mqt",
-		"stars" : 2,
+		"name"  : "Rooftop Run",
+		"image" : "uid://bjmqafam0shd6",
+		"stars" : 1,
 	},
 	2: {
-		"name"  : "Fall Guy",
+		"name"  : "Zig-Zag",
 		"image" : "uid://brwm66tgrdqmk",
-		"stars" : 3,
+		"stars" : 2,
 	},
 	3: {
-		"name"  : "",
-		"image" : "",
-		"stars" : 0,
+		"name"  : "Escape The Mine",
+		"image" : "uid://bawice43nudl0",
+		"stars" : 3,
 	},
 	4: {
-		"name"  : "",
-		"image" : "",
+		"name"  : "Maze",
+		"image" : "uid://dgi3nwy5hwlm1",
 		"stars" : 0,
 	},
 	5: {
-		"name"  : "",
-		"image" : "",
+		"name"  : "Home",
+		"image" : "uid://bc0ey5b53hcib",
 		"stars" : 0,
 	},
 }
