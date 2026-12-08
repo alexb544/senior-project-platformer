@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://c5j0c6o5n5bav" path="res://scenes/menus/pause_menu.tscn" id="2_uk53i"]
 [ext_resource type="PackedScene" uid="uid://c14t2pyt4l4le" path="res://scenes/menus/victory_screen.tscn" id="2_ukglk"]
 [ext_resource type="LabelSettings" uid="uid://bgu5aicgtcqvp" path="res://resources/themes/text/menu_header3_theme.tres" id="4_wwrw0"]
+[ext_resource type="PackedScene" uid="uid://ck1to5f6q0rv8" path="res://scenes/objects/interactables/player_spawn_point.tscn" id="5_spawn"]
+[ext_resource type="Script" uid="uid://diosp7dph3l7f" path="res://scripts/core/level_camera.gd" id="6_camera"]
+[ext_resource type="Script" uid="uid://d3vybs0l65rkk" path="res://scripts/core/screen_fade.gd" id="7_fade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xadyu"]
 
@@ -13,10 +16,10 @@ script = ExtResource("1_md458")
 level_id = -1
 level_music = ExtResource("2_o1chu")
 
-[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=139634534]
-unique_name_in_owner = true
-
 [node name="TileMaps" type="Node2D" parent="." unique_id=1197777179]
+
+[node name="PlayerSpawn" parent="." unique_id=139634534 instance=ExtResource("5_spawn")]
+unique_name_in_owner = true
 
 [node name="Objects" type="Node2D" parent="." unique_id=2084573114]
 unique_name_in_owner = true
@@ -34,10 +37,18 @@ collision_layer = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LevelTriggers/FinishZone" unique_id=1377277704]
 shape = SubResource("RectangleShape2D_xadyu")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=353316372]
+[node name="LevelCamera" type="Camera2D" parent="." unique_id=353316372]
+unique_name_in_owner = true
 offset = Vector2(0, -20)
+zoom = Vector2(0.9, 0.9)
 limit_smoothed = true
 position_smoothing_speed = 15.0
+script = ExtResource("6_camera")
+
+[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=1847201936]
+unique_name_in_owner = true
+layer = 5
+script = ExtResource("7_fade")
 
 [node name="VictoryScreenLayer" type="CanvasLayer" parent="." unique_id=1463035413]
 process_mode = 3

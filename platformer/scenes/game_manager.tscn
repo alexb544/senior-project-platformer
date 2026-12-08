@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dg25sk7mucybd" path="res://scripts/core/game_manager.gd" id="1_hwd4i"]
 [ext_resource type="Script" uid="uid://duxooxwuaj6lm" path="res://scripts/core/scene_loader.gd" id="2_glms7"]
-[ext_resource type="Texture2D" uid="uid://wcofdhjj5emk" path="res://assets/ui/arcade/ArcadeOverlay.png" id="3_udu3i"]
 
 [node name="GameManager" type="Node" unique_id=233534774]
 process_mode = 3
@@ -32,16 +31,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ArcadeOverlayFrame" type="NinePatchRect" parent="UILayer" unique_id=1263039580]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_udu3i")
-region_rect = Rect2(2, 10, 389, 280)
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=511264453]
 process_mode = 3

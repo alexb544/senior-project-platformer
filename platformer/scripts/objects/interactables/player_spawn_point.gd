@@ -1,32 +1,19 @@
 class_name PlayerSpawn
 extends Marker2D
+## Spawn point that plays a teleport animation whenever the player spawns.
 
-signal player_spawning
-
+signal spawn_finished
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
-func _process(_delta: float) -> void:
-	if animated_sprite.animation == "player_idle":
-		if Input.is_anything_pressed():
-			animated_sprite.play_backwards("spawn_player")
-			await animated_sprite.animation_finished
-			play_default_animation()
+func _ready() -> void:
+	animated_sprite.play(&"idle")
 
 
-func play_spawn_animation() -> void:
-	if animated_sprite.animation != "spawn_player":
-		animated_sprite.play("spawn_player")
-		await animated_sprite.animation_finished
-		animated_sprite.play("player_idle")
-
-
-func play_player_idle_animation() -> void:
-	if animated_sprite.animation != "player_idle":
-		animated_sprite.play("player_idle")
-
-
-func play_default_animation() -> void:
-	if animated_sprite.animation != "default":
-		animated_sprite.play("default")
+func play_spawn() -> void:
+	animated_sprite.play(&"hologram_spawn")
+	# animated_sprite.play(&"spawn")
+	await animated_sprite.animation_finished
+	animated_sprite.play(&"idle")
+	spawn_finished.emit()
